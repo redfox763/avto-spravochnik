@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автосправочник — Volkswagen · СССР · Россия: модели, заводы, годы выпуска</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__logo">АС</div>
+      <div class="brand__text">
+        <h1>Автосправочник</h1>
+        <p>Volkswagen · СССР · Россия — модели, заводы, годы выпуска и разработка</p>
+      </div>
+    </div>
+    <div class="topbar__right">
+      <span class="topbar__hint">Локальный офлайн-справочник · чистый HTML/CSS/JS · без интернета и сборки</span>
+      <button class="btn" id="btnFit" title="Показать весь граф">Показать весь граф</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" id="stage">
+      <div class="stagebar">
+        <nav class="tabs" id="tabs" role="tablist" aria-label="Разделы приложения">
+          <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="graph">Граф VW</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="catalog">Каталог <span class="tab__count">193</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="geo">Где и когда</button>
+        </nav>
+        <span class="stagebar__hint" id="stageHint">Колесо мыши — масштаб · перетаскивание фона — сдвиг · клик по узлу — характеристики</span>
+      </div>
+
+      <div class="views" id="views">
+        <!-- ── Граф Volkswagen ── -->
+        <div class="view view--graph" id="viewGraph">
+          <div class="viewport" id="viewport">
+            <div class="world" id="world">
+              <svg class="edges" id="edges" width="2400" height="2600" aria-hidden="true"></svg>
+              <div class="nodes" id="nodes"></div>
+            </div>
+          </div>
+
+          <div class="zoom" aria-label="Масштаб">
+            <button class="zoom__btn" id="btnZoomIn" title="Приблизить">+</button>
+            <button class="zoom__btn" id="btnZoomOut" title="Отдалить">−</button>
+            <button class="zoom__btn" id="btnZoomReset" title="Сбросить масштаб">1:1</button>
+          </div>
+
+          <div class="legend" id="legend">
+            <span class="legend__item"><i class="dot dot--model"></i>Модель</span>
+            <span class="legend__item"><i class="dot dot--engine"></i>Двигатель</span>
+            <span class="legend__item"><i class="dot dot--gearbox"></i>Коробка</span>
+            <span class="legend__sep"></span>
+            <span class="legend__hint">● порт — связь</span>
+          </div>
+
+          <aside class="details is-hidden" id="details" aria-label="Характеристики узла">
+            <div class="details__head">
+              <div>
+                <span class="badge" id="detailsBadge">Модель</span>
+                <h2 id="detailsTitle">—</h2>
+                <p id="detailsSubtitle">—</p>
+              </div>
+              <button class="icon-btn" id="detailsClose" title="Закрыть">✕</button>
+            </div>
+            <div class="details__body" id="detailsBody"></div>
+          </aside>
+        </div>
+
+        <!-- ── Каталог моделей ── -->
+        <div class="view view--catalog is-hidden" id="viewCatalog">
+          <aside class="cat-side" id="catSide" aria-label="Разделы каталога"></aside>
+          <div class="cat-main">
+            <div class="cat-toolbar">
+              <div class="search">
+                <span class="search__icon" aria-hidden="true">⌕</span>
+                <input class="search__input" id="catSearch" type="text" placeholder="Поиск: ВАЗ-2107, Нива, ГАЗ-66, КамАЗ, Тольятти…" aria-label="Поиск по каталогу" autocomplete="off">
+                <button class="search__clear" id="catSearchClear" type="button" title="Очистить поиск" hidden>✕</button>
+              </div>
+              <select class="select" id="catSort" aria-label="Сортировка каталога" title="Сортировка">
+                <option value="default">По разделам и году начала</option>
+                <option value="name">По названию (А–Я)</option>
+                <option value="oldest">Сначала старые модели</option>
+                <option value="newest">Сначала новые модели</option>
+                <option value="active">Сначала выпускающиеся</option>
+                <option value="longest">Дольше всего выпускались</option>
+              </select>
+            </div>
+            <div class="cat-scroll" id="catScroll">
+              <div class="cat-head" id="catHead"></div>
+              <div class="cat-grid" id="catGrid"></div>
+              <div class="cat-empty" id="catEmpty" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Где и когда ── -->
+        <div class="view view--geo is-hidden" id="viewGeo">
+          <div class="geo-head">
+            <div>
+              <h2 class="geo-title">Где и когда</h2>
+              <p class="geo-lead">Завод и город сборки, годы выпуска, место и автор разработки — по всем автомобилям каталога, включая Volkswagen.</p>
+            </div>
+            <span class="geo-count" id="geoCount"></span>
+          </div>
+          <div class="geo-filters">
+            <div class="search search--geo">
+              <span class="search__icon" aria-hidden="true">⌕</span>
+              <input class="search__input" id="geoSearch" type="text" placeholder="Поиск: город, завод, модель, разработчик…" aria-label="Поиск по таблице" autocomplete="off">
+              <button class="search__clear" id="geoSearchClear" type="button" title="Очистить поиск" hidden>✕</button>
+            </div>
+            <select class="select" id="geoSection" aria-label="Раздел">
+              <option value="all">Все разделы</option>
+              <option value="ussr">СССР</option>
+              <option value="russia">Россия</option>
+              <option value="vw">Volkswagen</option>
+            </select>
+            <select class="select" id="geoCategory" aria-label="Категория">
+              <option value="">Все категории</option>
+              <option value="Легковые">Легковые</option>
+              <option value="Грузовые">Грузовые</option>
+              <option value="Автобусы">Автобусы и фургоны</option>
+            </select>
+            <select class="select" id="geoStatus" aria-label="Статус производства">
+              <option value="all">Любой статус</option>
+              <option value="active">Выпускается сейчас</option>
+              <option value="ended">Снят с производства</option>
+              <option value="limited">Мелкосерийный</option>
+            </select>
+            <select class="select" id="geoSort" aria-label="Сортировка таблицы">
+              <option value="default">По разделам и году начала</option>
+              <option value="name">По названию (А–Я)</option>
+              <option value="newest">Сначала новые модели</option>
+              <option value="built">По городу сборки</option>
+              <option value="dev">По городу разработки</option>
+            </select>
+            <button class="btn btn--ghost" id="geoReset" type="button" title="Сбросить все фильтры">Сбросить</button>
+          </div>
+          <div class="geo-scroll" id="geoScroll">
+            <table class="geo-table" id="geoTable">
+              <thead>
+                <tr>
+                  <th class="col-car">Автомобиль</th>
+                  <th class="col-years">Годы выпуска</th>
+                  <th class="col-built">Завод · город сборки</th>
+                  <th class="col-dev">Где и кем разработан</th>
+                </tr>
+              </thead>
+              <tbody id="geoBody"></tbody>
+            </table>
+            <div class="cat-empty" id="geoEmpty" hidden><b>Ничего не найдено.</b><span>Попробуйте изменить запрос или сбросить фильтры.</span><button type="button" class="btn" id="geoEmptyReset">Сбросить фильтры</button></div>
+          </div>
+        </div>
+
+        <!-- ── Панель карточки модели (поверх каталога и таблицы) ── -->
+        <aside class="details details--car is-hidden" id="carPanel" aria-label="Карточка автомобиля"></aside>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <aside class="chat" id="chat" aria-label="Автоассистент">
+      <div class="chat__head">
+        <div class="chat__avatar">АС</div>
+        <div class="chat__headtext">
+          <h2>Автоассистент</h2>
+          <p><i class="status-dot"></i>локальная база · работает без интернета</p>
+        </div>
+        <button class="icon-btn" id="chatClear" title="Очистить диалог">⟲</button>
+      </div>
+
+      <div class="chat__messages" id="messages" aria-live="polite"></div>
+
+      <div class="chat__chips" id="chips"></div>
+
+      <form class="chat__form" id="chatForm" autocomplete="off">
+        <input class="chat__input" id="chatInput" type="text" placeholder="Спросите: ВАЗ-2107, Нива, Golf, завод…" aria-label="Ваш вопрос">
+        <button class="chat__send" type="submit" title="Отправить">➤</button>
+      </form>
+    </aside>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/catalog-data.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
