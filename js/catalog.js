@@ -5,6 +5,9 @@
 
   const CAT = window.VWCatalog || { cars: [] };
   const CARS = CAT.cars || [];
+  const MEDIA = window.VWCatalogMedia || { photos: {}, audio: {} };
+  const photoOf = (c) => c.photo || MEDIA.photos[c.id] || null;
+  const soundOf = (c) => c.sound || MEDIA.audio[c.id] || null;
   const byId = {};
   CARS.forEach((c) => { byId[c.id] = c; });
 
@@ -128,14 +131,12 @@
       const groupActive = state.section === sec && !state.category;
       h += `<div class="cat-nav__group">`;
       h += `<button type="button" class="cat-nav__item cat-nav__item--group${groupActive ? ' is-active' : ''}" data-sec="${sec}"><span class="cat-nav__label"><i class="nav-dot nav-dot--${sec}"></i>${SECTIONS[sec].label}</span><b class="cat-nav__num">${secTotal}</b></button>`;
-      if (sec !== 'vw') {
-        CATS.forEach((cat) => {
-          const n = cnt((c) => c.section === sec && c.category === cat);
-          if (!n) return;
-          const act = state.section === sec && state.category === cat;
-          h += `<button type="button" class="cat-nav__item cat-nav__item--sub${act ? ' is-active' : ''}" data-sec="${sec}" data-cat="${cat}"><span class="cat-nav__label">${CAT_LABEL[cat]}</span><b class="cat-nav__num">${n}</b></button>`;
-        });
-      }
+      CATS.forEach((cat) => {
+        const n = cnt((c) => c.section === sec && c.category === cat);
+        if (!n) return;
+        const act = state.section === sec && state.category === cat;
+        h += `<button type="button" class="cat-nav__item cat-nav__item--sub${act ? ' is-active' : ''}" data-sec="${sec}" data-cat="${cat}"><span class="cat-nav__label">${CAT_LABEL[cat]}</span><b class="cat-nav__num">${n}</b></button>`;
+      });
       h += `</div>`;
     });
     h += `</div>
@@ -146,7 +147,10 @@
   /* ───────────── каталог: карточки ───────────── */
   function cardHtml(c) {
     const st = statusOf(c);
+    const ph = photoOf(c);
+    const sd = soundOf(c);
     return `<button type="button" class="car-card sec-${esc(c.section)}${currentCar === c.id ? ' is-active' : ''}" data-car="${esc(c.id)}">
+      ${ph ? `<span class="car-card__photo"><img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">${sd ? `<span class="car-card__sound" title="Есть аудиозапись${sd.match === 'exact' ? ' этой модели' : ' (типовая)'}" aria-label="Есть аудиозапись">♪</span>` : ''}</span>` : ''}
       <span class="car-card__top">${secTag(c)}<span class="car-card__cat">${esc(catLabel(c))}</span><span class="car-card__years">${esc(yearsShort(c))}</span></span>
       <span class="car-card__name">${esc(c.name)}</span>
       <span class="car-card__meta">${esc(c.type)} · ${esc(c.builtCity)} ${stPill(st)}</span>
@@ -207,6 +211,40 @@
     return html;
   }
 
+  function creditHtml(m) {
+    const lic = m.license
+      ? (m.licenseUrl ? `, <a href="${esc(m.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(m.license)}</a>` : `, ${esc(m.license)}`)
+      : '';
+    const src = m.source
+      ? ` · <a href="${esc(m.source)}" target="_blank" rel="noopener noreferrer">${esc(m.sourceName || 'источник')}</a>`
+      : '';
+    return `${esc(m.author || 'автор не указан')}${lic}${src}`;
+  }
+
+  function mediaBlock(c) {
+    const ph = photoOf(c);
+    const sd = soundOf(c);
+    if (!ph && !sd) return '';
+    let html = `<div class="car-media">`;
+    if (ph) {
+      html += `<figure class="car-photo">
+        <img src="${esc(ph.src)}" alt="${esc(c.name)} — фотография" loading="eager" decoding="async">
+        <figcaption class="car-credit"><span class="car-credit__k">Фото</span> ${creditHtml(ph)}${ph.title ? `<span class="car-credit__t">${esc(ph.title)}</span>` : ''}${ph.note ? `<span class="media-note">${esc(ph.note)}</span>` : ''}</figcaption>
+      </figure>`;
+    }
+    if (sd) {
+      const exact = sd.match === 'exact';
+      html += `<div class="car-sound">
+        <div class="car-sound__head"><span class="car-sound__k">Звук</span><span class="match ${exact ? 'match--exact' : 'match--type'}">${exact ? 'запись модели' : 'типовая запись'}</span></div>
+        <audio class="car-audio" controls preload="metadata" src="${esc(sd.src)}"></audio>
+        <div class="car-sound__title">${esc(sd.title)}</div>
+        <div class="car-credit"><span class="car-credit__k">Запись</span> ${creditHtml(sd)}</div>
+        ${sd.note ? `<div class="media-note">${esc(sd.note)}</div>` : ''}
+      </div>`;
+    }
+    return html + `</div>`;
+  }
+
   function panelHtml(c) {
     const st = statusOf(c);
     const sec = SECTIONS[c.section] || { label: c.section, title: c.section };
@@ -220,6 +258,7 @@
     </div>
     <div class="details__body">
       <p class="car-lead">${esc(c.desc)}</p>
+      ${mediaBlock(c)}
       <div class="d-section"><h3>Где и когда</h3>
         <div class="geo-facts">
           <div class="geo-fact"><span class="geo-fact__k">Когда выпускался</span><span class="geo-fact__v">${esc(yearsText(c))} ${stPill(st)}</span></div>

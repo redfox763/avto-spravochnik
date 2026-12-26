@@ -1306,5 +1306,474 @@
     });
   }
 
+  /* ─────────── Дополнительные модели Volkswagen (41) и категории каталога ─────────── */
+/* Дополнительные модели Volkswagen (41 шт.): легковые, грузовые и автобусы/фургоны.
+   Факты: en.wikipedia.org, pt.wikipedia.org, de.wikipedia.org, ru.wikipedia.org,
+   официальный сайт Volkswagen Caminhões e Ônibus (vwco.com.br). */
+
+  const VW_EXTRA = [
+    /* ───────────── Легковые (26) ───────────── */
+    {
+      id: 'vw-up', brand: 'Volkswagen', name: 'Volkswagen up!', short: 'up!', type: 'городской хэтчбек (a-класс)',
+      country: 'Германия (VW)', category: 'Легковые', started: 2011, ended: 2023,
+      plant: 'Завод Volkswagen в Братиславе (Словакия)', builtCity: 'Братислава', builtCountry: 'Словакия',
+      builtNote: 'Братислава (с 2011); Таубате, Бразилия (2014–2021)',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG', devNote: 'Платформа NSF (New Small Family), заднемоторная компоновка',
+      engines: '1.0 MPI, 1.0 TSI (бензин), e-up! (электро)', power: '60–115 л.с. (e-up! — 82 л.с.)',
+      gearbox: '5/6-ст. МКПП, 5-ст. робот ASG, 1-ст. редуктор (e-up!)',
+      desc: 'Самый компактный современный Volkswagen — городской малыш с заднемоторной компоновкой. Выпускался в Братиславе; в 2013–2020 годах предлагалась электрическая версия e-up!.',
+      aliases: ['up', 'up!', 'vw up', 'volkswagen up', 'ап', 'up gti', 'ип']
+    },
+    {
+      id: 'vw-lupo', brand: 'Volkswagen', name: 'Volkswagen Lupo', short: 'Lupo', type: 'городской хэтчбек (a-класс)',
+      country: 'Германия (VW)', category: 'Легковые', started: 1997, ended: 2005,
+      plant: 'Завод Volkswagen в Вольфсбурге', builtCity: 'Вольфсбург', builtCountry: 'Германия',
+      builtNote: 'Вольфсбург (1998–2006); Брюссель, Бельгия (2001–2006)',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG', devNote: 'Городской автомобиль на укороченной платформе Polo',
+      engines: '1.0–1.7 (бензин), 1.2/1.4 TDI (дизель), 1.4/1.6 GTI, 3L', power: '50–125 л.с.',
+      gearbox: '5/6-ст. МКПП, 4-ст. АКПП',
+      desc: 'Городской хэтчбек класса A, занявший место младшей модели Volkswagen. Известен сверхэкономичным Lupo 3L (3 л/100 км) и горячим Lupo GTI.',
+      aliases: ['lupo', 'лупо', 'vw lupo', 'volkswagen lupo', 'лупо gti', 'lupo 3l']
+    },
+    {
+      id: 'vw-fox', brand: 'Volkswagen', name: 'Volkswagen Fox', short: 'Fox', type: 'компактный хэтчбек (b-класс)',
+      country: 'Бразилия (VW)', category: 'Легковые', started: 2003, ended: 2021,
+      plant: 'Завод Volkswagen в Сан-Бернарду-ду-Кампу (Бразилия)', builtCity: 'Сан-Бернарду-ду-Кампу', builtCountry: 'Бразилия',
+      builtNote: 'Бразилия (2003–2021); в Европе продавался в 2005–2011 годах',
+      devCity: 'Сан-Бернарду-ду-Кампу', devBy: 'Volkswagen do Brasil', devNote: 'Разработан для рынков Южной Америки',
+      engines: '1.0–1.6 (бензин/Flex), 1.2–1.6 (бензин, Европа), 1.4 TDI (дизель)', power: '55–109 л.с.',
+      gearbox: '5-ст. МКПП, 5-ст. робот ASG, 6-ст. АКПП',
+      desc: 'Бюджетный компактный хэтчбек, разработанный для развивающихся рынков и продававшийся в Европе в 2005–2011 годах. Позже выпускался также как CrossFox и SpaceFox.',
+      aliases: ['fox', 'фокс', 'vw fox', 'volkswagen fox']
+    },
+    {
+      id: 'vw-bora', brand: 'Volkswagen', name: 'Volkswagen Bora', short: 'Bora', type: 'седан (c-класс)',
+      country: 'Германия (VW)', category: 'Легковые', started: 1998, ended: 2015,
+      plant: 'Завод Volkswagen в Вольфсбурге', builtCity: 'Вольфсбург', builtCountry: 'Германия',
+      builtNote: 'Вольфсбург (Германия); Пуэбла (Мексика, 1999–2015); Познань (Польша); Чанчунь (Китай, 2001–2008)',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG', devNote: 'Седан четвёртого поколения Golf; в США продавался как Jetta',
+      engines: '1.4–2.8 (бензин, включая 2.3 VR5 и 2.8 VR6), 1.9/2.0 TDI (дизель)', power: '65–204 л.с.',
+      gearbox: '5/6-ст. МКПП, 4/5-ст. АКПП, 6-ст. DSG',
+      desc: 'Седан четвёртого поколения Golf для Европы, Америки и Азии (в США — Jetta). Славился сдержанным дизайном, прочным кузовом и версиями VR5/VR6 с полным приводом 4Motion.',
+      aliases: ['bora', 'бора', 'vw bora', 'volkswagen bora', 'бора 4']
+    },
+    {
+      id: 'vw-vento', brand: 'Volkswagen', name: 'Volkswagen Vento', short: 'Vento', type: 'седан (b-класс)',
+      country: 'Индия (VW)', category: 'Легковые', started: 2010, ended: 2022,
+      plant: 'Завод Volkswagen в Чакхане (Пуна, Индия)', builtCity: 'Чакхан', builtCountry: 'Индия',
+      builtNote: 'Chakan (Пуна), Индия (2010–2022)',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG', devNote: 'Седан на платформе PQ25 хэтчбека Polo',
+      engines: '1.2/1.6 MPI, 1.0/1.2 TSI (бензин), 1.5 TDI (дизель)', power: '75–110 л.с.',
+      gearbox: '5-ст. МКПП, 6-ст. АКПП, 7-ст. DSG',
+      desc: 'Седан на базе хэтчбека Polo для рынка Индии (там же выпускался как Polo Sedan). В 2022 году его сменил Volkswagen Virtus индийской сборки.',
+      aliases: ['vento', 'венто', 'vw vento', 'volkswagen vento']
+    },
+    {
+      id: 'vw-santana', brand: 'Volkswagen', name: 'Volkswagen Santana', short: 'Santana', type: 'седан (d-класс)',
+      country: 'Германия / Китай (VW)', category: 'Легковые', started: 1981, ended: 2022,
+      plant: 'Завод Volkswagen в Ганновере; СП SAIC-Volkswagen в Шанхае', builtCity: 'Шанхай', builtCountry: 'Китай',
+      builtNote: 'Ганновер, Германия (1981–1984); Шанхай/Антинг, Китай (1983–2022); также Испания, Япония, Бразилия, Нигерия',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG', devNote: 'Седан на базе Passat второго поколения',
+      engines: '1.3–2.0 (бензин), 1.6/1.9 D (дизель)', power: '60–140 л.с.',
+      gearbox: '4/5-ст. МКПП, 3/4-ст. АКПП',
+      desc: 'Седан D-класса на базе Passat второго поколения. В Европе продержался недолго, а в Китае стал долгожителем — выпускался почти 40 лет.',
+      aliases: ['santana', 'сантанна', 'сантанa', 'vw santana', 'volkswagen santana']
+    },
+    {
+      id: 'vw-lavida', brand: 'Volkswagen', name: 'Volkswagen Lavida', short: 'Lavida', type: 'седан (c-класс)',
+      country: 'Китай (VW)', category: 'Легковые', started: 2008, ended: null,
+      plant: 'Завод SAIC-Volkswagen в Антинге (Шанхай)', builtCity: 'Антинг (Шанхай)', builtCountry: 'Китай',
+      builtNote: 'СП SAIC-VW, Антинг (Шанхай)',
+      devCity: 'Шанхай', devBy: 'Volkswagen AG и SAIC Volkswagen', devNote: 'Специально для рынка Китая',
+      engines: '1.4/1.6 MPI, 1.4 TSI, 1.2 TSI (бензин), e-Lavida (электро)', power: '105–150 л.с.',
+      gearbox: '5/6-ст. МКПП, 6-ст. АКПП, 7-ст. DSG, 1-ст. редуктор (e-Lavida)',
+      desc: 'Один из самых продаваемых седанов Китая: спроектирован SAIC-Volkswagen специально для местного рынка. С 2008 года сменил три поколения, с 2019 года выпускается и электрическая e-Lavida.',
+      aliases: ['lavida', 'лавида', 'vw lavida', 'volkswagen lavida']
+    },
+    {
+      id: 'vw-sagitar', brand: 'Volkswagen', name: 'Volkswagen Sagitar', short: 'Sagitar', type: 'седан (c-класс)',
+      country: 'Китай (VW)', category: 'Легковые', started: 2006, ended: null,
+      plant: 'Завод FAW-Volkswagen в Чэнду', builtCity: 'Чэнду', builtCountry: 'Китай',
+      builtNote: 'СП FAW-VW, Чэнду; позже также Циндао',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG и FAW-Volkswagen', devNote: 'Китайская версия Jetta пятого поколения',
+      engines: '1.4 TSI, 1.6, 1.8/2.0 TSI (бензин)', power: '105–200 л.с.',
+      gearbox: '5/6-ст. МКПП, 6-ст. АКПП, 7-ст. DSG',
+      desc: 'Китайский «брат» Jetta пятого поколения: выпускается с 2006 года на СП FAW-Volkswagen и остаётся одним из бестселлеров марки в Китае.',
+      aliases: ['sagitar', 'сагитар', 'vw sagitar', 'volkswagen sagitar']
+    },
+    {
+      id: 'vw-lamando', brand: 'Volkswagen', name: 'Volkswagen Lamando', short: 'Lamando', type: 'лифтбек (c-класс)',
+      country: 'Китай (VW)', category: 'Легковые', started: 2014, ended: null,
+      plant: 'Завод SAIC-Volkswagen в Нинбо (Чжэцзян)', builtCity: 'Нинбо', builtCountry: 'Китай',
+      builtNote: 'СП SAIC-VW, Нинбо (Чжэцзян)',
+      devCity: 'Шанхай', devBy: 'Volkswagen AG и SAIC Volkswagen', devNote: 'Спортивный лифтбек на платформе MQB',
+      engines: '1.2/1.4 TSI, 1.8/2.0 TSI (бензин), 1.4 TSI PHEV', power: '110–220 л.с.',
+      gearbox: '5-ст. МКПП, 6/7-ст. DSG',
+      desc: 'Спортивный компактный лифтбек для рынка Китая, созданный SAIC-Volkswagen на платформе MQB. С 2022 года выпускается второе поколение Lamando L.',
+      aliases: ['lamando', 'ламандо', 'vw lamando', 'volkswagen lamando']
+    },
+    {
+      id: 'vw-phideon', brand: 'Volkswagen', name: 'Volkswagen Phideon', short: 'Phideon', type: 'седан (e-класс)',
+      country: 'Китай (VW)', category: 'Легковые', started: 2016, ended: 2023,
+      plant: 'Завод SAIC-Volkswagen в Антинге (Шанхай)', builtCity: 'Антинг (Шанхай)', builtCountry: 'Китай',
+      builtNote: 'СП SAIC-VW, Антинг (Шанхай)',
+      devCity: 'Шанхай', devBy: 'Volkswagen AG и SAIC Volkswagen', devNote: 'Платформа MLB (Audi A6)',
+      engines: '2.0 TSI, 3.0 TFSI V6 (бензин), 2.0 TSI PHEV', power: '224–299 л.с.',
+      gearbox: '7-ст. DSG, полный привод 4Motion (у части версий)',
+      desc: 'Флагманский седан для Китая, пришедший на смену Phaeton. Построен на платформе MLB и выпускался на СП SAIC-VW в Шанхае.',
+      aliases: ['phideon', 'фидеон', 'vw phideon', 'volkswagen phideon']
+    },
+    {
+      id: 'vw-phaeton', brand: 'Volkswagen', name: 'Volkswagen Phaeton', short: 'Phaeton', type: 'седан (f-класс)',
+      country: 'Германия (VW)', category: 'Легковые', started: 2001, ended: 2016,
+      plant: 'Стеклянная мануфактура (Gläserne Manufaktur), Дрезден', builtCity: 'Дрезден', builtCountry: 'Германия',
+      builtNote: '«Прозрачный завод» Volkswagen в Дрездене (ручная сборка)',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG (по заданию Фердинанда Пиеха)', devNote: 'Платформа D1 (общая с Bentley Continental и Audi A8)',
+      engines: '3.2–6.0 (бензин, включая W12), 3.0/4.2 V8 TDI, 5.0 V10 TDI (дизель)', power: '230–450 л.с.',
+      gearbox: '5/6-ст. АКПП, 4Motion',
+      desc: 'Роскошный седан, задуманный Фердинандом Пиехом как вызов Mercedes S-классу. Собирался вручную в Дрездене; технически родственник Audi A8 и Bentley Continental, но больших продаж не добился.',
+      aliases: ['phaeton', 'фаэтон', 'фаетон', 'vw phaeton', 'volkswagen phaeton']
+    },
+    {
+      id: 'vw-cc', brand: 'Volkswagen', name: 'Volkswagen CC', short: 'CC', type: 'четырёхдверное купе (d-класс)',
+      country: 'Германия (VW)', category: 'Легковые', started: 2008, ended: 2018,
+      plant: 'Завод Volkswagen в Эмдене', builtCity: 'Эмден', builtCountry: 'Германия',
+      builtNote: 'Эмден, Германия; Чанчунь, Китай (FAW-VW); Калуга, Россия (2009–2014)',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG', devNote: 'На базе Passat шестого поколения',
+      engines: '1.8/2.0 TSI, 3.6 V6 (бензин), 2.0 TDI (дизель)', power: '140–300 л.с.',
+      gearbox: '6-ст. МКПП, 6-ст. АКПП Tiptronic, 7-ст. DSG',
+      desc: 'Четырёхдверное «купе» на базе Passat шестого поколения: плавная крыша и безрамочные двери. До 2012 года назывался Passat CC.',
+      aliases: ['cc', 'пассат cc', 'passat cc', 'vw cc', 'volkswagen cc']
+    },
+    {
+      id: 'vw-corrado', brand: 'Volkswagen', name: 'Volkswagen Corrado', short: 'Corrado', type: 'спортивное купе (c-класс)',
+      country: 'Германия (VW)', category: 'Легковые', started: 1988, ended: 1995,
+      plant: 'Завод Karmann в Оснабрюке', builtCity: 'Оснабрюк', builtCountry: 'Германия',
+      builtNote: 'Контрактная сборка на заводе Karmann в Оснабрюке',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG', devNote: 'На платформе Golf второго поколения',
+      engines: '1.8 (G60), 2.0 16V, 2.9 VR6 (бензин)', power: '115–190 л.с.',
+      gearbox: '5-ст. МКПП, 4-ст. АКПП',
+      desc: 'Спортивное купе конца 1980-х на платформе Golf: узкий трёхдверный кузов, выдвижной спойлер и VR6 под капотом. Собиралось Karmann в Оснабрюке.',
+      aliases: ['corrado', 'коррадо', 'vw corrado', 'volkswagen corrado']
+    },
+    {
+      id: 'vw-karmann-ghia', brand: 'Volkswagen', name: 'Volkswagen Karmann Ghia', short: 'Karmann Ghia', type: 'спортивное купе / кабриолет',
+      country: 'Германия (VW)', category: 'Легковые', started: 1955, ended: 1975,
+      plant: 'Завод Karmann в Оснабрюке (Германия)', builtCity: 'Оснабрюк', builtCountry: 'Германия',
+      builtNote: 'Оснабрюк (1955–1975); Сан-Бернарду-ду-Кампу, Бразилия (1962–1975)',
+      devCity: 'Турин / Оснабрюк', devBy: 'Volkswagen AG, Karmann и ателье Ghia', devNote: 'Кузов по эскизам итальянского ателье Ghia',
+      engines: '1.2–1.6 (оппозитные бензин от Beetle)', power: '30–60 л.с.',
+      gearbox: '4-ст. МКПП, полуавтомат Autostick',
+      desc: 'Красивое купе и кабриолет на шасси «Жука» с кузовом от итальянского ателье Ghia и сборкой Karmann. Выпускалось 20 лет и стало классикой Volkswagen.',
+      aliases: ['karmann ghia', 'карманн гиа', 'карман гиа', 'карман-гиа', 'vw karmann ghia', 'volkswagen karmann ghia']
+    },
+    {
+      id: 'vw-type-181', brand: 'Volkswagen', name: 'Volkswagen Type 181 / Thing', short: 'Type 181', type: 'внедорожник-кабриолет (армейский)',
+      country: 'Германия (VW)', category: 'Легковые', started: 1968, ended: 1983,
+      plant: 'Заводы Volkswagen в Вольфсбурге, Ганновере и Эмдене', builtCity: 'Вольфсбург', builtCountry: 'Германия',
+      builtNote: 'Вольфсбург (1968–1974), Ганновер (1974–1975), Эмден (1975–1978); Пуэбла, Мексика (1970–1980); Джакарта, Индонезия (1972–1980)',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG', devNote: 'Агрегаты Beetle и Transporter, заказ бундесвера',
+      engines: '1.5/1.6 (оппозитный бензин)', power: '44–48 л.с.',
+      gearbox: '4-ст. МКПП',
+      desc: 'Армейский «кюбельваген» на агрегатах Beetle и Transporter, созданный по заказу бундесвера. В США продавался как Thing, в Мексике — как Safari.',
+      aliases: ['type 181', 'тип 181', 'thing', '181', 'vw 181', 'volkswagen thing', 'safari', 'кюбель']
+    },
+    {
+      id: 'vw-sp2', brand: 'Volkswagen', name: 'Volkswagen SP2', short: 'SP2', type: 'спортивное купе',
+      country: 'Бразилия (VW)', category: 'Легковые', started: 1972, ended: 1976,
+      plant: 'Завод Volkswagen в Сан-Бернарду-ду-Кампу (Бразилия)', builtCity: 'Сан-Бернарду-ду-Кампу', builtCountry: 'Бразилия',
+      builtNote: 'Volkswagen do Brasil, Сан-Бернарду-ду-Кампу; выпущено около 10 205 машин',
+      devCity: 'Сан-Бернарду-ду-Кампу', devBy: 'Volkswagen do Brasil', devNote: 'Полностью бразильская разработка',
+      engines: '1.7 (оппозитный бензин, воздушное охлаждение)', power: '65–75 л.с.',
+      gearbox: '4-ст. МКПП',
+      desc: 'Спортивное купе, полностью разработанное бразильским филиалом Volkswagen. Стильный клиновидный кузов и оппозитный мотор от «Жука»; выпущено около 10 тыс. машин.',
+      aliases: ['sp2', 'сп2', 'vw sp2', 'volkswagen sp2']
+    },
+    {
+      id: 'vw-brasilia', brand: 'Volkswagen', name: 'Volkswagen Brasília', short: 'Brasília', type: 'компактный хэтчбек (c-класс)',
+      country: 'Бразилия (VW)', category: 'Легковые', started: 1973, ended: 1982,
+      plant: 'Завод Volkswagen в Сан-Бернарду-ду-Кампу (Бразилия)', builtCity: 'Сан-Бернарду-ду-Кампу', builtCountry: 'Бразилия',
+      builtNote: 'Сан-Бернарду-ду-Кампу и Таубате (Бразилия); Пуэбла (Мексика); Лагос (Нигерия)',
+      devCity: 'Сан-Бернарду-ду-Кампу', devBy: 'Volkswagen do Brasil', devNote: 'На узлах Beetle и Karmann Ghia',
+      engines: '1.5/1.6 (оппозитный бензин)', power: '45–60 л.с.',
+      gearbox: '4-ст. МКПП',
+      desc: 'Бразильский компактный хэтчбек на узлах Beetle и Karmann Ghia: простой, экономичный и очень популярный в Латинской Америке.',
+      aliases: ['brasilia', 'бразилиа', 'бразилия', 'vw brasilia', 'volkswagen brasilia']
+    },
+    {
+      id: 'vw-gol', brand: 'Volkswagen', name: 'Volkswagen Gol', short: 'Gol', type: 'компактный хэтчбек (b-класс)',
+      country: 'Бразилия (VW)', category: 'Легковые', started: 1980, ended: 2023,
+      plant: 'Завод Volkswagen в Сан-Бернарду-ду-Кампу (Бразилия)', builtCity: 'Сан-Бернарду-ду-Кампу', builtCountry: 'Бразилия',
+      builtNote: 'Volkswagen do Brasil, Сан-Бернарду-ду-Кампу; также Буэнос-Айрес (Аргентина) и Шанхай (Китай)',
+      devCity: 'Сан-Бернарду-ду-Кампу', devBy: 'Volkswagen do Brasil', devNote: 'Собственная разработка бразильского филиала',
+      engines: '1.0–1.8 (бензин/Flex), 1.6 (бензин), 1.9 SD (дизель)', power: '65–110 л.с.',
+      gearbox: '5-ст. МКПП, 4/6-ст. АКПП, 7-ст. DSG',
+      desc: 'Самый продаваемый автомобиль Бразилии и главный бестселлер Volkswagen do Brasil на протяжении десятилетий. Прошёл через несколько поколений и выпускался с 1980 по 2023 год.',
+      aliases: ['gol', 'гол', 'голь', 'vw gol', 'volkswagen gol']
+    },
+    {
+      id: 'vw-sharan', brand: 'Volkswagen', name: 'Volkswagen Sharan', short: 'Sharan', type: 'минивэн (m-класс)',
+      country: 'Португалия (VW)', category: 'Легковые', started: 1995, ended: 2022,
+      plant: 'Завод Autoeuropa в Палмеле (Португалия)', builtCity: 'Палмела', builtCountry: 'Португалия',
+      builtNote: 'Autoeuropa, Палмела (совместно с Ford Galaxy и SEAT Alhambra)',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG совместно с Ford', devNote: 'Совместная разработка с Ford (MPV-проект)',
+      engines: '1.8–2.8 (бензин), 1.9/2.0 TDI (дизель)', power: '90–200 л.с.',
+      gearbox: '5/6-ст. МКПП, 5/6-ст. АКПП, 6-ст. DSG',
+      desc: 'Семиместный минивэн Volkswagen, разработанный в конце 1980-х совместно с Ford и выпускавшийся в Португалии вместе с Ford Galaxy и SEAT Alhambra.',
+      aliases: ['sharan', 'шаран', 'vw sharan', 'volkswagen sharan']
+    },
+    {
+      id: 'vw-routan', brand: 'Volkswagen', name: 'Volkswagen Routan', short: 'Routan', type: 'минивэн',
+      country: 'Канада (сборка для США)', category: 'Легковые', started: 2008, ended: 2014,
+      plant: 'Завод Chrysler в Виндзоре (Онтарио, Канада)', builtCity: 'Виндзор', builtCountry: 'Канада',
+      builtNote: 'Windsor Assembly, Виндзор (Онтарио), по контракту с Chrysler',
+      devCity: 'Оберн-Хиллс (Chrysler)', devBy: 'Chrysler для Volkswagen', devNote: 'Перелицованный Chrysler Town & Country',
+      engines: '3.8/4.0 V6 (бензин, Chrysler)', power: '197–251 л.с.',
+      gearbox: '6-ст. АКПП',
+      desc: 'Американский минивэн, по сути — перелицованный Chrysler Town & Country: выпускался по контракту с Chrysler для рынка США и Канады.',
+      aliases: ['routan', 'роутан', 'рутан', 'vw routan', 'volkswagen routan']
+    },
+    {
+      id: 'vw-eos', brand: 'Volkswagen', name: 'Volkswagen Eos', short: 'Eos', type: 'кабриолет-купе',
+      country: 'Португалия (VW)', category: 'Легковые', started: 2006, ended: 2015,
+      plant: 'Завод Autoeuropa в Палмеле (Португалия)', builtCity: 'Палмела', builtCountry: 'Португалия',
+      builtNote: 'Autoeuropa, Палмела',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG', devNote: 'Платформа Golf пятого поколения',
+      engines: '1.4/2.0 TSI, 2.0 FSI, 3.2/3.6 V6 (бензин), 2.0 TDI (дизель)', power: '122–260 л.с.',
+      gearbox: '6-ст. МКПП, 6-ст. DSG, 6-ст. АКПП',
+      desc: 'Кабриолет-купе с жёсткой складной крышей, включающей стеклянную секцию и люк. Построен на платформе Golf пятого поколения; собирался в Португалии.',
+      aliases: ['eos', 'эос', 'vw eos', 'volkswagen eos']
+    },
+    {
+      id: 'vw-nivus', brand: 'Volkswagen', name: 'Volkswagen Nivus', short: 'Nivus', type: 'кроссовер-купе (b-suv)',
+      country: 'Бразилия (VW)', category: 'Легковые', started: 2020, ended: null,
+      plant: 'Завод Volkswagen в Сан-Бернарду-ду-Кампу (Бразилия)', builtCity: 'Сан-Бернарду-ду-Кампу', builtCountry: 'Бразилия',
+      builtNote: 'Volkswagen do Brasil; в Европе с 2021 года продаётся как Taigo (завод в Памплоне, Испания)',
+      devCity: 'Сан-Бернарду-ду-Кампу', devBy: 'Volkswagen do Brasil', devNote: 'Платформа MQB-A0',
+      engines: '1.0 TSI (бензин/Flex), 1.4 TSI (бензин)', power: '116–150 л.с.',
+      gearbox: '6-ст. АКПП, 6-ст. МКПП, 7-ст. DSG',
+      desc: 'Купе-образный кроссовер, разработанный в Бразилии на платформе MQB-A0. В Европе с 2021 года продаётся под именем Taigo.',
+      aliases: ['nivus', 'нивус', 'vw nivus', 'volkswagen nivus', 'taigo', 'тайго']
+    },
+    {
+      id: 'vw-virtus', brand: 'Volkswagen', name: 'Volkswagen Virtus', short: 'Virtus', type: 'седан (b-класс)',
+      country: 'Бразилия / Индия (VW)', category: 'Легковые', started: 2017, ended: null,
+      plant: 'Завод Volkswagen в Сан-Бернарду-ду-Кампу (Бразилия)', builtCity: 'Сан-Бернарду-ду-Кампу', builtCountry: 'Бразилия',
+      builtNote: 'Volkswagen do Brasil (с 2017); Чакхан, Индия (с 2022)',
+      devCity: 'Сан-Бернарду-ду-Кампу', devBy: 'Volkswagen do Brasil', devNote: 'Седан на платформе MQB-A0 хэтчбека Polo',
+      engines: '1.0 TSI, 1.4 TSI, 1.6 MPI (бензин/Flex), 1.5 TSI (Индия)', power: '105–150 л.с.',
+      gearbox: '5/6-ст. МКПП, 6-ст. АКПП, 7-ст. DSG',
+      desc: 'Седан на базе Polo, спроектированный в Бразилии и выпускающийся с 2017 года. С 2022 года также производится в Индии, где пришёл на смену Vento.',
+      aliases: ['virtus', 'виртус', 'vw virtus', 'volkswagen virtus']
+    },
+    {
+      id: 'vw-id5', brand: 'Volkswagen', name: 'Volkswagen ID.5', short: 'ID.5', type: 'электромобиль-кроссовер (meb)',
+      country: 'Германия (VW)', category: 'Легковые', started: 2021, ended: null,
+      plant: 'Завод Volkswagen в Цвиккау (Германия)', builtCity: 'Цвиккау', builtCountry: 'Германия',
+      builtNote: 'Цвиккау (электромобильный завод); также Эмден',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG', devNote: 'Платформа MEB, на базе ID.4',
+      engines: 'электромотор (52/77 кВт·ч), GTX — полный привод (220 кВт)', power: '174–299 л.с.',
+      gearbox: '1-ст. редуктор',
+      desc: 'Электрическое купе-кроссовер на платформе MEB, построенное на базе ID.4. Отличается покатой крышей и спортивной версией GTX с двумя моторами.',
+      aliases: ['id.5', 'id5', 'ид 5', 'ид.5', 'vw id5', 'volkswagen id.5', 'id 5']
+    },
+    {
+      id: 'vw-id6', brand: 'Volkswagen', name: 'Volkswagen ID.6', short: 'ID.6', type: 'электромобиль-кроссовер (meb)',
+      country: 'Китай (VW)', category: 'Легковые', started: 2021, ended: 2026,
+      plant: 'SAIC-Volkswagen в Антинге и FAW-Volkswagen в Фошане', builtCity: 'Антинг (Шанхай) и Фошань', builtCountry: 'Китай',
+      builtNote: 'SAIC-VW, Антинг (ID.6 X); FAW-VW, Фошань (ID.6 Crozz)',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG', devNote: 'Платформа MEB, специально для Китая',
+      engines: 'электромотор (62/83 кВт·ч), задний или полный привод', power: '177–306 л.с.',
+      gearbox: '1-ст. редуктор',
+      desc: 'Большой семиместный электрический кроссовер для рынка Китая на платформе MEB. Предлагался в двух версиях — SAIC-VW ID.6 X и FAW-VW ID.6 Crozz.',
+      aliases: ['id.6', 'id6', 'ид 6', 'ид.6', 'vw id6', 'volkswagen id.6']
+    },
+    {
+      id: 'vw-id7', brand: 'Volkswagen', name: 'Volkswagen ID.7', short: 'ID.7', type: 'электромобиль-лифтбек (meb)',
+      country: 'Германия (VW)', category: 'Легковые', started: 2023, ended: null,
+      plant: 'Завод Volkswagen в Эмдене (Германия)', builtCity: 'Эмден', builtCountry: 'Германия',
+      builtNote: 'Эмден, Германия; Чанчунь, Китай (FAW-VW)',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG', devNote: 'Платформа MEB',
+      engines: 'электромотор (77/86 кВт·ч), GTX — полный привод', power: '286–340 л.с.',
+      gearbox: '1-ст. редуктор',
+      desc: 'Флагманский электрический лифтбек Volkswagen на платформе MEB: в Европе пришёл на смену Passat. Отличается аэродинамичным кузовом и большим запасом хода.',
+      aliases: ['id.7', 'id7', 'ид 7', 'ид.7', 'vw id7', 'volkswagen id.7']
+    },
+
+    /* ───────────── Грузовые (7 новых) ───────────── */
+    {
+      id: 'vw-saveiro', brand: 'Volkswagen', name: 'Volkswagen Saveiro', short: 'Saveiro', type: 'пикап',
+      country: 'Бразилия (VW)', category: 'Грузовые', started: 1982, ended: null,
+      plant: 'Завод Volkswagen в Сан-Бернарду-ду-Кампу (Бразилия)', builtCity: 'Сан-Бернарду-ду-Кампу', builtCountry: 'Бразилия',
+      builtNote: 'Volkswagen do Brasil, Сан-Бернарду-ду-Кампу',
+      devCity: 'Сан-Бернарду-ду-Кампу', devBy: 'Volkswagen do Brasil', devNote: 'Пикап на базе Gol',
+      engines: '1.0–1.8 (бензин/Flex)', power: '65–110 л.с.',
+      gearbox: '5-ст. МКПП, 4/5-ст. АКПП',
+      desc: 'Компактный пикап на базе Gol, выпускающийся в Бразилии с 1982 года. Один из самых популярных лёгких пикапов Южной Америки.',
+      aliases: ['saveiro', 'савейро', 'vw saveiro', 'volkswagen saveiro']
+    },
+    {
+      id: 'vw-taro', brand: 'Volkswagen', name: 'Volkswagen Taro', short: 'Taro', type: 'пикап',
+      country: 'Германия / Япония (VW)', category: 'Грузовые', started: 1989, ended: 1997,
+      plant: 'Завод Toyota в Тахаре (Япония); сборка в Ганновере', builtCity: 'Тахара', builtCountry: 'Япония',
+      builtNote: 'Тахара, Япония (Toyota); Ганновер, Германия (сборка для Европы)',
+      devCity: 'Токио / Вольфсбург', devBy: 'Toyota и Volkswagen', devNote: 'Перелицованная Toyota Hilux по соглашению VW и Toyota',
+      engines: '1.8/2.0 (бензин), 2.2/2.4 D (дизель)', power: '83–110 л.с.',
+      gearbox: '5-ст. МКПП, 4-ст. АКПП',
+      desc: 'Пикап, выпускавшийся под маркой Volkswagen как перелицованная Toyota Hilux: совместный проект VW и Toyota для европейского и африканского рынков.',
+      aliases: ['taro', 'таро', 'vw taro', 'volkswagen taro']
+    },
+    {
+      id: 'vw-constellation', brand: 'Volkswagen', name: 'Volkswagen Constellation', short: 'Constellation', type: 'магистральный грузовик / тягач',
+      country: 'Бразилия (VW)', category: 'Грузовые', started: 2005, ended: null,
+      plant: 'Завод Volkswagen Caminhões e Ônibus в Ресенди (Бразилия)', builtCity: 'Ресенди', builtCountry: 'Бразилия',
+      builtNote: 'Volkswagen Caminhões e Ônibus, Ресенди (Рио-де-Жанейро)',
+      devCity: 'Ресенди', devBy: 'Volkswagen Caminhões e Ônibus (при участии MAN)', devNote: 'Собственная платформа VWCO',
+      engines: 'дизели Cummins ISL, MWM и MAN D08/D26', power: '180–440 л.с.',
+      gearbox: '6/9/16-ст. МКПП, 12-ст. АКПП ZF',
+      desc: 'Флагманская линия магистральных грузовиков Volkswagen в Южной Америке с 2005 года: тягачи и шасси полной массой от 13 до 57 тонн. Топовые версии 19.320/19.370 Titan стали отдельной тяжёлой серией.',
+      aliases: ['constellation', 'констеллейшн', 'vw constellation', 'volkswagen constellation']
+    },
+    {
+      id: 'vw-delivery', brand: 'Volkswagen', name: 'Volkswagen Delivery', short: 'Delivery', type: 'среднетоннажный грузовик',
+      country: 'Бразилия (VW)', category: 'Грузовые', started: 1995, ended: null,
+      plant: 'Завод Volkswagen Caminhões e Ônibus в Ресенди (Бразилия)', builtCity: 'Ресенди', builtCountry: 'Бразилия',
+      builtNote: 'Volkswagen Caminhões e Ônibus, Ресенди (Рио-де-Жанейро)',
+      devCity: 'Ресенди', devBy: 'Volkswagen Caminhões e Ônibus', devNote: 'Собственная разработка VWCO',
+      engines: 'дизели MWM, Cummins и MAN; e-Delivery (электро)', power: '130–310 л.с.',
+      gearbox: '5/6-ст. МКПП, 6/12-ст. АКПП, 1-ст. редуктор (e-Delivery)',
+      desc: 'Среднетоннажные развозные грузовики Volkswagen Caminhões e Ônibus полной массой 4–13 тонн. С 2017 года выпускается второе поколение, с 2018 года — электрическая версия e-Delivery.',
+      aliases: ['delivery', 'деливэри', 'деливери', 'vw delivery', 'volkswagen delivery', 'e-delivery']
+    },
+    {
+      id: 'vw-worker', brand: 'Volkswagen', name: 'Volkswagen Worker', short: 'Worker', type: 'средний / тяжёлый грузовик',
+      country: 'Бразилия (VW)', category: 'Грузовые', started: 1981, ended: 2019,
+      plant: 'Завод Volkswagen Caminhões e Ônibus в Ресенди (Бразилия)', builtCity: 'Ресенди', builtCountry: 'Бразилия',
+      builtNote: 'Volkswagen Caminhões e Ônibus, Ресенди',
+      devCity: 'Ресенди', devBy: 'Volkswagen Caminhões e Ônibus', devNote: 'Первый собственный грузовик Volkswagen',
+      engines: 'дизели MWM и Cummins (ранее также бензиновые и спиртовые)', power: '130–370 л.с.',
+      gearbox: '5/6/9/16-ст. МКПП',
+      desc: 'Средние и тяжёлые грузовики Volkswagen, выпускавшиеся в Бразилии с 1981 по 2019 год. Первый собственный грузовик марки; предлагались бортовые, самосвалы и шасси, в том числе спиртовые версии для сахарных плантаций.',
+      aliases: ['worker', 'воркер', 'vw worker', 'volkswagen worker']
+    },
+    {
+      id: 'vw-meteor', brand: 'Volkswagen', name: 'Volkswagen Meteor', short: 'Meteor', type: 'магистральный тягач (extrapesado)',
+      country: 'Бразилия (VW)', category: 'Грузовые', started: 2020, ended: null,
+      plant: 'Завод Volkswagen Caminhões e Ônibus в Ресенди (Бразилия)', builtCity: 'Ресенди', builtCountry: 'Бразилия',
+      builtNote: 'Volkswagen Caminhões e Ônibus, Ресенди',
+      devCity: 'Ресенди', devBy: 'Volkswagen Caminhões e Ônibus', devNote: 'Флагманская разработка VWCO',
+      engines: 'дизель MAN D2676 (28.460, 29.520; 28.500 Ultra, 28.540 Ultra, 29.540 Ultra)', power: '460–540 л.с.',
+      gearbox: 'автоматизированная 12-ст. КПП ZF 12TX',
+      desc: 'Новый флагманский магистральный грузовик Volkswagen Caminhões e Ônibus, представленный в 2020 году. Машины 28.500 Ultra, 28.540 Ultra и 29.540 Ultra оснащаются дизелями MAN мощностью 490–540 л.с. и рассчитаны на автопоезда полной массой до 74 тонн.',
+      aliases: ['meteor', 'метеор', 'vw meteor', 'volkswagen meteor', 'метеор ultra']
+    },
+    {
+      id: 'vw-titan', brand: 'Volkswagen', name: 'Volkswagen Titan', short: 'Titan', type: 'седельный тягач',
+      country: 'Бразилия (VW)', category: 'Грузовые', started: 2005, ended: 2020,
+      plant: 'Завод Volkswagen Caminhões e Ônibus в Ресенди (Бразилия)', builtCity: 'Ресенди', builtCountry: 'Бразилия',
+      builtNote: 'Volkswagen Caminhões e Ônibus, Ресенди; экспортные версии собирались в ЮАР',
+      devCity: 'Ресенди', devBy: 'Volkswagen Caminhões e Ônibus', devNote: 'Тяжёлые версии семейства Constellation',
+      engines: 'дизели Cummins ISC/ISL (17.310, 19.320, 19.370, 23.310, 25.320)', power: '310–370 л.с.',
+      gearbox: '6/9/16-ст. МКПП, 12-ст. АКПП',
+      desc: 'Тяжёлая серия в гамме Volkswagen Constellation: седельные тягачи 17.310, 19.320, 19.370 и 25.320 Titan с дизелями Cummins для тяжёлых автопоездов. В 2020 году флагманскую роль занял Volkswagen Meteor.',
+      aliases: ['titan', 'титан', 'vw titan', 'volkswagen titan']
+    },
+
+    /* ───────────── Автобусы и фургоны (8 новых) ───────────── */
+    {
+      id: 'vw-t1', brand: 'Volkswagen', name: 'Volkswagen T1 (Type 2)', short: 'T1', type: 'микроавтобус / фургон',
+      country: 'Германия (VW)', category: 'Автобусы', started: 1950, ended: 1967,
+      plant: 'Завод Volkswagen в Вольфсбурге; с 1956 года — в Ганновере', builtCity: 'Вольфсбург', builtCountry: 'Германия',
+      builtNote: 'Вольфсбург (1950–1956); Ганновер (с 1956); также сборка в Бразилии, Австралии, Мексике',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG (идея Бена Пона)', devNote: 'Заднемоторная компоновка на агрегатах Beetle',
+      engines: '1.1–1.5 (оппозитный бензин, воздушное охлаждение)', power: '25–44 л.с.',
+      gearbox: '4-ст. МКПП',
+      desc: 'Первый Volkswagen Transporter и символ эпохи хиппи: заднемоторный микроавтобус с оппозитным мотором от Beetle. Выпускался с 1950 года, всего выпущено около 1,8 млн машин.',
+      aliases: ['t1', 'т1', 'vw t1', 'volkswagen t1', 'type 2', 'transporter t1', 'сплит', 'сплитвиндоу', 'samba', 'хиппи-бус']
+    },
+    {
+      id: 'vw-t2', brand: 'Volkswagen', name: 'Volkswagen T2', short: 'T2', type: 'микроавтобус / фургон',
+      country: 'Германия (VW)', category: 'Автобусы', started: 1967, ended: 1979,
+      plant: 'Завод Volkswagen в Ганновере', builtCity: 'Ганновер', builtCountry: 'Германия',
+      builtNote: 'Ганновер (1967–1979); в Бразилии Kombi выпускалась до 1975 года, в Мексике — до 1986 года',
+      devCity: 'Ганновер', devBy: 'Volkswagen AG', devNote: 'Второе поколение Transporter',
+      engines: '1.6–2.0 (оппозитный бензин, воздушное охлаждение)', power: '48–70 л.с.',
+      gearbox: '4-ст. МКПП, 3-ст. АКПП',
+      desc: 'Второе поколение Transporter с узнаваемой панорамной передней частью и раздельным лобовым стеклом («Bay Window»). Выпускалось с 1967 по 1979 год, а в Бразилии и Мексике продержалось дольше.',
+      aliases: ['t2', 'т2', 'vw t2', 'volkswagen t2', 'bay window', 'бай виндоу', 'transporter t2', 'комби']
+    },
+    {
+      id: 'vw-t3', brand: 'Volkswagen', name: 'Volkswagen T3 (Transporter)', short: 'T3', type: 'микроавтобус / фургон',
+      country: 'Германия (VW)', category: 'Автобусы', started: 1979, ended: 1992,
+      plant: 'Завод Volkswagen в Ганновере', builtCity: 'Ганновер', builtCountry: 'Германия',
+      builtNote: 'Ганновер, Германия; Грац, Австрия (завод Steyr-Daimler-Puch); Претория, ЮАР',
+      devCity: 'Ганновер', devBy: 'Volkswagen AG', devNote: 'Третье поколение Transporter',
+      engines: '1.6–2.1 (оппозитный бензин), 1.6–2.5 (дизель и турбодизель)', power: '50–112 л.с.',
+      gearbox: '4/5-ст. МКПП, 3-ст. АКПП, полный привод Syncro',
+      desc: 'Третье поколение Transporter: последний «народный» фургон с задним расположением двигателя и оппозитным мотором. В 1985 году появилась полноприводная версия Syncro.',
+      aliases: ['t3', 'т3', 'vw t3', 'volkswagen t3', 'transporter t3', 'type 25', 't25', 'syncro']
+    },
+    {
+      id: 'vw-caddy', brand: 'Volkswagen', name: 'Volkswagen Caddy', short: 'Caddy', type: 'компактный фургон / пикап',
+      country: 'Германия / Польша (VW)', category: 'Автобусы', started: 1979, ended: null,
+      plant: 'Завод Volkswagen Poznań в Познани (Польша)', builtCity: 'Познань', builtCountry: 'Польша',
+      builtNote: 'Познань, Польша (с 1995 года); ранее — Уэстморленд, США (1979–1982), Сараево, Югославия (1982–1992), ЮАР',
+      devCity: 'Вольфсбург', devBy: 'Volkswagen AG', devNote: 'На базе Golf первого поколения',
+      engines: '1.0–2.0 (бензин), 1.5–2.0 TDI (дизель)', power: '55–150 л.с.',
+      gearbox: '5/6-ст. МКПП, 6/7-ст. DSG',
+      desc: 'Компактный развозной фургон и «городской пикап» на базе Golf первого поколения. Выпускается с 1979 года и считается родоначальником класса городских фургонов.',
+      aliases: ['caddy', 'кадди', 'кэдди', 'vw caddy', 'volkswagen caddy']
+    },
+    {
+      id: 'vw-crafter', brand: 'Volkswagen', name: 'Volkswagen Crafter', short: 'Crafter', type: 'большой фургон',
+      country: 'Германия / Польша (VW)', category: 'Автобусы', started: 2006, ended: null,
+      plant: 'Завод Volkswagen Poznań во Вжесне (Польша)', builtCity: 'Вжесня', builtCountry: 'Польша',
+      builtNote: 'Вжесня, Польша (с 2016); первое поколение (2006–2016) собирали в Дюссельдорфе и Людвигсфельде (Германия)',
+      devCity: 'Ганновер', devBy: 'Volkswagen Commercial Vehicles', devNote: 'Первое поколение — совместно с Mercedes-Benz (Sprinter)',
+      engines: '2.0 TDI (дизель), 2.0 TSI (бензин), 3.0 TDI V6, e-Crafter (электро)', power: '102–177 л.с.',
+      gearbox: '6-ст. МКПП, 8-ст. АКПП, 1-ст. редуктор (e-Crafter)',
+      desc: 'Тяжёлый фургон Volkswagen, крупнейший в гамме после LT. Первое поколение делило платформу с Mercedes-Benz Sprinter, второе (с 2016 года) — собственная разработка.',
+      aliases: ['crafter', 'крафтер', 'vw crafter', 'volkswagen crafter']
+    },
+    {
+      id: 'vw-lt', brand: 'Volkswagen', name: 'Volkswagen LT', short: 'LT', type: 'большой фургон',
+      country: 'Германия (VW)', category: 'Автобусы', started: 1975, ended: 2006,
+      plant: 'Завод Volkswagen в Ганновере', builtCity: 'Ганновер', builtCountry: 'Германия',
+      builtNote: 'Завод в Ганновере; также сборка в других странах',
+      devCity: 'Ганновер', devBy: 'Volkswagen AG', devNote: 'Первый большой фургон Volkswagen',
+      engines: '2.0–2.4 (бензин), 2.4 D, 2.5 TDI, 2.8 TDI (дизель)', power: '75–158 л.с.',
+      gearbox: '5/6-ст. МКПП, 4/5-ст. АКПП',
+      desc: 'Большой фургон Volkswagen, выпускавшийся с 1975 по 2006 год. Первое поколение имело характерную «ступеньку» кабины; в 1996 году вышло второе поколение, а на смену LT пришёл Crafter.',
+      aliases: ['lt', 'лт', 'vw lt', 'volkswagen lt', 'lt 35', 'lt35']
+    },
+    {
+      id: 'vw-california', brand: 'Volkswagen', name: 'Volkswagen California', short: 'California', type: 'кемпер',
+      country: 'Германия (VW)', category: 'Автобусы', started: 1988, ended: null,
+      plant: 'Завод Volkswagen Commercial Vehicles в Ганновере', builtCity: 'Ганновер', builtCountry: 'Германия',
+      builtNote: 'Ганновер (VWCV); до 2003 года переоборудование выполняла Westfalia в Рендсбурге',
+      devCity: 'Ганновер', devBy: 'Volkswagen Commercial Vehicles (ранее Westfalia)', devNote: 'Кемпер на базе Transporter',
+      engines: '2.0–2.5 (бензин), 1.9/2.0/2.5 TDI (дизель)', power: '75–204 л.с.',
+      gearbox: '5/6-ст. МКПП, 4/5/6-ст. АКПП/DSG',
+      desc: 'Кемпер на базе Transporter: кухня, спальные места и подъёмная крыша. Изначально переоборудовался Westfalia, а с 2003 года выпускается силами Volkswagen Commercial Vehicles.',
+      aliases: ['california', 'калифорния', 'vw california', 'volkswagen california', 'кемпер', 'westfalia']
+    },
+    {
+      id: 'vw-grand-california', brand: 'Volkswagen', name: 'Volkswagen Grand California', short: 'Grand California', type: 'кемпер',
+      country: 'Польша (VW)', category: 'Автобусы', started: 2019, ended: null,
+      plant: 'Завод Volkswagen Poznań во Вжесне (Польша)', builtCity: 'Вжесня', builtCountry: 'Польша',
+      builtNote: 'Вжесня (Польша), на заводе Volkswagen Poznań вместе с Crafter',
+      devCity: 'Ганновер', devBy: 'Volkswagen Commercial Vehicles', devNote: 'На базе Crafter',
+      engines: '2.0 TDI (дизель)', power: '177 л.с.',
+      gearbox: '8-ст. АКПП',
+      desc: 'Самый большой кемпер Volkswagen на базе Crafter: высота около 3 метров, полноценная душевая, кухня и спальня. Выпускается с 2019 года в версиях 600 и 680.',
+      aliases: ['grand california', 'гранд калифорния', 'vw grand california', 'volkswagen grand california']
+    }
+  ];
+
+  /* уже существующие в графе VW: распределяем по категориям, как в СССР/России */
+  const VW_CAT_OVERRIDE = { transporter: 'Автобусы', idbuzz: 'Автобусы', amarok: 'Грузовые' };
+  cars.forEach((c) => { if (c.section === 'vw' && c.vw && VW_CAT_OVERRIDE[c.vw]) c.category = VW_CAT_OVERRIDE[c.vw]; });
+  VW_EXTRA.forEach((c) => { cars.push(Object.assign({ section: 'vw', vw: null, limited: false }, c)); });
+
   window.VWCatalog = { cars, vwGeo: VW_GEO };
 })();

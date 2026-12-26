@@ -876,6 +876,37 @@ h1, h2, h3, h4, p { margin: 0; }
 .car-card__years { margin-left: auto; font-size: 11px; font-weight: 700; color: #d8d8d8; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .car-card__name { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.25; }
 .car-card__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: var(--muted); }
+.car-card__photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #1b1b1b;
+  border: 1px solid #333;
+  margin-bottom: 2px;
+}
+.car-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+.car-card:hover .car-card__photo img { transform: scale(1.04); }
+.car-card__sound {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: rgba(16,16,16,.82);
+  border: 1px solid rgba(255,255,255,.22);
+  color: #ffd86b;
+  font-size: 12px;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0,0,0,.45);
+}
 .car-card__desc {
   font-size: 11.5px;
   line-height: 1.42;
@@ -953,6 +984,27 @@ h1, h2, h3, h4, p { margin: 0; }
 .badge--vw { background: rgba(88,166,255,.14); color: #8ec3ff; border-color: rgba(88,166,255,.34); }
 
 .car-lead { font-size: 13px; line-height: 1.5; color: #dadada; }
+
+/* ── Фото и аудиозапись в карточке модели ── */
+.car-media { display: flex; flex-direction: column; gap: 9px; }
+.car-photo { margin: 0; border-radius: 9px; overflow: hidden; background: #171717; border: 1px solid #333; }
+.car-photo img { display: block; width: 100%; max-height: 300px; object-fit: cover; background: #191919; }
+.car-photo .car-credit { padding: 6px 9px 7px; background: #1c1c1c; border-top: 1px solid #2c2c2c; }
+.car-credit { font-size: 10.5px; line-height: 1.5; color: #9a9a9a; }
+.car-credit a { color: #8fb8ee; text-decoration: none; }
+.car-credit a:hover { text-decoration: underline; }
+.car-credit__k { font-weight: 700; color: #c4c4c4; text-transform: uppercase; font-size: 9.5px; letter-spacing: .4px; margin-right: 3px; }
+.car-credit__t { display: block; color: #b9b9b9; font-style: italic; }
+.media-note { display: block; margin-top: 4px; padding: 5px 8px; border-radius: 6px; background: rgba(240,178,50,.09); border: 1px solid rgba(240,178,50,.25); color: #e2c27c; font-size: 11.5px; line-height: 1.45; }
+.car-sound { display: flex; flex-direction: column; gap: 6px; padding: 9px 10px 10px; border-radius: 9px; background: #202020; border: 1px solid #323232; }
+.car-sound__head { display: flex; align-items: center; gap: 7px; }
+.car-sound__k { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #c4c4c4; }
+.match { font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 9px; border: 1px solid transparent; white-space: nowrap; }
+.match--exact { color: #8de2a5; background: rgba(107,211,138,.12); border-color: rgba(107,211,138,.32); }
+.match--type { color: #f0c775; background: rgba(240,178,50,.1); border-color: rgba(240,178,50,.3); }
+.car-audio { width: 100%; height: 38px; display: block; border-radius: 8px; background: #161616; }
+.car-sound__title { font-size: 12.5px; font-weight: 600; color: #f0f0f0; line-height: 1.35; }
+.car-sound .media-note { margin-top: 0; }
 
 .geo-facts { display: flex; flex-direction: column; gap: 7px; }
 .geo-fact {
