@@ -1,8 +1,8 @@
-/* Автосправочник — интерфейс: вкладки, детали узлов графа VW, чат и связка с каталогом. */
+/* Автосправочник — интерфейс: вкладки, карточки двигателей и коробок передач VW, чат и связка с каталогом. */
 (function () {
   'use strict';
   const { engines, gearboxes, models } = window.VW;
-  const G = window.VWGraph, Chat = window.VWChat;
+  const Chat = window.VWChat;
   const CatalogUI = window.VWCatalogUI || null;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -10,30 +10,27 @@
   const ccText = (e) => (e.disp ? `${e.cc} см³ (${String(e.disp).replace('.', ',')} л)` : 'нет — электромотор');
   const TYPE_LABEL = { 'робот': 'робот (DSG)', 'механика': 'механика', 'автомат': 'автомат', 'редуктор': 'редуктор' };
 
-  const TABS = ['graph', 'catalog', 'geo'];
+  const TABS = ['catalog', 'geo'];
   const TAB_HINT = {
-    graph: 'Колесо мыши — масштаб · перетаскивание фона — сдвиг · клик по узлу — характеристики',
     catalog: 'Клик по карточке — подробная информация: годы выпуска, завод, город сборки и разработка',
     geo: 'Где собирали, когда выпускали и где придумали — поиск, фильтры и сортировка по всей таблице'
   };
-  let activeTab = 'graph';
-  let graphHiddenAtLeastOnce = false;
+  let activeTab = 'catalog';
 
-  const details = $('details'), detailsBody = $('detailsBody'), messages = $('messages');
-  const input = $('chatInput'), form = $('chatForm');
+  const messages = $('messages'), input = $('chatInput'), form = $('chatForm');
+  const nodePanel = $('nodePanel'), nodeBackdrop = $('nodeBackdrop');
 
   const chip = {
-    model: (m) => `<button class="chip chip--model" data-node="model:${m.id}">${esc(m.short)}</button>`,
-    engine: (e) => `<button class="chip chip--engine" data-node="engine:${e.id}">${esc(e.name)}</button>`,
-    gear: (g) => `<button class="chip chip--gearbox" data-node="gearbox:${g.id}">${esc(g.name)}</button>`
+    model: (m) => `<button type="button" class="chip chip--model" data-node="model:${esc(m.id)}">${esc(m.short)}</button>`,
+    engine: (e) => `<button type="button" class="chip chip--engine" data-node="engine:${esc(e.id)}">${esc(e.name)}</button>`,
+    gear: (g) => `<button type="button" class="chip chip--gearbox" data-node="gearbox:${esc(g.id)}">${esc(g.name)}</button>`
   };
   const kv = (pairs) => `<dl class="kv-grid">${pairs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>`;
 
   /* ───────────── вкладки ───────────── */
   function showTab(name) {
-    if (TABS.indexOf(name) < 0) name = 'graph';
+    if (TABS.indexOf(name) < 0) name = 'catalog';
     if (name !== 'catalog' && CatalogUI && CatalogUI.currentCar) CatalogUI.closeCar();
-    if (activeTab === 'graph' && name !== 'graph') graphHiddenAtLeastOnce = true;
     activeTab = name;
     document.querySelectorAll('#tabs .tab').forEach((b) => {
       const on = b.dataset.tab === name;
@@ -48,7 +45,7 @@
     if (hint) hint.textContent = TAB_HINT[name] || '';
   }
 
-  /* ───────────── панель характеристик узла графа ───────────── */
+  /* ───────────── карточка двигателя / коробки / модели VW ───────────── */
   const modelsUsingEngine = (eid) => models.filter((m) => m.gens.some((g) => g.eng && g.eng[eid]));
   const modelsUsingGearbox = (gid) => models.filter((m) => m.gens.some((g) => (g.gears || []).includes(gid)));
   const enginesUsingGearbox = (gid) => Object.values(engines).filter((e) => e.gearboxes.includes(gid));
@@ -77,7 +74,7 @@
         }).join('');
         html += `<table class="spec-table"><thead><tr><th>Двигатель</th><th>Объём</th><th>Мощность</th><th>0–100</th></tr></thead><tbody>${rows}</tbody></table>`;
         const gs = (g.gears || []).map((id) => gearboxes[id]).filter(Boolean);
-        html += `<div class="chip-row">${gs.map(chip.gear).join('')}</div>`;
+        if (gs.length) html += `<div class="chip-row">${gs.map(chip.gear).join('')}</div>`;
       } else {
         html += `<div class="gen__text">${esc(g.text || '')}</div>`;
         if (g.legacyGears) html += `<div class="gen__drive">Коробки: ${esc(g.legacyGears)}</div>`;
@@ -88,7 +85,7 @@
     html += `</div></div>`;
     const vcar = CatalogUI && CatalogUI.cars.find((c) => c.section === 'vw' && c.vw === m.id);
     if (vcar) {
-      html += `<div class="car-actions"><button type="button" class="btn" data-car-link="${esc(vcar.id)}">Где и когда: завод, город, годы</button></div>`;
+      html += `<div class="car-actions"><button type="button" class="btn btn--accent" data-car-link="${esc(vcar.id)}">Открыть карточку в каталоге: завод, город, фото и звук</button></div>`;
     }
     html += `<p class="d-note">Данные справочные: комплектации зависят от рынка и года выпуска.</p>`;
     return html;
@@ -125,44 +122,92 @@
     return html;
   }
 
-  function openDetails(nodeId) {
-    const n = G.getNode(nodeId);
-    if (!n) return;
-    const r = n.ref;
-    const badge = $('detailsBadge');
-    badge.className = 'badge';
-    if (n.kind === 'model') {
-      badge.textContent = 'Модель';
-      $('detailsTitle').textContent = r.name;
-      $('detailsSubtitle').textContent = `${r.cls} · с ${r.since} года`;
-      detailsBody.innerHTML = modelDetails(r);
-    } else if (n.kind === 'engine') {
-      badge.classList.add('badge--engine');
-      badge.textContent = 'Двигатель';
-      $('detailsTitle').textContent = r.name;
-      $('detailsSubtitle').textContent = `${r.fuel} · ${r.layout} · ${r.family}`;
-      detailsBody.innerHTML = engineDetails(r);
-    } else {
-      badge.classList.add('badge--gearbox');
-      badge.textContent = 'Коробка передач';
-      $('detailsTitle').textContent = r.name;
-      $('detailsSubtitle').textContent = `${TYPE_LABEL[r.type] || r.type}${r.gears > 1 ? ', ' + r.gears + ' ступеней' : ''}${r.clutch ? ', ' + r.clutch + ' сцепление' : ''}`;
-      detailsBody.innerHTML = gearboxDetails(r);
+  let nodeCur = null;
+  let nodeHistory = [];
+
+  function resolveNode(nodeId) {
+    const s = String(nodeId || '');
+    const k = s.indexOf(':');
+    if (k < 0) return null;
+    const kind = s.slice(0, k), id = s.slice(k + 1);
+    if (kind === 'model') {
+      const m = models.find((x) => x.id === id);
+      if (!m) return null;
+      return {
+        kind, ref: m, badge: 'Модель',
+        title: m.name, subtitle: `${m.cls} · с ${m.since} года`,
+        body: () => modelDetails(m)
+      };
     }
-    details.classList.remove('is-hidden');
-    detailsBody.scrollTop = 0;
-    const stageW = $('stage').clientWidth;
-    G.setInset(stageW > 880 ? 452 : 0);
+    if (kind === 'engine' && engines[id]) {
+      const e = engines[id];
+      return {
+        kind, ref: e, badge: 'Двигатель',
+        title: e.name, subtitle: `${e.fuel} · ${e.layout} · ${e.family}`,
+        body: () => engineDetails(e)
+      };
+    }
+    if (kind === 'gearbox' && gearboxes[id]) {
+      const g = gearboxes[id];
+      return {
+        kind, ref: g, badge: 'Коробка передач',
+        title: g.name,
+        subtitle: `${TYPE_LABEL[g.type] || g.type}${g.gears > 1 ? ', ' + g.gears + ' ступеней' : ''}${g.clutch ? ', ' + g.clutch + ' сцепление' : ''}`,
+        body: () => gearboxDetails(g)
+      };
+    }
+    return null;
   }
 
-  function closeDetails() { details.classList.add('is-hidden'); G.setInset(0); }
-
-  function openGraphNode(nodeId) {
-    if (!G.getNode(nodeId)) return false;
-    showTab('graph');
-    openDetails(nodeId);
-    G.selectNode(nodeId);
+  function renderNode() {
+    if (!nodePanel) return false;
+    const n = resolveNode(nodeCur);
+    if (!n) { closeNode(); return false; }
+    const badgeCls = n.kind === 'engine' ? ' badge--engine' : n.kind === 'gearbox' ? ' badge--gearbox' : '';
+    nodePanel.innerHTML = `<div class="details__head">
+      <div>
+        <span class="badge${badgeCls}">${esc(n.badge)}</span>
+        <h2>${esc(n.title)}</h2>
+        <p>${esc(n.subtitle)}</p>
+      </div>
+      <div class="node-btns">
+        ${nodeHistory.length ? `<button type="button" class="node-back" data-node-back title="Вернуться к предыдущей карточке">← Назад</button>` : ''}
+        <button type="button" class="icon-btn" data-node-close title="Закрыть">✕</button>
+      </div>
+    </div>
+    <div class="details__body">${n.body()}</div>`;
+    nodePanel.dataset.node = nodeCur;
+    nodePanel.classList.remove('is-hidden');
+    if (nodeBackdrop) nodeBackdrop.classList.remove('is-hidden');
+    const body = nodePanel.querySelector('.details__body');
+    if (body) body.scrollTop = 0;
     return true;
+  }
+
+  function openNode(nodeId, opts) {
+    if (!resolveNode(nodeId)) return false;
+    opts = opts || {};
+    if (opts.push && nodeCur && nodeCur !== nodeId) nodeHistory.push(nodeCur);
+    else if (!opts.back) nodeHistory = [];
+    nodeCur = nodeId;
+    return renderNode();
+  }
+
+  function nodeBack() {
+    if (!nodeHistory.length) return false;
+    nodeCur = nodeHistory.pop();
+    return renderNode();
+  }
+
+  function closeNode() {
+    nodeCur = null;
+    nodeHistory = [];
+    if (nodePanel) {
+      nodePanel.classList.add('is-hidden');
+      nodePanel.innerHTML = '';
+      nodePanel.removeAttribute('data-node');
+    }
+    if (nodeBackdrop) nodeBackdrop.classList.add('is-hidden');
   }
 
   /* ───────────── чат ───────────── */
@@ -224,10 +269,7 @@
   }
 
   function applyAnswer(res, question) {
-    const nq = Chat.norm(question || '');
-    const generic = /^(какие|список|что такое|что есть|что ты|сколько|как пользоваться|помощь|перечисли|где и когда)/.test(nq);
-
-    // 1) ответ по каталогу: показываем строку в «Где и когда» или карточку в «Каталоге»
+    // ответ по каталогу: показываем строку в «Где и когда» или карточку в «Каталоге»
     if (res.view === 'geo' && res.car && CatalogUI) {
       CatalogUI.showGeoRow(res.car);
     } else if (res.car && CatalogUI) {
@@ -236,31 +278,18 @@
       if (CatalogUI) CatalogUI.closeCar();
       showTab(res.view);
     }
-
-    // 2) ответ по графу VW: подсветка узлов
-    const focus = (res.focus || []).filter(Boolean);
-    if (!focus.length) { G.clearHighlight(); return; }
-    if (!generic) showTab('graph');
-    const openPrimary = focus.length <= 8 && !(generic && focus.length > 4);
-    if (openPrimary) {
-      const primary = focus.find((id) => id.startsWith('model:')) || focus[0];
-      if (primary && G.getNode(primary)) openDetails(primary); else closeDetails();
-    } else {
-      closeDetails();
-    }
-    G.focusNodes(focus, { pulse: true, maxK: focus.length > 12 ? 0.7 : 0.95 });
   }
 
-  /* deep links: #tab=catalog|geo|graph, #car=<id>, #geo=<id>, #ask=вопрос, #node=model:golf, #fit=1 */
+  /* deep links: #tab=catalog|geo, #car=<id>, #geo=<id>, #ask=вопрос, #node=engine:<id> */
   function applyHash() {
     const h = location.hash.replace(/^#/, '');
     if (!h) return;
     const params = new URLSearchParams(h);
     const tab = params.get('tab');
     if (tab && TABS.indexOf(tab) >= 0) showTab(tab);
-    if (params.get('fit')) { showTab('graph'); G.fitAll(false); }
     const node = params.get('node');
-    if (node && G.getNode(node)) { showTab('graph'); openDetails(node); G.selectNode(node); }
+    if (node && resolveNode(node)) openNode(node);
+    else closeNode();
     const car = params.get('car');
     if (car && CatalogUI && CatalogUI.byId[car]) CatalogUI.openInCatalog(car, { flash: true });
     const geoCar = params.get('geo');
@@ -277,7 +306,7 @@
       const carBtn = e.target.closest('[data-car]');
       if (carBtn && CatalogUI) { CatalogUI.openInCatalog(carBtn.dataset.car, { flash: true }); return; }
       const nodeBtn = e.target.closest('[data-node]');
-      if (nodeBtn) openGraphNode(nodeBtn.dataset.node);
+      if (nodeBtn) openNode(nodeBtn.dataset.node);
     });
     $('chatClear').addEventListener('click', () => {
       chatGen++;
@@ -290,7 +319,7 @@
   function welcome() {
     const hello = Chat.answer('');
     addBot(
-      `<h4>Здравствуйте! Я — автоассистент справочника</h4><p>Помогу с <b>Volkswagen</b> (модели, двигатели, коробки, поколения), а также с автомобилями <b>СССР и России</b>: когда выпускались, где их собирали и где придумали.</p><p class="muted">Нажмите на подсказку ниже или напишите свой вопрос. Например: «Когда выпускался ВАЗ-2107?», «Где собирали Москвич-412?» или «Какой объём у Golf 2.0 TSI?».</p>`,
+      `<h4>Здравствуйте! Я — автоассистент справочника</h4><p>Помогу с <b>Volkswagen</b> (модели, поколения, двигатели, коробки, привод), а также с автомобилями <b>СССР и России</b>: когда выпускались, где их собирали и где придумали.</p><p class="muted">Нажмите на подсказку ниже или напишите свой вопрос. Чипы двигателей и коробок в ответах и карточках моделей открывают подробную карточку с характеристиками. Например: «Когда выпускался ВАЗ-2107?», «Где собирали Москвич-412?» или «Какой объём у Golf 2.0 TSI?».</p>`,
       hello.chips
     );
   }
@@ -314,11 +343,6 @@
 
   /* ───────────── запуск ───────────── */
   function init() {
-    G.init({
-      onSelect: (id) => { openDetails(id); },
-      onEmpty: () => { G.clearHighlight(); closeDetails(); }
-    });
-
     const tabsEl = $('tabs');
     if (tabsEl) {
       tabsEl.addEventListener('click', (e) => {
@@ -329,43 +353,43 @@
       if (cnt && CatalogUI) cnt.textContent = CatalogUI.cars.length;
     }
 
-    $('btnFit').addEventListener('click', () => { showTab('graph'); G.fitAll(true); });
-    $('btnZoomIn').addEventListener('click', () => G.zoomBy(1.25));
-    $('btnZoomOut').addEventListener('click', () => G.zoomBy(1 / 1.25));
-    $('btnZoomReset').addEventListener('click', () => G.resetView());
-    $('detailsClose').addEventListener('click', () => { closeDetails(); G.clearHighlight(); });
-
-    detailsBody.addEventListener('click', (e) => {
-      const carBtn = e.target.closest('[data-car-link]');
-      if (carBtn && CatalogUI) { CatalogUI.openInCatalog(carBtn.dataset.carLink, { flash: true }); return; }
-      const b = e.target.closest('[data-node]');
-      if (!b) return;
-      const id = b.dataset.node;
-      if (G.getNode(id)) { openDetails(id); G.selectNode(id); }
-    });
-
-    // не даём «+»/«−» в полях поиска и списках масштабировать скрытый граф
-    window.addEventListener('keydown', (e) => {
-      const t = e.target;
-      if (!t || !t.tagName) return;
-      if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT') {
-        if (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '_') e.stopPropagation();
-      }
-    }, true);
+    if (nodePanel) {
+      nodePanel.addEventListener('click', (e) => {
+        if (e.target.closest('[data-node-close]')) { closeNode(); return; }
+        if (e.target.closest('[data-node-back]')) { nodeBack(); return; }
+        const carBtn = e.target.closest('[data-car-link]');
+        if (carBtn && CatalogUI) {
+          const id = carBtn.dataset.carLink;
+          closeNode();
+          CatalogUI.openInCatalog(id, { flash: true });
+          return;
+        }
+        const b = e.target.closest('[data-node]');
+        if (b) openNode(b.dataset.node, { push: true });
+      });
+      if (nodeBackdrop) nodeBackdrop.addEventListener('click', closeNode);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nodeCur) {
+          closeNode();
+          e.preventDefault();
+          if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        }
+      }, true);
+    }
 
     bindChat();
     buildQuickChips();
     welcome();
-    showTab('graph');
+    showTab('catalog');
     input.focus({ preventScroll: true });
     applyHash();
     window.addEventListener('hashchange', applyHash);
   }
 
   window.VWApp = {
-    showTab, openGraphNode,
+    showTab, openNode, openGraphNode: openNode, closeNode,
     get tab() { return activeTab; },
-    get graphWasHidden() { return graphHiddenAtLeastOnce; }
+    get node() { return nodeCur; }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

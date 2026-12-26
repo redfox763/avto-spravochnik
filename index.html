@@ -18,7 +18,6 @@
     </div>
     <div class="topbar__right">
       <span class="topbar__hint">Локальный офлайн-справочник · чистый HTML/CSS/JS · без интернета и сборки</span>
-      <button class="btn" id="btnFit" title="Показать весь граф">Показать весь граф</button>
     </div>
   </header>
 
@@ -26,52 +25,15 @@
     <section class="stage" id="stage">
       <div class="stagebar">
         <nav class="tabs" id="tabs" role="tablist" aria-label="Разделы приложения">
-          <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="graph">Граф VW</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="catalog">Каталог <span class="tab__count">234</span></button>
+          <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="catalog">Каталог <span class="tab__count">234</span></button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-tab="geo">Где и когда</button>
         </nav>
-        <span class="stagebar__hint" id="stageHint">Колесо мыши — масштаб · перетаскивание фона — сдвиг · клик по узлу — характеристики</span>
+        <span class="stagebar__hint" id="stageHint">Клик по карточке — подробная информация: годы выпуска, завод, город сборки и разработка</span>
       </div>
 
       <div class="views" id="views">
-        <!-- ── Граф Volkswagen ── -->
-        <div class="view view--graph" id="viewGraph">
-          <div class="viewport" id="viewport">
-            <div class="world" id="world">
-              <svg class="edges" id="edges" width="2400" height="2600" aria-hidden="true"></svg>
-              <div class="nodes" id="nodes"></div>
-            </div>
-          </div>
-
-          <div class="zoom" aria-label="Масштаб">
-            <button class="zoom__btn" id="btnZoomIn" title="Приблизить">+</button>
-            <button class="zoom__btn" id="btnZoomOut" title="Отдалить">−</button>
-            <button class="zoom__btn" id="btnZoomReset" title="Сбросить масштаб">1:1</button>
-          </div>
-
-          <div class="legend" id="legend">
-            <span class="legend__item"><i class="dot dot--model"></i>Модель</span>
-            <span class="legend__item"><i class="dot dot--engine"></i>Двигатель</span>
-            <span class="legend__item"><i class="dot dot--gearbox"></i>Коробка</span>
-            <span class="legend__sep"></span>
-            <span class="legend__hint">● порт — связь</span>
-          </div>
-
-          <aside class="details is-hidden" id="details" aria-label="Характеристики узла">
-            <div class="details__head">
-              <div>
-                <span class="badge" id="detailsBadge">Модель</span>
-                <h2 id="detailsTitle">—</h2>
-                <p id="detailsSubtitle">—</p>
-              </div>
-              <button class="icon-btn" id="detailsClose" title="Закрыть">✕</button>
-            </div>
-            <div class="details__body" id="detailsBody"></div>
-          </aside>
-        </div>
-
         <!-- ── Каталог моделей ── -->
-        <div class="view view--catalog is-hidden" id="viewCatalog">
+        <div class="view view--catalog" id="viewCatalog">
           <aside class="cat-side" id="catSide" aria-label="Разделы каталога"></aside>
           <div class="cat-main">
             <div class="cat-toolbar">
@@ -155,6 +117,10 @@
           </div>
         </div>
 
+        <!-- ── Карточка двигателя / коробки передач (поверх каталога и таблицы) ── -->
+        <div class="node-backdrop is-hidden" id="nodeBackdrop"></div>
+        <aside class="details details--node is-hidden" id="nodePanel" aria-label="Характеристики двигателя или коробки передач"></aside>
+
         <!-- ── Панель карточки модели (поверх каталога и таблицы) ── -->
         <aside class="details details--car is-hidden" id="carPanel" aria-label="Карточка автомобиля"></aside>
 
@@ -187,7 +153,6 @@
   <script src="js/catalog-data.js"></script>
   <script src="js/media-data.js"></script>
   <script src="js/chat.js"></script>
-  <script src="js/graph.js"></script>
   <script src="js/catalog.js"></script>
   <script src="js/ui.js"></script>
 </body>

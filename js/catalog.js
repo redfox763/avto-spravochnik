@@ -281,7 +281,7 @@
       ])}</div>`;
     html += vwBlock(c);
     html += `<div class="car-actions">
-      ${c.section === 'vw' && c.vw ? `<button type="button" class="btn btn--accent" data-vw-node="model:${esc(c.vw)}">Открыть в графе VW</button>` : ''}
+      ${c.section === 'vw' && c.vw ? `<button type="button" class="btn btn--accent" data-vw-node="model:${esc(c.vw)}">Двигатели и коробки VW</button>` : ''}
       <button type="button" class="btn" data-car-geo="${esc(c.id)}">Показать в «Где и когда»</button>
       <button type="button" class="btn" data-car-catalog="${esc(c.id)}">Найти в каталоге</button>
     </div>
@@ -292,6 +292,7 @@
   function openCar(id, opts) {
     const c = byId[id];
     if (!c || !el.panel) return false;
+    if (window.VWApp && window.VWApp.closeNode) window.VWApp.closeNode();
     currentCar = id;
     el.panel.innerHTML = panelHtml(c);
     el.panel.dataset.car = id;
@@ -365,11 +366,7 @@
       const catBtn = e.target.closest('[data-car-catalog]');
       if (catBtn) { openInCatalog(catBtn.dataset.carCatalog); return; }
       const vwBtn = e.target.closest('[data-vw-node]');
-      if (vwBtn) {
-        const node = vwBtn.dataset.vwNode;
-        closeCar();
-        if (window.VWApp && window.VWApp.openGraphNode) window.VWApp.openGraphNode(node);
-      }
+      if (vwBtn && window.VWApp && window.VWApp.openNode) window.VWApp.openNode(vwBtn.dataset.vwNode);
     });
   }
 
