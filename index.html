@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Автосправочник — Volkswagen · СССР · Россия: модели, заводы, годы выпуска</title>
+  <title>Автосправочник — Volkswagen · Audi · СССР · Россия · Спорт: модели, заводы, цены</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,7 +13,7 @@
       <div class="brand__logo">АС</div>
       <div class="brand__text">
         <h1>Автосправочник</h1>
-        <p>Volkswagen · СССР · Россия — модели, заводы, годы выпуска и разработка</p>
+        <p>Volkswagen · Audi · СССР · Россия · Спорт — модели, поколения, заводы, годы выпуска, цены и разработка</p>
       </div>
     </div>
     <div class="topbar__right">
@@ -25,8 +25,9 @@
     <section class="stage" id="stage">
       <div class="stagebar">
         <nav class="tabs" id="tabs" role="tablist" aria-label="Разделы приложения">
-          <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="catalog">Каталог <span class="tab__count">234</span></button>
+          <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="catalog">Каталог <span class="tab__count">388</span></button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-tab="geo">Где и когда</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="prices">Цены</button>
         </nav>
         <span class="stagebar__hint" id="stageHint">Клик по карточке — подробная информация: годы выпуска, завод, город сборки и разработка</span>
       </div>
@@ -39,7 +40,7 @@
             <div class="cat-toolbar">
               <div class="search">
                 <span class="search__icon" aria-hidden="true">⌕</span>
-                <input class="search__input" id="catSearch" type="text" placeholder="Поиск: ВАЗ-2107, Нива, ГАЗ-66, КамАЗ, Тольятти…" aria-label="Поиск по каталогу" autocomplete="off">
+                <input class="search__input" id="catSearch" type="text" placeholder="Поиск: ВАЗ-2107, Нива, Passat B5, Audi A4, Москвич 8, спорт…" aria-label="Поиск по каталогу" autocomplete="off">
                 <button class="search__clear" id="catSearchClear" type="button" title="Очистить поиск" hidden>✕</button>
               </div>
               <select class="select" id="catSort" aria-label="Сортировка каталога" title="Сортировка">
@@ -64,7 +65,7 @@
           <div class="geo-head">
             <div>
               <h2 class="geo-title">Где и когда</h2>
-              <p class="geo-lead">Завод и город сборки, годы выпуска, место и автор разработки — по всем автомобилям каталога, включая Volkswagen.</p>
+              <p class="geo-lead">Завод и город сборки, годы выпуска, место и автор разработки — по всем автомобилям каталога, включая Volkswagen, Audi, российские новинки и спортивные машины.</p>
             </div>
             <span class="geo-count" id="geoCount"></span>
           </div>
@@ -79,6 +80,8 @@
               <option value="ussr">СССР</option>
               <option value="russia">Россия</option>
               <option value="vw">Volkswagen</option>
+              <option value="audi">Audi</option>
+              <option value="sport">Спорт</option>
             </select>
             <select class="select" id="geoCategory" aria-label="Категория">
               <option value="">Все категории</option>
@@ -117,6 +120,72 @@
           </div>
         </div>
 
+        <!-- ── Цены: б/у и новые у дилера, средний ценовой сегмент ── -->
+        <div class="view view--prices is-hidden" id="viewPrices">
+          <div class="geo-head">
+            <div>
+              <h2 class="geo-title">Цены</h2>
+              <p class="geo-lead">Ориентировочные средние цены вторичного рынка (б/у) и новые у дилера — для моделей, которые ещё выпускаются. Ценовые сегменты: бюджетный, средний, премиальный и люкс.</p>
+            </div>
+            <span class="geo-count" id="priceCount"></span>
+          </div>
+          <div class="price-summary" id="priceSummary" aria-label="Сводка по ценовым сегментам"></div>
+          <div class="geo-filters">
+            <div class="search search--geo">
+              <span class="search__icon" aria-hidden="true">⌕</span>
+              <input class="search__input" id="priceSearch" type="text" placeholder="Поиск: Passat B5, Audi A4, Москвич 8, средний сегмент…" aria-label="Поиск по ценам" autocomplete="off">
+              <button class="search__clear" id="priceSearchClear" type="button" title="Очистить поиск" hidden>✕</button>
+            </div>
+            <select class="select" id="priceSection" aria-label="Раздел">
+              <option value="all">Все разделы</option>
+              <option value="ussr">СССР</option>
+              <option value="russia">Россия</option>
+              <option value="vw">Volkswagen</option>
+              <option value="audi">Audi</option>
+              <option value="sport">Спорт</option>
+            </select>
+            <select class="select" id="priceSeg" aria-label="Ценовой сегмент">
+              <option value="all">Все сегменты</option>
+              <option value="budget">Бюджетный (до 1,5 млн ₽)</option>
+              <option value="middle">Средний (1,5–4 млн ₽)</option>
+              <option value="premium">Премиальный (4–10 млн ₽)</option>
+              <option value="lux">Люкс (от 10 млн ₽)</option>
+            </select>
+            <select class="select" id="priceKind" aria-label="Тип цены">
+              <option value="all">Б/у и новые</option>
+              <option value="used">Только б/у</option>
+              <option value="new">Только новые у дилера</option>
+            </select>
+            <select class="select" id="priceSort" aria-label="Сортировка цен">
+              <option value="default">По разделам и цене</option>
+              <option value="seg">По сегментам (от бюджетного)</option>
+              <option value="cheap">Сначала дешёвые</option>
+              <option value="expensive">Сначала дорогие</option>
+              <option value="name">По названию (А–Я)</option>
+              <option value="newest">Сначала новые модели</option>
+              <option value="oldest">Сначала старые модели</option>
+            </select>
+            <button class="btn btn--ghost" id="priceReset" type="button" title="Сбросить все фильтры">Сбросить</button>
+          </div>
+          <div class="geo-scroll" id="priceScroll">
+            <table class="geo-table price-table" id="priceTable">
+              <thead>
+                <tr>
+                  <th class="col-car">Автомобиль</th>
+                  <th class="col-years">Годы выпуска</th>
+                  <th class="col-seg">Сегмент</th>
+                  <th class="col-avg">Б/у, средняя</th>
+                  <th class="col-range">Б/у, диапазон</th>
+                  <th class="col-new">Новый у дилера</th>
+                </tr>
+              </thead>
+              <tbody id="priceBody"></tbody>
+            </table>
+            <div class="cat-empty" id="priceEmpty" hidden><b>Ничего не найдено.</b><span>Попробуйте изменить запрос, сегмент или сбросить фильтры.</span><button type="button" class="btn" id="priceEmptyReset">Сбросить фильтры</button></div>
+            <p class="price-disclaimer">Цены ориентировочные: средние по открытым объявлениям и прайс-листам 2025–2026 гг., округлённые; для редких и коллекционных моделей — оценка по сделкам. Не является офертой. Для Volkswagen и Audi новые цены — у дилера, в том числе по параллельному импорту.</p>
+          </div>
+        </div>
+
         <!-- ── Карточка двигателя / коробки передач (поверх каталога и таблицы) ── -->
         <div class="node-backdrop is-hidden" id="nodeBackdrop"></div>
         <aside class="details details--node is-hidden" id="nodePanel" aria-label="Характеристики двигателя или коробки передач"></aside>
@@ -151,9 +220,13 @@
 
   <script src="js/data.js"></script>
   <script src="js/catalog-data.js"></script>
+  <script src="js/catalog-new.js"></script>
+  <script src="js/extra-data.js"></script>
+  <script src="js/prices-data.js"></script>
   <script src="js/media-data.js"></script>
   <script src="js/chat.js"></script>
   <script src="js/catalog.js"></script>
+  <script src="js/prices.js"></script>
   <script src="js/ui.js"></script>
 </body>
 </html>

@@ -11,6 +11,9 @@
   /* ───────────── утилиты ───────────── */
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const norm = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\u00a0/g, ' ').replace(/(\d),(\d)/g, '$1.$2').replace(/\s+/g, ' ').trim();
+  // кириллические двойники латинских букв в обозначениях поколений: «а4 б8» → «a4 b8»
+  const HOMO = { 'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'к': 'k', 'м': 'm', 'н': 'h', 'о': 'o', 'р': 'p', 'с': 'c', 'т': 't', 'у': 'y', 'х': 'x' };
+  const hom = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[абвгдекмнорстух]/g, (ch) => HOMO[ch] || ch).replace(/\s+/g, ' ').trim();
   const divider = '<div class="answer-divider"></div>';
   const ccText = (e) => (e.disp ? `${e.cc} см³ (${String(e.disp).replace('.', ',')} л)` : 'нет — электромотор');
   const ccShort = (e) => (e.disp ? `${e.cc} см³` : '—');
@@ -28,8 +31,14 @@
   /* ───────────── поиск сущностей ───────────── */
   const ORD = { 'перв': 1, 'втор': 2, 'трет': 3, 'четверт': 4, 'пят': 5, 'шест': 6, 'седьм': 7, 'восьм': 8, 'девят': 9 };
 
+  function hasAlias(n, a) {
+    if (!a) return false;
+    const q = a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^a-zа-яё])' + q + '([^a-zа-яё]|$)').test(n);
+  }
+
   function findModels(n) {
-    return models.filter((m) => m.aliases.some((a) => n.includes(a)));
+    return models.filter((m) => m.aliases.some((a) => hasAlias(n, a)));
   }
 
   function findGen(model, n) {
@@ -285,8 +294,8 @@
   /* ───────────── отрисовка: модели и поколения ───────────── */
   function followUpModel(model, gen) {
     return gen
-      ? [`Коробки ${model.short} ${gen.code}`, `Объём ${model.short} ${gen.code}`, `Мощность ${model.short} ${gen.code}`]
-      : [`Двигатели ${model.short}`, `Коробки ${model.short}`, `Привод ${model.short}`, `Поколения ${model.short}`];
+      ? [`Коробки ${model.short} ${gen.code}`, `Объём ${model.short} ${gen.code}`, `Мощность ${model.short} ${gen.code}`, `Что ломается у ${model.short} ${gen.code}?`]
+      : [`Двигатели ${model.short}`, `Коробки ${model.short}`, `Привод ${model.short}`, `Поколения ${model.short}`, `Что ломается у ${model.short}?`, `Ликвидный ли ${model.short}?`];
   }
 
   function modelSummary(model) {
@@ -426,58 +435,65 @@
   }
 
   function statsAnswer() {
+    const withNewN = Object.values(PRICES).filter((p) => p.new).length;
     const catalog = CAT_STATS.total
-      ? `<li><b>${CAT_STATS.total}</b> автомобилей в каталоге: <b>${CAT_STATS.ussr}</b> СССР, <b>${CAT_STATS.russia}</b> Россия, <b>${CAT_STATS.vw}</b> Volkswagen; из них <b>${CAT_STATS.active}</b> выпускается сейчас</li>`
+      ? `<li><b>${CAT_STATS.total}</b> автомобилей в каталоге: <b>${CAT_STATS.ussr}</b> СССР, <b>${CAT_STATS.russia}</b> Россия, <b>${CAT_STATS.vw}</b> Volkswagen, <b>${CAT_STATS.audi}</b> Audi, <b>${CAT_STATS.sport}</b> спорт и гонки; из них <b>${CAT_STATS.active}</b> выпускается сейчас</li><li><b>${Object.keys(PRICES).length}</b> моделей с ориентировочными <b>ценами</b>: б/у и новые у дилера, четыре ценовых сегмента; новых у дилера — <b>${withNewN}</b></li>`
       : '';
     return {
       html: `<h4>Что есть в справочнике</h4><ul><li><b>${MODEL_COUNT}</b> моделей Volkswagen в базе</li><li><b>${ENGINE_COUNT}</b> двигателей — от 1.0 TSI до 5.0 V10 TDI и электромотора MEB</li><li><b>${GEARBOX_COUNT}</b> коробок передач: МКПП, DSG, классические автоматы и редуктор</li>${catalog}</ul><p>Всё работает локально: без интернета, API-ключей и нейросетей.</p>`,
-      focus: [], chips: ['Какие модели есть?', 'Какие модели ВАЗ?', 'Какие грузовики СССР?', 'Где придумали Ниву?']
+      focus: [], chips: ['Какие модели Audi есть?', 'Какие спортивные машины есть?', 'Средний ценовой сегмент', 'Сколько стоит б/у Passat B5?']
     };
   }
 
   function greetingAnswer() {
     return {
-      html: '<p>Привет! Я — автоассистент справочника. Отвечаю про Volkswagen (модели, двигатели, коробки, поколения), а также про автомобили СССР и России: когда выпускались, где их собирали и где придумали.</p><p>Например: «Когда выпускался ВАЗ-2107?», «Где собирали Москвич-412?», «Какой объём у Golf 2.0 TSI?».</p>',
-      focus: [], chips: SAMPLE_QUESTIONS.slice(0, 3)
+      html: '<p>Привет! Я — автоассистент справочника. Отвечаю про Volkswagen и Audi (модели, поколения, двигатели, коробки), автомобили СССР, России и спортивные/гоночные машины: когда выпускались, где их собирали и придумали, для чего создавались, что чаще ломается, насколько они ликвидны и <b>сколько стоят</b> — б/у и новые у дилера.</p><p>Например: «Сколько стоит б/у Passat B5?», «Что ломается у Audi A4?», «Ликвидный ли Москвич 8?», «Какие спортивные машины есть?», «Средний ценовой сегмент».</p>',
+      focus: [], chips: ['Сколько стоит б/у Passat B5?', 'Что ломается у Audi A4?', 'Какие спортивные машины есть?', 'Средний ценовой сегмент']
     };
   }
 
   function helpAnswer() {
     return {
-      html: `<h4>Что я умею</h4><ul><li>Рассказывать о <b>моделях VW</b>: поколения, годы, двигатели, коробки, привод.</li><li>Отвечать про <b>двигатели</b> и <b>коробки</b> Volkswagen, сравнивать модели.</li><li>По каталогу <b>СССР и России</b>: «ВАЗ-2107», «Нива», «ГАЗ-66», «КамАЗ» — годы выпуска, где собирали и где разработали.</li><li>Находить <b>подборки</b>: «Какие модели ВАЗ?», «Какие грузовики СССР?», «Автобусы России».</li><li>Открывать <b>карточку</b> в каталоге или строку во вкладке «Где и когда»; двигатели и коробки Volkswagen открываются в подробной карточке по клику на чип.</li></ul><p class="muted">Понимаю вопросы без строгих команд: «где собирали москвич 412», «когда выпускалась нива», «кто придумал оку», «golf где собирают».</p>`,
+      html: `<h4>Что я умею</h4><ul><li>Рассказывать о <b>моделях VW</b>: поколения, годы, двигатели, коробки, привод, надёжность и ликвидность; у каждой модели — все поколения отдельными карточками (Passat B1–B9, Golf Mk1–Mk8 и др.).</li><li>Отвечать про <b>двигатели</b> и <b>коробки</b> Volkswagen, сравнивать модели.</li><li>По каталогу <b>СССР, России, Audi и спорта</b>: «Audi A4», «Москвич 8», «Нива», «КАМАЗ-6595», «Sport Quattro S1» — годы выпуска, где собирали, где разработали, для чего создавалась машина, что чаще ломается и ликвидный ли она автомобиль.</li><li>По <b>ценам</b>: «Сколько стоит б/у Passat B5?», «Цена новой Vesta», «Средний ценовой сегмент», «Что дешевле — Golf или Passat?» — оценка б/у и новый у дилера, если модель ещё выпускается.</li><li>Находить <b>подборки</b>: «Какие модели ВАЗ?», «Какие модели Audi есть?», «Какие спортивные машины есть?», «Какие грузовики СССР?», «Автобусы России».</li><li>Открывать <b>карточку</b> в каталоге, строку во вкладках «Где и когда» и «Цены»; двигатели и коробки Volkswagen открываются в подробной карточке по клику на чип.</li></ul><p class="muted">Понимаю вопросы без строгих команд: «где собирали москвич 412», «что ломается у ауди а4», «сколько стоит б/у пассат б5», «ликвидный ли Golf», «зачем создавали Оку».</p>`,
       focus: [], chips: SAMPLE_QUESTIONS.slice(0, 4)
     };
   }
 
   function brandAnswer() {
     return {
-      html: `<h4>Volkswagen — что есть в базе</h4><p>В базе ${MODEL_COUNT} самых популярных моделей Volkswagen с мирового рынка, ${ENGINE_COUNT} двигателей и ${GEARBOX_COUNT} коробок передач. Уточните модель или мотор — и я расскажу подробнее.</p><div class="chip-row">${models.map(chipModel).join('')}</div>`,
-      focus: [], chips: ['Какие модели есть?', 'Двигатели Golf', 'Коробки Passat']
+      html: `<h4>Volkswagen — что есть в базе</h4><p>В базе ${MODEL_COUNT} самых популярных моделей Volkswagen с мирового рынка, ${ENGINE_COUNT} двигателей и ${GEARBOX_COUNT} коробок передач. В каталоге — ${CAT_STATS.vw} карточек Volkswagen, включая все поколения Golf, Passat, Polo, Tiguan и других моделей. Уточните модель или мотор — и я расскажу подробнее.</p><div class="chip-row">${models.map(chipModel).join('')}</div>`,
+      focus: [], chips: ['Поколения Passat', 'Поколения Golf', 'Сколько стоит б/у Passat B5?', 'Двигатели Golf']
     };
   }
 
   function fallbackAnswer(raw) {
     return {
-      html: `<p>Не нашёл ответа на вопрос «${esc(raw)}» в справочнике. Я отвечаю про Volkswagen (модели, двигатели, коробки, характеристики), а также про автомобили СССР и России: «ВАЗ-2107», «Москвич-412», «Нива», «ГАЗ-66», «КамАЗ-5320», «ЛиАЗ-677».</p><p class="muted">Попробуйте назвать модель, марку или страну — например, «Какие грузовики СССР?». Подсказки ниже.</p>`,
-      focus: [], chips: ['Какие модели ВАЗ?', 'Какие грузовики СССР?', 'Где придумали Ниву?', 'Какой объём у Golf 2.0 TSI?']
+      html: `<p>Не нашёл ответа на вопрос «${esc(raw)}» в справочнике. Я отвечаю про Volkswagen и Audi (модели, двигатели, коробки, характеристики), автомобили СССР, России и спортивные машины, а также про цены — б/у и новые у дилера.</p><p class="muted">Попробуйте назвать модель, марку, страну или сегмент — например, «Какие модели Audi есть?», «Какие спортивные машины есть?», «Средний ценовой сегмент». Подсказки ниже.</p>`,
+      focus: [], chips: ['Какие модели Audi есть?', 'Какие спортивные машины есть?', 'Средний ценовой сегмент', 'Какие грузовики СССР?']
     };
   }
 
   const SAMPLE_QUESTIONS = [
+    'Сколько стоит б/у Passat B5?',
+    'Цена новой Vesta',
+    'Средний ценовой сегмент',
+    'Что ломается у Audi A4?',
+    'Какие модели Audi есть?',
+    'Какие спортивные машины есть?',
+    'Поколения Passat',
+    'Ликвидный ли Москвич 8?',
     'Когда выпускался ВАЗ-2107?',
     'Где собирали Москвич-412?',
-    'Где придумали Ниву?',
     'Какой объём у Golf 2.0 TSI?',
-    'Какая коробка у Passat B8?',
-    'Двигатели Tiguan',
-    'Что такое DSG DQ200?',
-    'Сравни Golf и Passat',
-    'Самый мощный Golf'
+    'Сравни Golf и Passat'
   ];
 
   /* ═════════════ каталог: СССР, Россия и Volkswagen ═════════════ */
   const CAT = window.VWCatalog || { cars: [] };
   const CARS = CAT.cars || [];
+  const EXTRA = window.VWExtra || {};
+  const LIQ_CLASS = { 'Высокая': 'high', 'Средняя': 'mid', 'Низкая': 'low' };
+  const liqClass = (level) => LIQ_CLASS[level] || 'mid';
   // полное название — тоже алиас: клик по чипу с названием всегда находит свою модель
   CARS.forEach((c) => {
     if (!c.aliases) c.aliases = [];
@@ -486,14 +502,28 @@
   });
   const VW_CAR = {};
   CARS.forEach((c) => { if (c.section === 'vw' && c.vw) VW_CAR[c.vw] = c; });
+  const PRICES = window.VWPrices || {};
+  const SEG_LABEL = window.VWPriceSegments || { budget: 'Бюджетный', middle: 'Средний', premium: 'Премиальный', lux: 'Люкс' };
+  const SEG_RANGE = { budget: 'до 1,5 млн ₽', middle: '1,5–4 млн ₽', premium: '4–10 млн ₽', lux: 'от 10 млн ₽' };
+  const PRICE_NOTE = 'Цены ориентировочные — средние по открытым объявлениям и прайс-листам 2025–2026 гг., округлённые; не оферта.';
+  const byId = {};
+  CARS.forEach((c) => { byId[c.id] = c; });
+  const money = (n) => {
+    if (n == null) return '—';
+    if (n >= 1000000) { const m = n / 1000000; return (m >= 10 ? m.toFixed(0) : m.toFixed(2).replace(/\.?0+$/, '')).replace('.', ',') + ' млн ₽'; }
+    return Math.round(n / 1000) + ' тыс. ₽';
+  };
+  const moneyRange = (r) => (r ? money(r[0]) + ' – ' + money(r[1]) : '—');
   const CAT_STATS = {
     total: CARS.length,
     ussr: CARS.filter((c) => c.section === 'ussr').length,
     russia: CARS.filter((c) => c.section === 'russia').length,
     vw: CARS.filter((c) => c.section === 'vw').length,
+    audi: CARS.filter((c) => c.section === 'audi').length,
+    sport: CARS.filter((c) => c.section === 'sport').length,
     active: CARS.filter((c) => c.ended === null).length
   };
-  const SEC_ORD = { ussr: 0, russia: 1, vw: 2 };
+  const SEC_ORD = { ussr: 0, russia: 1, vw: 2, audi: 3, sport: 4 };
   const CAR_CHIP = (c, label) => `<button type="button" class="chip chip--car" data-ask="${esc(c.name)}">${esc(label || c.name)}</button>`;
   const LOOK_B = '(?<![a-zа-я0-9])';
   const LOOK_A = '(?![a-zа-я0-9])';
@@ -547,6 +577,7 @@
 
   function findCatalogCars(n) {
     const out = [];
+    const hn = hom(n);
     for (const c of CARS) {
       let best = 0;
       const als = c.aliases || [];
@@ -557,6 +588,13 @@
         re.lastIndex = 0;
         const m = re.exec(n);
         if (m && m[0].length > best) best = m[0].length;
+        const h = hom(a);
+        if (h !== a) {
+          const re2 = aliasRegex(h);
+          re2.lastIndex = 0;
+          const m2 = re2.exec(hn);
+          if (m2 && m2[0].length > best) best = m2[0].length;
+        }
       }
       if (best > 0) out.push({ car: c, score: best });
     }
@@ -567,12 +605,17 @@
     return arr.slice().sort((a, b) => (b.score - a.score) || (a.car.started - b.car.started) || a.car.name.localeCompare(b.car.name, 'ru'));
   }
 
-  /* интенты «где/когда» для каталога */
+  /* интенты «где/когда» и «опыт владельцев» для каталога */
   function catalogIntent(n) {
     const when = /когда\s+(?:же\s+)?(?:его\s+|ее\s+|её\s+|их\s+|она\s+|он\s+)?(?:выпускал|выпускает|выпускают|производил|производит|собирал|собирают|делал|делают|начал|снял|перестал|перестали|прекратил|появил|вышел|вышла|стартовал)|(?:годы|год[а-я]*|период)\s+(?:его\s+)?(?:выпуска|производств|серийного)|сколько\s+лет\s+(?:выпускал|производил|собирал|делал|выпускается)|с\s+какого\s+(?:года|по)|до\s+какого\s+года|по\s+какой\s+год|выпускал[а-я]*\s+ли|выпускает[а-я]*\s+ли|снят[а-я]*\s+с\s+производства|ещё\s+выпуска|еще\s+выпуска|актуальн[а-я]*\s+модел/.test(n);
     const built = /где\s+(?:же\s+)?(?:его\s+|ее\s+|её\s+|их\s+|она\s+|он\s+)?(?:собира|производ|дела[а-я]*|изготавлив|выпуска|строил|собрал|изготовлял|родился|родилась)|на\s+каком\s+(?:заводе|предприятии)|(?:какой|каком)\s+завод|место\s+сборки|сборочн|(?<![а-яa-z])завод[а-я]*(?![а-яa-z])|сборк[а-я]*/.test(n);
     const dev = /где\s+(?:же\s+)?(?:его\s+|ее\s+|её\s+|их\s+|она\s+|он\s+)?(?:придумал|разработал|спроектировал|создал|родил)|кто\s+(?:его\s+|ее\s+|её\s+|их\s+)?(?:придумал|разработал|спроектировал|создал|сконструировал|конструктор)|кем\s+(?:был[а-я]*\s+)?(?:разработан|придуман|спроектирован|создан|сконструирован)|где\s+(?:был[а-я]*\s+)?(?:разработан|придуман|спроектирован|создан|сконструирован)|разработчик|разработк|придумал|придуман|спроектирован|конструктор|конструкторск|откуда\s+родом|родин[а-я]*\s+модел/.test(n);
-    return { when, built, dev, any: when || built || dev };
+    const purpose = /для чего|зачем|с какой целью|какая цель|для каких целей|каково назначение|какое назначение|предназначен|для кого (?:создавал|делал|выпускал|придумал|предназначал)|что за машина|что это за автомобиль/.test(n);
+    const issues = /что\s+(?:там\s+|у\s+него\s+|у\s+неё\s+|у\s+нее\s+)?(?:чаще\s+|обычно\s+|постоянно\s+|больше\s+)?(?:ломает|сыплет|ломит|глючит|выходит из строя|отказывает)|что ломается|что ломаеться|част[а-я]*\s+поломк|типичн[а-я]*\s+(?:поломк|проблем|болезн)|слаб[а-я]*\s+мест|болячк|надежн|ненадежн|что сломалось|что ремонтировать|частый ремонт|проблемы с (?:мотором|двигателем|кузовом|коробкой)/.test(n);
+    const liquid = /ликвидн|ликвид|(?:легко|быстро|просто)\s+(?:ли\s+)?(?:продать|перепродать|продается|продаются|уходит|уходят)|продаваем|пользуется (?:ли )?спросом|спрос на|перепродать/.test(n);
+    const price = /сколько\s+(?:сейчас\s+)?сто(?:ит|ят|ит\s+на|ят\s+на)|цена|цены|цену|стоимост|почем|за\s+сколько|б\/у|бу\b|вторичк|нов(?:ый|ая|ой|ые)\s+(?:у\s+)?дилер|у\s+дилера|автосалон|прайс|подорож|подешевел/.test(n);
+    const any = when || built || dev || purpose || issues || liquid || price;
+    return { when, built, dev, purpose, issues, liquid, price, any };
   }
 
   const LIST_ASK = /какие\s+(?:модели|машины|автомобили|грузовики|автобусы|легковые|бывают|есть|выпускал|выпускались|выпускала|выпускали|производил|собирал)|список|модельный ряд|что выпускал|все модели|перечисли|какие были|какие есть|какие вообще/;
@@ -587,7 +630,12 @@
     { re: brandRe('зил'), brands: ['ЗиЛ'], label: 'ЗиЛ' },
     { re: brandRe('зис'), brands: ['ЗиС'], label: 'ЗиС' },
     { re: /(?<![а-яa-z])зим(?:а|ом|е)?(?![а-яa-z])/, brands: ['ЗИМ'], label: 'ЗИМ' },
-    { re: brandRe('камаз'), brands: ['КамАЗ'], label: 'КамАЗ' },
+    { re: brandRe('камаз'), brands: ['КамАЗ', 'КАМАЗ'], label: 'КамАЗ' },
+    { re: /(?<![а-яa-z])(?:audi|ауди)(?![а-яa-z])/, brands: ['Audi'], label: 'Audi' },
+    { re: /(?<![а-яa-z])(?:xcite|иксайт|эксайт)(?![а-яa-z])/, brands: ['XCITE'], label: 'XCITE' },
+    { re: /(?<![а-яa-z])(?:solaris|солярис)(?![а-яa-z])/, brands: ['Solaris'], label: 'Solaris' },
+    { re: /(?<![а-яa-z])(?:tenet|тенет)(?![а-яa-z])/, brands: ['Tenet'], label: 'Tenet' },
+    { re: /(?<![а-яa-z])(?:sollers|соллерс)(?![а-яa-z])/, brands: ['Sollers'], label: 'Sollers' },
     { re: brandRe('урал'), brands: ['Урал'], label: 'Урал' },
     { re: brandRe('краз'), brands: ['КрАЗ'], label: 'КрАЗ' },
     { re: brandRe('белаз'), brands: ['БелАЗ'], label: 'БелАЗ' },
@@ -621,7 +669,9 @@
   function catalogListQuery(n) {
     let section = null;
     if (/ссср|советск|совет|союз/.test(n)) section = 'ussr';
-    else if (/росси|рф/.test(n)) section = 'russia';
+    else if (/росси|рф|российск/.test(n)) section = 'russia';
+    else if (/спорт|гоночн|ралли|дакар|ле-ман|леман|кольцев/.test(n)) section = 'sport';
+    else if (/ауди|audi/.test(n) && !/модел[ьи]\s+(?:ауди|audi)|(?:ауди|audi)\s+(?:a\d|q\d|tt|r8|rs|s\d)/.test(n)) section = null;
     let category = null;
     if (/грузов|грузовик|самосвал|тягач|полуторк|трехтонк/.test(n)) category = 'Грузовые';
     else if (/автобус|микроавтобус|фургон|маршрутк/.test(n)) category = 'Автобусы';
@@ -630,7 +680,7 @@
   }
 
   /* «Где и когда» / карточка в ответе чата */
-  const carSecLabel = (c) => (c.section === 'ussr' ? 'СССР' : c.section === 'russia' ? 'Россия' : 'Volkswagen');
+  const carSecLabel = (c) => (c.section === 'ussr' ? 'СССР' : c.section === 'russia' ? 'Россия' : c.section === 'audi' ? 'Audi' : c.section === 'sport' ? 'Спорт' : 'Volkswagen');
   const carCatLabel = (c) => (c.category === 'Автобусы' ? 'Автобусы и фургоны' : c.category);
   const carStatus = (c) => (c.ended === null ? 'выпускается' : (c.limited ? 'мелкосерийный' : 'снят с производства'));
   const carYearsShort = (c) => (c.ended === null ? c.started + ' — н.в.' : (c.started === c.ended ? String(c.started) : c.started + '–' + c.ended));
@@ -665,9 +715,32 @@
     return list;
   }
 
+  function priceBullets(c) {
+    const p = PRICES[c.id];
+    if (!p) return '';
+    const imp = p.new && (c.section === 'vw' || c.section === 'audi');
+    let h = `<p><b>Ценовой сегмент:</b> ${esc(SEG_LABEL[p.seg] || p.seg)} (${esc(SEG_RANGE[p.seg] || '')}).</p>`;
+    h += `<ul><li><b>Б/у:</b> в среднем <b>${esc(money(p.avg))}</b>, диапазон ${esc(moneyRange(p.used))}.</li>`;
+    h += `<li><b>Новый у дилера:</b> ${p.new ? `<b>${esc(moneyRange(p.new))}</b> (${imp ? 'в т. ч. параллельный импорт' : 'официальный дилер'})` : (c.ended === null ? 'не продаётся (гоночная или мелкосерийная модель)' : 'не продаётся — модель снята с производства')}.</li></ul>`;
+    h += `<p class="muted">${esc(PRICE_NOTE)} Для редких и коллекционных моделей — оценка по сделкам.</p>`;
+    return h;
+  }
+
   function catalogCarAnswer(c, intent, opts) {
     opts = opts || {};
     const vwModel = opts.vw || null;
+    const baseName = c.short || c.name;
+    const p = PRICES[c.id];
+    if (intent.price && !intent.issues && !intent.liquid && !intent.when && !intent.built && !intent.dev && p) {
+      let html = `<h4>Цены: ${esc(c.name)} <span class="muted">· ${esc(carSecLabel(c))} · ${c.ended === null ? 'выпускается' : 'снят с производства'}</span></h4>`;
+      html += priceBullets(c);
+      html += `<p class="muted">Годы выпуска: ${esc(carYearsShort(c))}.</p>`;
+      const chips = [`Ликвидный ли ${baseName}?`, `Что ломается у ${baseName}?`, `Когда выпускался ${baseName}?`];
+      if (vwModel) chips.unshift(`Поколения ${vwModel.short}`);
+      const rawN = opts.n || '';
+      const priceKind = p.new && /нов(?:ый|ая|ое|ые|ую|ой|ого|ым|ом)/.test(rawN) && !/б\/у|(?:^|\s)бу(?:\s|$)|вторичк/.test(rawN) ? 'new' : undefined;
+      return { html, car: c.id, view: 'prices', priceKind, focus: [], chips };
+    }
     let html = `<h4>${esc(c.name)} <span class="muted">· ${esc(carSecLabel(c))} · ${esc(carCatLabel(c))}</span></h4>`;
     if (intent.built) {
       html += `<p><b>Где ${c.ended === null ? 'собирают' : 'собирали'}:</b> ${esc(c.plant)} — ${esc(c.builtCity)}${c.builtCountry ? ', ' + esc(c.builtCountry) : ''}.${c.builtNote ? ` <span class="muted">${esc(c.builtNote)}.</span>` : ''}</p>`;
@@ -691,6 +764,16 @@
       const notes = [c.devNote, c.builtNote].filter(Boolean);
       if (notes.length) html += `<p class="muted">${esc(notes.join('. '))}.</p>`;
     }
+    const ex = EXTRA[c.id];
+    if (ex && (!intent.any || intent.purpose || intent.issues || intent.liquid)) {
+      if (!intent.any || intent.purpose) html += `<p><b>Для чего создавалась:</b> ${esc(ex.p)}</p>`;
+      if (!intent.any || intent.issues) html += `<p><b>Что чаще ломается:</b> ${esc(ex.w)}</p>`;
+      if (!intent.any || intent.liquid) html += `<p><b>Ликвидность на вторичном рынке:</b> <span class="liq liq--${liqClass(ex.l)}">${esc(ex.l)}</span> ${esc(ex.ln)}</p>`;
+    }
+    if (p) {
+      if (intent.price) html += `<p><b>Цены:</b></p>` + priceBullets(c);
+      else html += `<p><b>Цена:</b> б/у — в среднем <b>${esc(money(p.avg))}</b> (${esc(moneyRange(p.used))}); ${p.new ? `новый у дилера — ${esc(moneyRange(p.new))}` : (c.ended === null ? 'новых у дилера нет — гоночная или мелкосерийная модель' : 'новых у дилера нет — модель снята с производства')}.</p>`;
+    }
     if (opts.others && opts.others.length) {
       html += `<p><b>Ещё по запросу (${opts.others.length}):</b></p><div class="chip-row">${opts.others.slice(0, 10).map((x) => CAR_CHIP(x)).join('')}</div>`;
     }
@@ -698,11 +781,23 @@
     const chips = [];
     if (vwModel) {
       chips.push(`Поколения ${vwModel.short}`, `Двигатели ${vwModel.short}`, `Коробки ${vwModel.short}`);
+      if (ex) {
+        if (!intent.issues) chips.push(`Что ломается у ${vwModel.short}?`);
+        if (!intent.liquid) chips.push(`Ликвидный ли ${vwModel.short}?`);
+        if (!intent.purpose) chips.push(`Для чего создавалась ${vwModel.short}?`);
+      }
+      if (p && !intent.price) chips.push(`Сколько стоит ${vwModel.short}?`);
     } else {
       const base = c.short || c.name;
       if (!intent.when) chips.push(`Когда выпускался ${base}?`);
       if (!intent.built) chips.push(`Где собирали ${base}?`);
       if (!intent.dev) chips.push(`Где придумали ${base}?`);
+      if (ex) {
+        if (!intent.issues) chips.push(`Что ломается у ${base}?`);
+        if (!intent.liquid) chips.push(`Ликвидный ли ${base}?`);
+        if (!intent.purpose) chips.push(`Для чего создавалась ${base}?`);
+      }
+      if (p && !intent.price) chips.push(`Сколько стоит ${base}?`);
       const skip = {};
       skip[c.id] = true;
       (opts.others || []).forEach((x) => { skip[x.id] = true; });
@@ -712,14 +807,112 @@
         .slice(0, 4)
         .forEach((x) => chips.push(x.name));
     }
-    return { html, car: c.id, view: intent.any ? 'geo' : 'catalog', focus: [], chips };
+    return { html, car: c.id, view: (intent.when || intent.built || intent.dev) ? 'geo' : 'catalog', focus: [], chips };
   }
 
   function catalogListTitle(q, brandHits) {
     const what = q.category === 'Грузовые' ? 'Грузовые автомобили' : q.category === 'Автобусы' ? 'Автобусы и фургоны' : q.category === 'Легковые' ? 'Легковые автомобили' : 'Автомобили';
     const where = q.section === 'ussr' ? ' СССР' : q.section === 'russia' ? ' России' : '';
+    if (q.section === 'sport') return 'Спортивные и гоночные автомобили' + (q.category ? ' — ' + what : '');
     if (brandHits.length) return brandHits.map((b) => b.label).join(' и ') + (q.category || q.section ? ' — ' + what + where : ' — модели в каталоге');
     return what + where;
+  }
+
+  /* ───────────── поколения модели (Audi, Россия, VW-поколения) ───────────── */
+  const AUDI_GEN_FAMILIES = [
+    ['Audi 80', ['audi-80-b1', 'audi-80-b2', 'audi-80-b3', 'audi-80-b4']],
+    ['Audi 100', ['audi-100-c1', 'audi-100-c2', 'audi-100-c3', 'audi-100-c4']],
+    ['Audi 200', ['audi-200-c2', 'audi-200-c3']],
+    ['Audi Coupe', ['audi-coupe-b2', 'audi-coupe-b3']],
+    ['Audi A1', ['audi-a1-8x', 'audi-a1-gb']],
+    ['Audi A3', ['audi-a3-8l', 'audi-a3-8p', 'audi-a3-8v', 'audi-a3-8y']],
+    ['Audi A4', ['audi-a4-b5', 'audi-a4-b6', 'audi-a4-b7', 'audi-a4-b8', 'audi-a4-b9', 'audi-a4-b10']],
+    ['Audi A5', ['audi-a5-8t', 'audi-a5-f5', 'audi-a5-b10']],
+    ['Audi A6', ['audi-a6-c4', 'audi-a6-c5', 'audi-a6-c6', 'audi-a6-c7', 'audi-a6-c8', 'audi-a6-c9']],
+    ['Audi A7', ['audi-a7-4g8', 'audi-a7-4k8']],
+    ['Audi A8', ['audi-a8-d2', 'audi-a8-d3', 'audi-a8-d4', 'audi-a8-d5']],
+    ['Audi TT', ['audi-tt-8n', 'audi-tt-8j', 'audi-tt-8s']],
+    ['Audi R8', ['audi-r8-42', 'audi-r8-4s']],
+    ['Audi Q3', ['audi-q3-8u', 'audi-q3-f3']],
+    ['Audi Q5', ['audi-q5-8r', 'audi-q5-fy']],
+    ['Audi Q7', ['audi-q7-4l', 'audi-q7-4m', 'audi-q7-gu']]
+  ];
+  function audiGenFamily(id) {
+    for (const [name, ids] of AUDI_GEN_FAMILIES) if (ids.indexOf(id) >= 0) return { name, ids };
+    return null;
+  }
+  function generationsAnswer(seed) {
+    const parentId = seed.parent || seed.id;
+    let parent = byId[parentId] || seed;
+    let list = CARS.filter((c) => c.parent === parentId);
+    if (!list.length) {
+      const fam = !seed.parent && seed.section === 'audi' ? audiGenFamily(seed.id) : null;
+      if (fam) {
+        list = CARS.filter((c) => fam.ids.indexOf(c.id) >= 0);
+        parent = { id: seed.id, name: fam.name, short: fam.name };
+      }
+    }
+    if (!list.length) list = CARS.filter((c) => c.id === parentId);
+    if (list.length < 2) return null;
+    list.sort((a, b) => a.started - b.started || a.name.localeCompare(b.name, 'ru'));
+    const chips = list.map((c) => CAR_CHIP(c, `${c.short || c.name} (${carYearsShort(c).replace(/ — н\.в\./, ' — н.в.')})`)).join('');
+    const html = `<h4>Поколения ${esc(parent.short || parent.name)} <span class="muted">· ${list.length}</span></h4>` +
+      `<p class="muted">Каждое поколение — отдельная карточка с годами выпуска, заводом, двигателями и ценами. Нажмите на чип, чтобы открыть его.</p>` +
+      `<div class="chip-row">${chips}</div>`;
+    return { html, focus: [], view: 'catalog', chips: [`Сколько стоит ${parent.short || parent.name}?`, `Что ломается у ${parent.short || parent.name}?`, `Когда выпускался ${parent.short || parent.name}?`] };
+  }
+
+  /* ───────────── цены: сегменты и сравнение ───────────── */
+  const SEG_ORDER = ['budget', 'middle', 'premium', 'lux'];
+  function segFromText(n) {
+    if (/бюджет|дешёв|дешев|до\s*1[,.]?5\s*млн/.test(n)) return 'budget';
+    if (/премиальн|4\s*[-–—]\s*10\s*млн|от\s*4\s*до\s*10/.test(n)) return 'premium';
+    if (/люкс|от\s*10\s*млн|дорог[иеу]|свыше\s*10|элитн/.test(n)) return 'lux';
+    if (/средн|1[,.]?5\s*[-–—]\s*4\s*млн|1[,.]?5\s*до\s*4/.test(n)) return 'middle';
+    return null;
+  }
+  function segmentAnswer(seg) {
+    const all = CARS.filter((c) => PRICES[c.id]);
+    const segs = SEG_ORDER.filter((s) => all.some((c) => PRICES[c.id].seg === s));
+    if (!seg) {
+      const rows = SEG_ORDER.map((s) => {
+        const xs = all.filter((c) => PRICES[c.id].seg === s);
+        if (!xs.length) return '';
+        const avgs = xs.map((c) => PRICES[c.id].avg);
+        const withNew = xs.filter((c) => PRICES[c.id].new).length;
+        return `<li><b>${esc(SEG_LABEL[s])} сегмент</b> (${esc(SEG_RANGE[s])}): <b>${xs.length}</b> моделей, средняя цена б/у — от ${esc(money(Math.min(...avgs)))} до ${esc(money(Math.max(...avgs)))}; новых у дилера — ${withNew}. <button type="button" class="link-btn" data-ask="${esc(SEG_LABEL[s] + ' ценовой сегмент')}">Показать сегмент</button></li>`;
+      }).join('');
+      return {
+        html: `<h4>Ценовые сегменты <span class="muted">· ${all.length} моделей с ценами</span></h4>` +
+          `<p>Справочник делит все автомобили на четыре ценовых сегмента по средней цене б/у. «Средний ценовой сегмент» — это машины со средней ценой б/у примерно от <b>1,5 до 4 млн ₽</b>: например, Toyota Camry, Kia Sportage, Lada Vesta Cross, Volkswagen Tiguan, Skoda Octavia последних поколений.</p><ul>${rows}</ul>` +
+          `<p><b>Средний ценовой сегмент:</b> ${all.filter((c) => PRICES[c.id].seg === 'middle').length} моделей в каталоге. У каждого автомобиля во вкладке «Цены» есть оценка б/у (диапазон и средняя) и новый у дилера — если модель ещё выпускается.</p>` +
+          `<p class="muted">${esc(PRICE_NOTE)}</p>`,
+        focus: [], view: 'prices', priceSeg: '', chips: ['Средний ценовой сегмент', 'Бюджетный сегмент', 'Премиальный сегмент', 'Сколько стоит б/у Passat B5?']
+      };
+    }
+    const xs = all.filter((c) => PRICES[c.id].seg === seg).sort((a, b) => PRICES[a.id].avg - PRICES[b.id].avg || a.name.localeCompare(b.name, 'ru'));
+    if (!xs.length) return null;
+    const avgs = xs.map((c) => PRICES[c.id].avg);
+    const withNew = xs.filter((c) => PRICES[c.id].new);
+    const avg = Math.round(avgs.reduce((s, x) => s + x, 0) / avgs.length / 1000) * 1000;
+    const html = `<h4>${esc(SEG_LABEL[seg])} ценовой сегмент <span class="muted">· ${xs.length} моделей</span></h4>` +
+      `<p>${esc(SEG_LABEL[seg])} сегмент — средняя цена б/у ${esc(SEG_RANGE[seg])}. В каталоге таких моделей <b>${xs.length}</b>: средняя по сегменту — <b>${esc(money(avg))}</b>, диапазон средних — ${esc(money(Math.min(...avgs)))} – ${esc(money(Math.max(...avgs)))}. ${withNew.length ? `Из них ${withNew.length} ещё продаются новыми у дилера.` : ''}</p>` +
+      `<div class="chip-row">${xs.slice(0, 24).map((c) => CAR_CHIP(c, `${c.short || c.name} — ${money(PRICES[c.id].avg)}`)).join('')}</div>` +
+      `<p class="muted">Показать все ${xs.length} во вкладке «Цены» — с фильтрами и сортировкой. ${esc(PRICE_NOTE)}</p>`;
+    return { html, focus: [], view: 'prices', priceSeg: seg, chips: [`${SEG_LABEL[seg]} сегмент`, 'Средний ценовой сегмент', 'Сколько стоит б/у Passat B5?', 'Какие спортивные машины есть?'] };
+  }
+
+  function priceCompareAnswer(a, b) {
+    const pa = PRICES[a.id], pb = PRICES[b.id];
+    if (!pa || !pb) return null;
+    const cheaper = pa.avg <= pb.avg ? a : b, dearer = pa.avg <= pb.avg ? b : a;
+    const pc = PRICES[cheaper.id], pd = PRICES[dearer.id];
+    const html = `<h4>${esc(a.short || a.name)} и ${esc(b.short || b.name)}: что дороже</h4>` +
+      `<p><b>${esc(cheaper.name)}</b> — б/у в среднем <b>${esc(money(pc.avg))}</b> (${esc(moneyRange(pc.used))}), ${esc(SEG_LABEL[pc.seg].toLowerCase())} сегмент.${pc.new ? ` Новый у дилера: ${esc(moneyRange(pc.new))}.` : ' Новых у дилера нет.'}</p>` +
+      `<p><b>${esc(dearer.name)}</b> — б/у в среднем <b>${esc(money(pd.avg))}</b> (${esc(moneyRange(pd.used))}), ${esc(SEG_LABEL[pd.seg].toLowerCase())} сегмент.${pd.new ? ` Новый у дилера: ${esc(moneyRange(pd.new))}.` : ' Новых у дилера нет.'}</p>` +
+      `<p>Разница по средней цене б/у — около <b>${esc(money(Math.abs(pd.avg - pc.avg)))}</b>: ${esc(dearer.short || dearer.name)} дороже.</p>` +
+      `<p class="muted">${esc(PRICE_NOTE)}</p>`;
+    return { html, focus: [], view: 'prices', priceQ: '', chips: [`Сколько стоит ${a.short || a.name}?`, `Сколько стоит ${b.short || b.name}?`, 'Средний ценовой сегмент'] };
   }
 
   function catalogListAnswer(q, brandHits, n) {
@@ -899,7 +1092,7 @@
   }
 
   function route(n) {
-    if (!n) return { html: '<p>Напишите вопрос — например, «Когда выпускался ВАЗ-2107?» или «Какой объём двигателя у Golf 2.0 TSI?»</p>', focus: [], chips: SAMPLE_QUESTIONS.slice(0, 4) };
+    if (!n) return { html: '<p>Напишите вопрос — например, «Когда выпускался ВАЗ-2107?» или «Какой объём двигателя у Golf 2.0 TSI?»</p>', focus: [], chips: ['Что ломается у ВАЗ-2107?', 'Ликвидный ли Golf?', 'Для чего создавалась Нива?', 'Когда выпускался ВАЗ-2107?'] };
 
     if (/^(привет|здравствуй|здравствуйте|добрый (день|вечер|утро)|хай|hello|hi|салют|прив)(?![а-яa-z])/.test(n) && n.length < 45) return greetingAnswer();
     if (/что ты умеешь|как (?:тобой )?пользоваться|помощь|\bhelp\b|что можно спросить|твои возможности/.test(n)) return helpAnswer();
@@ -919,29 +1112,86 @@
     const ctx = { n, engMatches, gq, it, hasG };
 
     if (/сколько (?:всего )?(?:модел|машин|двигател|мотор|коробок|кпп|позиц|автомобил)|сколько (?:всего )?в базе|что есть в базе|размер базы/.test(n) && !fModels.length && !cat.length && !brandHits.length && !cqAsk) return statsAnswer();
+
+    // ценовые сегменты и обзор цен
+    const segAsk = /сегмент|ценов\w+\s+(?:категор|сегмент|диапазон)|средн\w+\s+цен|самые\s+(?:дешёв|дешев|дорог)|(?:дешёв|дешев|дорог|бюджетн|премиальн|люкс)\w*\s+(?:машин|авто|модел)|какие (?:машины|автомобили|модели) (?:в|из) (?:средн|бюджетн|премиальн|люкс)|что такое (?:средний|бюджетный|премиальный|люкс)/.test(n);
+    if (segAsk && !fModels.length && !cat.length) {
+      const isOverview = /сегменты|все сегменты|ценовые сегменты|какие (?:бывают|есть) сегменты/.test(n) && !/средн|бюджетн|премиальн|люкс/.test(n);
+      return segmentAnswer(isOverview ? null : segFromText(n));
+    }
     if (/какие (?:модели|марки|машины)|список моделей|все модели/.test(n) && !fModels.length && !cat.length && !brandHits.length && !cqAsk) return modelsListAnswer();
 
     // 1) Volkswagen: модели (сравнение, характеристики, поколения)
-    if (sel.length >= 2) return compareModels(sel[0].model, sel[1].model);
+    if (sel.length >= 2) {
+      if (/(?:что|кто|какая|какой|какие)\s+(?:из\s+них\s+)?(?:дешевле|дороже)|что\s+(?:дешевле|дороже)|сравн\w*\s+цен|разница\s+в\s+цене|дешевле\s*[,:—-]?\s+.*\s+или\s+/.test(n)) {
+        const ca = VW_CAR[sel[0].model.id], cb = VW_CAR[sel[1].model.id];
+        if (ca && cb) { const r = priceCompareAnswer(ca, cb); if (r) return r; }
+      }
+      return compareModels(sel[0].model, sel[1].model);
+    }
     if (sel.length === 1) {
       const m = sel[0].model;
       const vcar = VW_CAR[m.id];
+      const topCar = cat.length ? cat[0].car : null;
+      const genCard = sel[0].gen ? cat.map((x) => x.car).find((c) => c.section === 'vw' && c.parent === (vcar ? vcar.id : 'vw-' + m.id) && norm(c.genCode) === norm(sel[0].gen.code)) : null;
+      const ccar = genCard || (topCar && (topCar.id === m.id || topCar.parent === m.id || topCar.vw === m.id) ? topCar : vcar);
       const vwSpec = engMatches.length > 0 || hasG || !!sel[0].gen || /tsi|tfsi|tdi|mpi|vr6|атмосфер|дизел|бензин|электр|поколен|двигател|мотор|коробк|кпп|dsg|дсг|привод|4motion|мощност|объем|обьем|расход|разгон|лошад|момент|быстрее|самы[йм]/.test(n);
-      if (vcar && gi.any && !vwSpec) return catalogCarAnswer(vcar, gi, { vw: m });
+      if (ccar && gi.any && !vwSpec) return catalogCarAnswer(ccar, gi, { vw: m, n });
+      const vwOwner = (gi.purpose || gi.issues || gi.liquid || gi.price) && !(gi.when || gi.built || gi.dev);
+      if (ccar && vwOwner && !engMatches.length && !hasG) return catalogCarAnswer(ccar, gi, { vw: m, n });
       return answerModel(m, sel[0].gen, ctx);
     }
 
-    // 2) каталог СССР / России: конкретная модель (годы, завод, город, разработка)
+    // поколения семейства Audi по названию: «Поколения Audi 80», «Поколения Audi 100»
+    if (/поколен/.test(n)) {
+      const fam = AUDI_GEN_FAMILIES.find(([name]) => {
+        const short = name.replace(/^Audi\s+/, '').toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp('(?:ауди|audi)\\s+' + short + '(?![0-9a-zа-я])').test(n);
+      });
+      if (fam) { const r = generationsAnswer({ id: fam[1][0], section: 'audi' }); if (r) return r; }
+    }
+
+    // 2) каталог: конкретная модель (годы, завод, город, разработка, цены)
     if (cat.length) {
       const top = cat[0];
       const primary = top.car;
-      const others = cat.slice(1).filter((x) => x.score === top.score || x.score >= 4).map((x) => x.car);
       const vwModel = primary.section === 'vw' && primary.vw ? models.find((m) => m.id === primary.vw) : null;
+
+      // сравнение цен: «Что дешевле — Golf или Passat?»
+      if (/(?:что|кто|какая|какой|какие)\s+(?:из\s+них\s+)?(?:дешевле|дороже)|что\s+дороже|что\s+дешевле|сравн\w*\s+цен|разница\s+в\s+цене/.test(n)) {
+        const seen = new Set(); const picks = [];
+        const cands = cat.map((x) => x.car).sort((a, b) => (a.parent ? 1 : 0) - (b.parent ? 1 : 0));
+        for (const c of cands) {
+          const g = c.parent || c.id;
+          if (seen.has(g)) continue;
+          seen.add(g);
+          const base = c.parent && byId[c.parent] ? byId[c.parent] : c;
+          if (!PRICES[base.id]) continue;
+          picks.push(base);
+          if (picks.length === 2) break;
+        }
+        if (picks.length === 2) { const r = priceCompareAnswer(picks[0], picks[1]); if (r) return r; }
+      }
+      // список поколений: «Поколения Audi A4», «Все версии Passat»
+      if (/поколен|все\s+версии|какие\s+версии|список\s+поколений|модификаци/.test(n) && !gi.any && !gi.price) {
+        const g = generationsAnswer(primary);
+        if (g) return g;
+      }
+      const others = cat.slice(1).filter((x) => x.score === top.score || x.score >= 4).map((x) => x.car);
       if (primary.section === 'vw') {
-        if (vwModel && gi.any) return catalogCarAnswer(primary, gi, { vw: vwModel, others });
+        if (gi.any) return catalogCarAnswer(primary, gi, { vw: vwModel, others, n });
         if (vwModel) return answerModel(vwModel, null, ctx);
       }
-      return catalogCarAnswer(primary, gi, { others });
+      return catalogCarAnswer(primary, gi, { others, n });
+    }
+
+    // 3a) общие вопросы о ценах без конкретной модели
+    if (gi.price && !fModels.length) {
+      const r = segmentAnswer(null);
+      if (r) {
+        if (/нов(?:ые|ых|ыми|ое|ая|ой)|у дилера|автосалон|прайс/.test(n) && !/б\/у|бу\b|вторичк/.test(n)) r.priceKind = 'new';
+        return r;
+      }
     }
 
     // 3) Volkswagen: двигатели, коробки и прочие вопросы по базе
@@ -952,7 +1202,7 @@
 
     // 4) каталог: подборки по марке, стране и типу
     const listAsk = LIST_ASK.test(n);
-    const listWanted = brandHits.length > 0 || (cqAsk && (listAsk || /сколько|насчит|существует|было|выпускалось|есть/.test(n)));
+    const listWanted = brandHits.length > 0 || (cqAsk && (listAsk || /сколько|насчит|существует|было|выпускалось|есть|какие|какой|какая|список|все|перечисли/.test(n)));
     if (listWanted) {
       const r = catalogListAnswer(cq, brandHits, n);
       if (r) return r;

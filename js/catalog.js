@@ -6,6 +6,9 @@
   const CAT = window.VWCatalog || { cars: [] };
   const CARS = CAT.cars || [];
   const MEDIA = window.VWCatalogMedia || { photos: {}, audio: {} };
+  const EXTRA = window.VWExtra || {};
+  const LIQ_CLASS = { 'Высокая': 'high', 'Средняя': 'mid', 'Низкая': 'low' };
+  const liqClass = (level) => LIQ_CLASS[level] || 'mid';
   const photoOf = (c) => c.photo || MEDIA.photos[c.id] || null;
   const soundOf = (c) => c.sound || MEDIA.audio[c.id] || null;
   const byId = {};
@@ -18,10 +21,13 @@
   const SECTIONS = {
     ussr: { label: 'СССР', short: 'СССР', title: 'Автомобили СССР' },
     russia: { label: 'Россия', short: 'Россия', title: 'Автомобили России' },
-    vw: { label: 'Volkswagen', short: 'VW', title: 'Volkswagen' }
+    vw: { label: 'Volkswagen', short: 'VW', title: 'Volkswagen' },
+    audi: { label: 'Audi', short: 'Audi', title: 'Audi' },
+    sport: { label: 'Спорт', short: 'Спорт', title: 'Спортивные и гоночные автомобили' }
   };
   const CAT_LABEL = { 'Легковые': 'Легковые', 'Грузовые': 'Грузовые', 'Автобусы': 'Автобусы и фургоны' };
-  const SEC_ORDER = { ussr: 0, russia: 1, vw: 2 };
+  const SEC_ORDER = { ussr: 0, russia: 1, vw: 2, audi: 3, sport: 4 };
+  const SEC_LIST = ['ussr', 'russia', 'vw', 'audi', 'sport'];
   const CATS = ['Легковые', 'Грузовые', 'Автобусы'];
 
   /* ───────────── утилиты ───────────── */
@@ -56,12 +62,17 @@
   const kv = (pairs) => `<dl class="kv-grid">${pairs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>`;
 
   /* поисковый «стог» по каждой записи */
+  const PRICES = window.VWPrices || {};
+  const SEG_LABEL = window.VWPriceSegments || {};
   const HAY = {};
   CARS.forEach((c) => {
-    const secWords = c.section === 'ussr' ? 'ссср советский' : c.section === 'russia' ? 'россия российский' : 'volkswagen vw германия';
+    const secWords = c.section === 'ussr' ? 'ссср советский' : c.section === 'russia' ? 'россия российский'
+      : c.section === 'audi' ? 'audi ауди германия' : c.section === 'sport' ? 'спорт спортивный гоночный ралли гонки' : 'volkswagen vw германия';
+    const x = EXTRA[c.id];
     HAY[c.id] = norm([
       c.name, c.short, c.brand, c.type, c.category, c.country, c.plant, c.builtCity, c.builtCountry,
-      c.builtNote, c.devCity, c.devBy, c.devNote, c.engines, c.gearbox, secWords, (c.aliases || []).join(' ')
+      c.builtNote, c.devCity, c.devBy, c.devNote, c.engines, c.gearbox, secWords, (c.aliases || []).join(' '),
+      x ? [x.p, x.w, x.l, x.ln].join(' ') : ''
     ].join(' '));
   });
   function matchHay(c, q) {
@@ -123,10 +134,10 @@
     const total = CARS.length;
     const cnt = (fn) => CARS.filter(fn).length;
     let h = `<div class="cat-side__title">Каталог моделей</div>
-      <div class="cat-side__sub">${total} автомобилей · СССР, Россия, VW</div>
+      <div class="cat-side__sub">${total} автомобилей · СССР, Россия, VW, Audi, Спорт</div>
       <div class="cat-nav" id="catNav">`;
     h += `<button type="button" class="cat-nav__item${state.section === 'all' ? ' is-active' : ''}" data-sec="all"><span class="cat-nav__label">Все автомобили</span><b class="cat-nav__num">${total}</b></button>`;
-    ['ussr', 'russia', 'vw'].forEach((sec) => {
+    SEC_LIST.forEach((sec) => {
       const secTotal = cnt((c) => c.section === sec);
       const groupActive = state.section === sec && !state.category;
       h += `<div class="cat-nav__group">`;
@@ -140,7 +151,7 @@
       h += `</div>`;
     });
     h += `</div>
-      <div class="cat-side__note">Только серийные и мелкосерийные модели — без опытных прототипов. Данные справочные: годы и площадки указаны по основным модификациям.</div>`;
+      <div class="cat-side__note">Серийные, мелкосерийные, спортивные и гоночные машины. Каждое поколение Volkswagen и Audi — отдельная карточка. Данные справочные: годы и площадки указаны по основным модификациям.</div>`;
     el.side.innerHTML = h;
   }
 
@@ -149,12 +160,14 @@
     const st = statusOf(c);
     const ph = photoOf(c);
     const sd = soundOf(c);
+    const x = EXTRA[c.id];
     return `<button type="button" class="car-card sec-${esc(c.section)}${currentCar === c.id ? ' is-active' : ''}" data-car="${esc(c.id)}">
       ${ph ? `<span class="car-card__photo"><img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">${sd ? `<span class="car-card__sound" title="Есть аудиозапись${sd.match === 'exact' ? ' этой модели' : ' (типовая)'}" aria-label="Есть аудиозапись">♪</span>` : ''}</span>` : ''}
       <span class="car-card__top">${secTag(c)}<span class="car-card__cat">${esc(catLabel(c))}</span><span class="car-card__years">${esc(yearsShort(c))}</span></span>
       <span class="car-card__name">${esc(c.name)}</span>
       <span class="car-card__meta">${esc(c.type)} · ${esc(c.builtCity)} ${stPill(st)}</span>
       <span class="car-card__desc">${esc(c.desc)}</span>
+      ${x ? `<span class="car-card__liq"><span class="liq liq--${liqClass(x.l)}">Ликвидность: ${esc(String(x.l).toLowerCase())}</span></span>` : ''}
     </button>`;
   }
 
@@ -279,6 +292,28 @@
         ['Мощность', esc(c.power || '—')],
         ['Коробка передач', esc(c.gearbox)]
       ])}</div>`;
+    const x = EXTRA[c.id];
+    if (x) {
+      html += `<div class="d-section"><h3>Для чего создавалась</h3><p class="car-lead">${esc(x.p)}</p></div>`;
+      html += `<div class="d-section"><h3>Что чаще ломается</h3><p class="car-lead">${esc(x.w)}</p></div>`;
+      html += `<div class="d-section"><h3>Ликвидность на вторичном рынке</h3><p class="car-lead"><span class="liq liq--${liqClass(x.l)}">${esc(x.l)}</span> ${esc(x.ln)}</p></div>`;
+    }
+    const pr = PRICES[c.id];
+    if (pr) {
+      const fm = (window.VWPricesUI && window.VWPricesUI.fmtMoney) ? window.VWPricesUI.fmtMoney : (n) => (n >= 1000000 ? (Math.round(n / 10000) / 100) + ' млн ₽' : Math.round(n / 1000) + ' тыс. ₽');
+      const rg = (r) => (r ? fm(r[0]) + ' – ' + fm(r[1]) : '—');
+      const imp = pr.new && (c.section === 'vw' || c.section === 'audi');
+      html += `<div class="d-section"><h3>Цены</h3>
+        <div class="geo-facts">
+          <div class="geo-fact"><span class="geo-fact__k">Ценовой сегмент</span><span class="geo-fact__v"><span class="seg seg--${esc(pr.seg)}">${esc(SEG_LABEL[pr.seg] || pr.seg)}</span></span></div>
+          <div class="geo-fact"><span class="geo-fact__k">Б/у, средняя</span><span class="geo-fact__v"><b>${esc(fm(pr.avg))}</b><br><span class="fact-note">диапазон: ${esc(rg(pr.used))}</span></span></div>
+          <div class="geo-fact"><span class="geo-fact__k">Новый у дилера</span><span class="geo-fact__v">${pr.new ? `<b>${esc(rg(pr.new))}</b><br><span class="fact-note">${imp ? 'в т. ч. параллельный импорт' : 'официальный дилер'}</span>` : `<span class="fact-note">${c.ended === null ? 'не продаётся — гоночная или мелкосерийная модель' : 'модель снята с производства — новых не продают'}</span>`}</span></div>
+        </div>
+        <p class="d-note">Цены ориентировочные, по открытым объявлениям и прайс-листам 2025–2026 гг.; не оферта. <button type="button" class="link-btn" data-open-prices="${esc(c.id)}">Открыть раздел «Цены»</button></p></div>`;
+    }
+    if (c.parent && byId[c.parent]) {
+      html += `<div class="d-section"><h3>Обзорная карточка модели</h3><p class="car-lead">Это отдельная карточка поколения <b>${esc(c.genCode || c.short)}</b>. Все поколения и двигатели модели — в общей карточке «${esc(byId[c.parent].name)}».</p><div class="car-actions"><button type="button" class="btn" data-car-catalog="${esc(c.parent)}">Открыть ${esc(byId[c.parent].name)}</button></div></div>`;
+    }
     html += vwBlock(c);
     html += `<div class="car-actions">
       ${c.section === 'vw' && c.vw ? `<button type="button" class="btn btn--accent" data-vw-node="model:${esc(c.vw)}">Двигатели и коробки VW</button>` : ''}
@@ -297,6 +332,7 @@
     el.panel.innerHTML = panelHtml(c);
     el.panel.dataset.car = id;
     el.panel.classList.remove('is-hidden');
+    if (window.VWPricesUI && window.VWPricesUI.setCurrent) window.VWPricesUI.setCurrent(id);
     const body = el.panel.querySelector('.details__body');
     if (body) body.scrollTop = 0;
     document.querySelectorAll('.car-card.is-active').forEach((n) => n.classList.remove('is-active'));
@@ -317,7 +353,8 @@
       el.panel.innerHTML = '';
       el.panel.removeAttribute('data-car');
     }
-    document.querySelectorAll('.car-card.is-active, #geoBody tr.is-active').forEach((n) => n.classList.remove('is-active'));
+    if (window.VWPricesUI && window.VWPricesUI.setCurrent) window.VWPricesUI.setCurrent(null);
+    document.querySelectorAll('.car-card.is-active, #geoBody tr.is-active, #priceBody tr.is-active').forEach((n) => n.classList.remove('is-active'));
   }
 
   function bindCatalog() {
@@ -365,6 +402,13 @@
       if (geoBtn) { const id = geoBtn.dataset.carGeo; closeCar(); showGeoRow(id); return; }
       const catBtn = e.target.closest('[data-car-catalog]');
       if (catBtn) { openInCatalog(catBtn.dataset.carCatalog); return; }
+      const prBtn = e.target.closest('[data-open-prices]');
+      if (prBtn) {
+        const pc = byId[prBtn.dataset.openPrices];
+        const p = PRICES[prBtn.dataset.openPrices];
+        if (window.VWPricesUI) window.VWPricesUI.focus({ section: pc ? pc.section : 'all', q: pc ? pc.name : '' });
+        return;
+      }
       const vwBtn = e.target.closest('[data-vw-node]');
       if (vwBtn && window.VWApp && window.VWApp.openNode) window.VWApp.openNode(vwBtn.dataset.vwNode);
     });
@@ -556,7 +600,7 @@
     get state() { return state; },
     get geo() { return geo; },
     yearsShort, secLabel, catLabel,
-    cars: CARS, byId
+    cars: CARS, byId, extra: EXTRA
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

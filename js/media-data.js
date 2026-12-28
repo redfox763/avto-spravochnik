@@ -1,8 +1,8 @@
-/* Медиа каталога: фото и аудиозаписи для всех 234 машин.
-   Фото — Wikimedia Commons / Flickr (свободные лицензии), аудио — Freesound (CC0 / CC BY) и Wikimedia Commons.
+/* Медиа каталога: фото и аудиозаписи для всех 388 машин.
+   Фото — Wikimedia Commons (свободные лицензии CC0 / CC BY / CC BY-SA / PD), аудио — Freesound (CC0 / CC BY) и Wikimedia Commons.
    Автор, лицензия и ссылка на источник указаны у каждого файла; для звуков match: 'exact' — запись модели/поколения,
-   'type' — типовая запись двигателя того же типа (в note поясняется, что именно записано).
-   Подключается после js/catalog-data.js и до js/catalog.js. */
+   'type' — типовая запись двигателя того же типа или родственной модели (в note поясняется, что именно записано).
+   Подключается после js/catalog-data.js и js/catalog-new.js и до js/catalog.js. */
 (function () {
   'use strict';
   const photos = {
@@ -26,30 +26,33 @@
  },
  "vaz-2103": {
   "src": "assets/cars/vaz-2103.jpg",
-  "title": "VAZ 2103 «Zhiguli» (1972-1984)",
-  "author": "Александр Спиридонов",
-  "license": "CC0 1.0",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://www.flickr.com/photos/133136615@N03/25898182431",
-  "sourceName": "Flickr"
+  "title": "ВАЗ-2103 file 01.jpg",
+  "author": "Novoklimov",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%90%D0%97-2103_file_01.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "фото заменено при аудите: реальный автомобиль вместо игрушки/рисунка/марки/неверной модели"
  },
  "vaz-2104": {
   "src": "assets/cars/vaz-2104.jpg",
-  "title": "VAZ 2104 «Zhiguli» (1984-1997)",
-  "author": "Александр Спиридонов",
-  "license": "CC0 1.0",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://www.flickr.com/photos/133136615@N03/25360435114",
-  "sourceName": "Flickr"
+  "title": "WAS-2104 rot.jpg",
+  "author": "Johannes Maximilian",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:WAS-2104_rot.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "фото заменено при аудите: реальный автомобиль вместо игрушки/рисунка/марки/неверной модели"
  },
  "vaz-2105": {
   "src": "assets/cars/vaz-2105.jpg",
-  "title": "VAZ 2105 «Zhiguli» (01.1980-1997)",
-  "author": "Александр Спиридонов",
-  "license": "CC0 1.0",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://www.flickr.com/photos/133136615@N03/25364415693",
-  "sourceName": "Flickr"
+  "title": "Oldtimer-2013 VAZ-2105 20130309 140029.JPG",
+  "author": "Svetlov Artem",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Oldtimer-2013_VAZ-2105_20130309_140029.JPG",
+  "sourceName": "Wikimedia Commons",
+  "note": "фото заменено при аудите: реальный автомобиль вместо игрушки/рисунка/марки/неверной модели"
  },
  "vaz-2106": {
   "src": "assets/cars/vaz-2106.jpg",
@@ -98,12 +101,13 @@
  },
  "vaz-1111": {
   "src": "assets/cars/vaz-1111.jpg",
-  "title": "VAZ 1111 «Oka» (1989-1996)",
-  "author": "Александр Спиридонов",
-  "license": "CC0 1.0",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://www.flickr.com/photos/133136615@N03/25917146081",
-  "sourceName": "Flickr"
+  "title": "SeAZ-11116.jpg",
+  "author": "Kirill Borisenko",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:SeAZ-11116.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "фото заменено при аудите: реальный автомобиль вместо игрушки/рисунка/марки/неверной модели"
  },
  "vaz-2121": {
   "src": "assets/cars/vaz-2121.jpg",
@@ -152,12 +156,13 @@
  },
  "moskvich-412": {
   "src": "assets/cars/moskvich-412.jpg",
-  "title": "AZLK Moskvih 412IE Milicia (1969-1975)",
-  "author": "Александр Спиридонов",
-  "license": "CC0 1.0",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://www.flickr.com/photos/133136615@N03/25140768426",
-  "sourceName": "Flickr"
+  "title": "Moskvich-412. Tashkent. Foziltepa str.jpg",
+  "author": "Jamshid Nurkulov",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Moskvich-412._Tashkent._Foziltepa_str.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "фото заменено при аудите: реальный автомобиль вместо игрушки/рисунка/марки/неверной модели"
  },
  "moskvich-2140": {
   "src": "assets/cars/moskvich-2140.jpg",
@@ -251,12 +256,13 @@
  },
  "gaz-21": {
   "src": "assets/cars/gaz-21.jpg",
-  "title": "GAZ-21 Volga (1959)",
-  "author": "Andrew Bone",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-  "source": "https://www.flickr.com/photos/andreboeni/40139413842",
-  "sourceName": "Flickr"
+  "title": "Volga GAZ-21 in Ukraine 08.jpg",
+  "author": "Novoklimov",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Volga_GAZ-21_in_Ukraine_08.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "фото заменено при аудите: реальный автомобиль вместо игрушки/рисунка/марки/неверной модели"
  },
  "gaz-22": {
   "src": "assets/cars/gaz-22.jpg",
@@ -476,12 +482,13 @@
  },
  "vaz-2110": {
   "src": "assets/cars/vaz-2110.jpg",
-  "title": "VAZ Lada 110 (2110) (06.1995-07.2007)",
-  "author": "Александр Спиридонов",
-  "license": "CC0 1.0",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://www.flickr.com/photos/133136615@N03/25898197071",
-  "sourceName": "Flickr"
+  "title": "2004 VAZ 21102 beige front.jpg",
+  "author": "Throwawayacc222",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:2004_VAZ_21102_beige_front.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "фото заменено при аудите: реальный автомобиль вместо игрушки/рисунка/марки/неверной модели"
  },
  "vaz-2111": {
   "src": "assets/cars/vaz-2111.jpg",
@@ -494,12 +501,13 @@
  },
  "vaz-2112": {
   "src": "assets/cars/vaz-2112.jpg",
-  "title": "Lada 112 (2112) ДПС (02.1999-07.2008)",
-  "author": "Александр Спиридонов",
-  "license": "CC0 1.0",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://www.flickr.com/photos/133136615@N03/25692599740",
-  "sourceName": "Flickr"
+  "title": "2003 VAZ 21120 blue-grey front.jpg",
+  "author": "Throwawayacc222",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:2003_VAZ_21120_blue-grey_front.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "фото заменено при аудите: реальный автомобиль вместо игрушки/рисунка/марки/неверной модели"
  },
  "vaz-2113": {
   "src": "assets/cars/vaz-2113.jpg",
@@ -683,12 +691,13 @@
  },
  "gaz-3110": {
   "src": "assets/cars/gaz-3110.jpg",
-  "title": "GAZ Volga 3110, 310221",
-  "author": "JOHN LLOYD",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-  "source": "https://www.flickr.com/photos/hugo90/33541510516",
-  "sourceName": "Flickr"
+  "title": "Volga 3110, Batumi.jpg",
+  "author": "Raf24~commonswiki",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volga_3110,_Batumi.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "фото заменено при аудите: реальный автомобиль вместо игрушки/рисунка/марки/неверной модели"
  },
  "gaz-31105": {
   "src": "assets/cars/gaz-31105.jpg",
@@ -935,12 +944,13 @@
  },
  "zil-131": {
   "src": "assets/cars/zil-131.jpg",
-  "title": "ZiL 131 (1966-1986)",
-  "author": "Александр Спиридонов",
-  "license": "CC0 1.0",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://www.flickr.com/photos/133136615@N03/31770039925",
-  "sourceName": "Flickr"
+  "title": "ZIL-131. Tashkent. Foziltepa str.jpg",
+  "author": "Jamshid Nurkulov",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:ZIL-131._Tashkent._Foziltepa_str.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "фото заменено при аудите: реальный автомобиль вместо игрушки/рисунка/марки/неверной модели"
  },
  "zil-133": {
   "src": "assets/cars/zil-133.jpg",
@@ -1007,12 +1017,13 @@
  },
  "uraz-4320": {
   "src": "assets/cars/uraz-4320.jpg",
-  "title": "URAL 4320 (1977-1988)",
-  "author": "Александр Спиридонов",
-  "license": "CC0 1.0",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://www.flickr.com/photos/133136615@N03/26437974512",
-  "sourceName": "Flickr"
+  "title": "Урал-4320.JPG",
+  "author": "Andshel",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%A3%D1%80%D0%B0%D0%BB-4320.JPG",
+  "sourceName": "Wikimedia Commons",
+  "note": "фото заменено при аудите: реальный автомобиль вместо игрушки/рисунка/марки/неверной модели"
  },
  "uraz-5557": {
   "src": "assets/cars/uraz-5557.jpg",
@@ -1107,12 +1118,13 @@
  },
  "maz-205": {
   "src": "assets/cars/maz-205.jpg",
-  "title": "MAZ 205 in Kielce - Transexpo 2010.jpg",
-  "author": "Lukas 3z",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "source": "https://commons.wikimedia.org/wiki/File%3AMAZ%20205%20in%20Kielce%20-%20Transexpo%202010.jpg",
-  "sourceName": "Wikimedia Commons"
+  "title": "MAZ-205 extracted.jpg",
+  "author": "original picture: Шатилло Г.В. derivative work: Druschba 4",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:MAZ-205_extracted.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "фото заменено при аудите: реальный автомобиль вместо игрушки/рисунка/марки/неверной модели"
  },
  "maz-525": {
   "src": "assets/cars/maz-525.jpg",
@@ -1152,12 +1164,13 @@
  },
  "maz-516": {
   "src": "assets/cars/maz-516.jpg",
-  "title": "Почтовая_марка_СССР_№_5754._1986._Автомобилестроение_в_СССР.jpg",
-  "author": "А. Аксамит",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "source": "https://commons.wikimedia.org/wiki/File%3A%D0%9F%D0%BE%D1%87%D1%82%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BC%D0%B0%D1%80%D0%BA%D0%B0%20%D0%A1%D0%A1%D0%A1%D0%A0%20%E2%84%96%205754.%201986.%20%D0%90%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D0%B5%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%20%D0%A1%D0%A1%D0%A1%D0%A0.jpg",
-  "sourceName": "Wikimedia Commons"
+  "title": "MAZ-504.jpg",
+  "author": "Kirill Borisenko",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:MAZ-504.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "фото заменено при аудите: отдельного свободного фото МАЗ-516 не найдено, показан реальный тягач МАЗ-504 той же серии МАЗ-500"
  },
  "maz-5335": {
   "src": "assets/cars/maz-5335.jpg",
@@ -2113,6 +2126,1396 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
   "source": "https://commons.wikimedia.org/wiki/File%3AVW%20Grand%20California%20600%202.0%20TDI%20%E2%80%93%20f%2003072021.jpg",
   "sourceName": "Wikimedia Commons"
+ },
+ "vw-golf-mk1": {
+  "src": "assets/cars/vw-golf-mk1.jpg",
+  "title": "1977_Volkswagen_Golf_Mk1_GLS_(18040964549).jpg",
+  "author": "Jeremy from Sydney, Australia",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:1977_Volkswagen_Golf_Mk1_GLS_(18040964549).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-golf-mk2": {
+  "src": "assets/cars/vw-golf-mk2.jpg",
+  "title": "Volkswagen_Golf_MK2_5-door_Italy.jpg",
+  "author": "TKOIII",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_MK2_5-door_Italy.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-golf-mk3": {
+  "src": "assets/cars/vw-golf-mk3.jpg",
+  "title": "Volkswagen_Golf_Mk3.JPG",
+  "author": "Arnand Kaufmann",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_Mk3.JPG",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-golf-mk4": {
+  "src": "assets/cars/vw-golf-mk4.jpg",
+  "title": "Volkswagen-Golf-5door-Mk4.jpg",
+  "author": "IFCAR",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen-Golf-5door-Mk4.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-golf-mk5": {
+  "src": "assets/cars/vw-golf-mk5.jpg",
+  "title": "Volkswagen_Golf_Mk5_front_20081027.jpg",
+  "author": "Christian Giersing",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_Mk5_front_20081027.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-golf-mk6": {
+  "src": "assets/cars/vw-golf-mk6.jpg",
+  "title": "VOLKSWAGEN_GOLF_(Mk6_A6_Typ_5K)_China_(2).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_GOLF_(Mk6_A6_Typ_5K)_China_(2).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-golf-mk7": {
+  "src": "assets/cars/vw-golf-mk7.jpg",
+  "title": "VOLKSWAGEN_GOLF_(Mk7,_Typ_5G)_China.jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_GOLF_(Mk7,_Typ_5G)_China.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-golf-mk8": {
+  "src": "assets/cars/vw-golf-mk8.jpg",
+  "title": "VOLKSWAGEN_GOLF_(Mk8_CD1)_China_(5).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_GOLF_(Mk8_CD1)_China_(5).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-passat-b1": {
+  "src": "assets/cars/vw-passat-b1.jpg",
+  "title": "Volkswagen_Passat_B1_1X7A0131.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Passat_B1_1X7A0131.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-passat-b2": {
+  "src": "assets/cars/vw-passat-b2.jpg",
+  "title": "VOLKSWAGEN_SANTANA_(VOLKSWAGEN_PASSAT_B2)_China_(2).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_SANTANA_(VOLKSWAGEN_PASSAT_B2)_China_(2).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-passat-b3": {
+  "src": "assets/cars/vw-passat-b3.jpg",
+  "title": "VW_Passat_B3_front_20071205.jpg",
+  "author": "Rudolf Stricker",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:VW_Passat_B3_front_20071205.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-passat-b4": {
+  "src": "assets/cars/vw-passat-b4.jpg",
+  "title": "VW_Passat_front_20071204.jpg",
+  "author": "Rudolf Stricker",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:VW_Passat_front_20071204.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-passat-b5": {
+  "src": "assets/cars/vw-passat-b5.jpg",
+  "title": "VOLKSWAGEN_PASSAT_(B5)_China_(5).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_PASSAT_(B5)_China_(5).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-passat-b6": {
+  "src": "assets/cars/vw-passat-b6.jpg",
+  "title": "Volkswagen_Passat_Variant_B6_(2010)_–_front_left_view.jpg",
+  "author": "Acgskup",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Passat_Variant_B6_(2010)_%E2%80%93_front_left_view.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-passat-b7": {
+  "src": "assets/cars/vw-passat-b7.jpg",
+  "title": "Volkswagen_Passat_B7_(2011).JPG",
+  "author": "Kruglovsasha",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Passat_B7_(2011).JPG",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-passat-b8": {
+  "src": "assets/cars/vw-passat-b8.jpg",
+  "title": "Volkswagen_Passat_(B8)_–_front_view_(2017).jpg",
+  "author": "Acgskup",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Passat_(B8)_%E2%80%93_front_view_(2017).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-passat-b9": {
+  "src": "assets/cars/vw-passat-b9.jpg",
+  "title": "Volkswagen_Passat_Variant_B9_1X7A1960.jpg",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Passat_Variant_B9_1X7A1960.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-polo-mk1": {
+  "src": "assets/cars/vw-polo-mk1.jpg",
+  "title": "VW_Polo_BW_2017-07-16_13-04-04.jpg",
+  "author": "Berthold Werner",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VW_Polo_BW_2017-07-16_13-04-04.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-polo-mk2": {
+  "src": "assets/cars/vw-polo-mk2.jpg",
+  "title": "Volkswagen_Polo_Mk2_Stripes,_Saint-Gilles.jpg",
+  "author": "Stratoswift",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_Mk2_Stripes,_Saint-Gilles.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-polo-mk3": {
+  "src": "assets/cars/vw-polo-mk3.jpg",
+  "title": "2000_Volkswagen_Polo_E_1.0_(Front).png",
+  "author": "DieselFordMondeo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2000_Volkswagen_Polo_E_1.0_(Front).png",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-polo-mk4": {
+  "src": "assets/cars/vw-polo-mk4.jpg",
+  "title": "2008_Volkswagen_Polo_(9N3_MY08)_Club_3-door_hatchback_(2015-07-24)_01.jpg",
+  "author": "OSX",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:2008_Volkswagen_Polo_(9N3_MY08)_Club_3-door_hatchback_(2015-07-24)_01.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-polo-mk5": {
+  "src": "assets/cars/vw-polo-mk5.jpg",
+  "title": "Volkswagen_Polo_TSI_Comfortline_(6R)_front.JPG",
+  "author": "Tokumeigakarinoaoshima",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_TSI_Comfortline_(6R)_front.JPG",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-polo-mk6": {
+  "src": "assets/cars/vw-polo-mk6.jpg",
+  "title": "2018_Volkswagen_Polo_SE_1.0_Front.jpg",
+  "author": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Polo_SE_1.0_Front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-tiguan-i": {
+  "src": "assets/cars/vw-tiguan-i.jpg",
+  "title": "VOLKSWAGEN_TIGUAN_FIRST_GENERATION_(CHINA)_(2).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_TIGUAN_FIRST_GENERATION_(CHINA)_(2).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-tiguan-ii": {
+  "src": "assets/cars/vw-tiguan-ii.jpg",
+  "title": "Volkswagen_Tiguan_II_Facelift_Frontansicht,_FV-520,_Finanzpolizei_Österreich,_Leoben,_2025.jpg",
+  "author": "Aciarium",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Tiguan_II_Facelift_Frontansicht,_FV-520,_Finanzpolizei_%C3%96sterreich,_Leoben,_2025.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-tiguan-iii": {
+  "src": "assets/cars/vw-tiguan-iii.jpg",
+  "title": "Volkswagen_Tiguan_III_IMG_8388.jpg",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Tiguan_III_IMG_8388.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-jetta-mk1": {
+  "src": "assets/cars/vw-jetta-mk1.jpg",
+  "title": "1983_Volkswagen_Jetta_1.3_C_front.jpg",
+  "author": "Rutger van der Maar",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:1983_Volkswagen_Jetta_1.3_C_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-jetta-mk2": {
+  "src": "assets/cars/vw-jetta-mk2.jpg",
+  "title": "VW_Jetta_front_20070518.jpg",
+  "author": "Rudolf Stricker",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:VW_Jetta_front_20070518.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-jetta-mk3": {
+  "src": "assets/cars/vw-jetta-mk3.jpg",
+  "title": "Volkswagen-Jetta-Mk3.jpg",
+  "author": "IFCAR",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen-Jetta-Mk3.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-jetta-mk4": {
+  "src": "assets/cars/vw-jetta-mk4.jpg",
+  "title": "Volkswagen-Jetta-MK4-1.8T-Wolfsburg.jpg",
+  "author": "IFCAR",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen-Jetta-MK4-1.8T-Wolfsburg.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-jetta-mk5": {
+  "src": "assets/cars/vw-jetta-mk5.jpg",
+  "title": "Volkswagen-Jetta-Mk5.jpg",
+  "author": "IFCAR",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen-Jetta-Mk5.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-jetta-mk6": {
+  "src": "assets/cars/vw-jetta-mk6.jpg",
+  "title": "2014_Volkswagen_Jetta_Highline_TDI_front_view.jpg",
+  "author": "Dairokkan9",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2014_Volkswagen_Jetta_Highline_TDI_front_view.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-jetta-mk7": {
+  "src": "assets/cars/vw-jetta-mk7.jpg",
+  "title": "VOLKSWAGEN_JETTA_A7_China_(4).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_JETTA_A7_China_(4).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-touareg-i": {
+  "src": "assets/cars/vw-touareg-i.jpg",
+  "title": "VW_Touareg_front_20080224.jpg",
+  "author": "Rudolf Stricker",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:VW_Touareg_front_20080224.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-touareg-ii": {
+  "src": "assets/cars/vw-touareg-ii.jpg",
+  "title": "VOLKSWAGEN_TOUAREG_(7P)_China_(3).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_TOUAREG_(7P)_China_(3).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-touareg-iii": {
+  "src": "assets/cars/vw-touareg-iii.jpg",
+  "title": "Volkswagen_Touareg_III_IMG_1991.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Touareg_III_IMG_1991.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-teramont-i": {
+  "src": "assets/cars/vw-teramont-i.jpg",
+  "title": "VW_Teramont_R-Line,_Almaty_(P1180145).jpg",
+  "author": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:VW_Teramont_R-Line,_Almaty_(P1180145).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-teramont-ii": {
+  "src": "assets/cars/vw-teramont-ii.jpg",
+  "title": "2024_Volkswagen_Atlas_SE,_front_left,_08-21-2026.jpg",
+  "author": "BuickRiviera99",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2024_Volkswagen_Atlas_SE,_front_left,_08-21-2026.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "показан Volkswagen Atlas — американская версия Teramont второго поколения"
+ },
+ "vw-touran-i": {
+  "src": "assets/cars/vw-touran-i.jpg",
+  "title": "DSC07723_Volkswagen_Touran,_Wiener_Stadtgärten,_Front_Left,_2025-07.jpg",
+  "author": "Aciarium",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:DSC07723_Volkswagen_Touran,_Wiener_Stadtg%C3%A4rten,_Front_Left,_2025-07.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-touran-ii": {
+  "src": "assets/cars/vw-touran-ii.jpg",
+  "title": "VW_Touran_II_Finanzpolizei_Österreich.jpg",
+  "author": "Aciarium",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VW_Touran_II_Finanzpolizei_%C3%96sterreich.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-transporter-t4": {
+  "src": "assets/cars/vw-transporter-t4.jpg",
+  "title": "Volkswagen_Multivan_TDI.jpg",
+  "author": "Lukas 3z",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Multivan_TDI.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-transporter-t5": {
+  "src": "assets/cars/vw-transporter-t5.jpg",
+  "title": "VOLKSWAGEN_MULTIVAN_(T5)_China_(9).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_MULTIVAN_(T5)_China_(9).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-transporter-t6": {
+  "src": "assets/cars/vw-transporter-t6.jpg",
+  "title": "VOLKSWAGEN_MULTIVAN_(T6)_China_(2).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_MULTIVAN_(T6)_China_(2).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-transporter-t7": {
+  "src": "assets/cars/vw-transporter-t7.jpg",
+  "title": "Volkswagen_T7_Multivan_1X7A0241.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_T7_Multivan_1X7A0241.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-amarok-i": {
+  "src": "assets/cars/vw-amarok-i.jpg",
+  "title": "Volkswagen_Amarok_at_Schaffen_Diest_2019.jpg",
+  "author": "Charles01",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Amarok_at_Schaffen_Diest_2019.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-amarok-ii": {
+  "src": "assets/cars/vw-amarok-ii.jpg",
+  "title": "Volkswagen_Amarok_II_V6_1X7A7472.jpg",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Amarok_II_V6_1X7A7472.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-scirocco-i": {
+  "src": "assets/cars/vw-scirocco-i.jpg",
+  "title": "1976_Volkswagen_Scirocco_1.5_LS_front.jpg",
+  "author": "Rutger van der Maar",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:1976_Volkswagen_Scirocco_1.5_LS_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-scirocco-ii": {
+  "src": "assets/cars/vw-scirocco-ii.jpg",
+  "title": "VW_Scirocco_GTX,_Bj._1984,_front_(2009-05-01).JPG",
+  "author": "Lothar Spurzem",
+  "license": "CC BY-SA 2.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:VW_Scirocco_GTX,_Bj._1984,_front_(2009-05-01).JPG",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-scirocco-iii": {
+  "src": "assets/cars/vw-scirocco-iii.jpg",
+  "title": "VW_Scirocco_III_2.0_TSI_Sport_Viperngrün.JPG",
+  "author": "Thomas doerfer",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VW_Scirocco_III_2.0_TSI_Sport_Viperngr%C3%BCn.JPG",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-beetle-classic": {
+  "src": "assets/cars/vw-beetle-classic.jpg",
+  "title": "2007-07-15_VW_Käfer_(VW_Typ_1),_Baujahr_1959_IMG_3028.jpg",
+  "author": "Eckhard Henkel",
+  "license": "CC BY-SA 3.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:2007-07-15_VW_K%C3%A4fer_(VW_Typ_1),_Baujahr_1959_IMG_3028.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-beetle-new": {
+  "src": "assets/cars/vw-beetle-new.jpg",
+  "title": "2006_Volkswagen_New_Beetle_Luna_1.6_Front.jpg",
+  "author": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2006_Volkswagen_New_Beetle_Luna_1.6_Front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-beetle-a5": {
+  "src": "assets/cars/vw-beetle-a5.jpg",
+  "title": "VOLKSWAGEN_BEETLE_(A5)_China_(25).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_BEETLE_(A5)_China_(25).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-caddy-mk1": {
+  "src": "assets/cars/vw-caddy-mk1.jpg",
+  "title": "Oranger_VW_Caddy.jpg",
+  "author": "Fiver, der Hellseher",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Oranger_VW_Caddy.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-caddy-mk2": {
+  "src": "assets/cars/vw-caddy-mk2.jpg",
+  "title": "Volkswagen_Caddy_Typ_9K.JPG",
+  "author": "Kruglovsasha",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Caddy_Typ_9K.JPG",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-caddy-mk3": {
+  "src": "assets/cars/vw-caddy-mk3.jpg",
+  "title": "VW_Caddy_Life_III_20090321_front.jpg",
+  "author": "M 93",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:VW_Caddy_Life_III_20090321_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-caddy-mk4": {
+  "src": "assets/cars/vw-caddy-mk4.jpg",
+  "title": "VW_Caddy_2.0_TDI_BlueMotion_Technology_Highline_(2K,_2._Facelift)_–_Frontansicht,_21._April_2017,_Düsseldorf.jpg",
+  "author": "M 93",
+  "license": "CC BY-SA 3.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:VW_Caddy_2.0_TDI_BlueMotion_Technology_Highline_(2K,_2._Facelift)_%E2%80%93_Frontansicht,_21._April_2017,_D%C3%BCsseldorf.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-caddy-mk5": {
+  "src": "assets/cars/vw-caddy-mk5.jpg",
+  "title": "Volkswagen_Caddy_V_IMG_4849.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Caddy_V_IMG_4849.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-crafter-i": {
+  "src": "assets/cars/vw-crafter-i.jpg",
+  "title": "VW_Crafter_front_20071215.jpg",
+  "author": "Rudolf Stricker",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:VW_Crafter_front_20071215.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-crafter-ii": {
+  "src": "assets/cars/vw-crafter-ii.jpg",
+  "title": "VW_Crafter_Mk2_Passenger_GAS.jpg",
+  "author": "KGC626",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VW_Crafter_Mk2_Passenger_GAS.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-lt-i": {
+  "src": "assets/cars/vw-lt-i.jpg",
+  "title": "1982_Volkswagen_LT_28_D_front.jpg",
+  "author": "Rutger van der Maar",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:1982_Volkswagen_LT_28_D_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-lt-ii": {
+  "src": "assets/cars/vw-lt-ii.jpg",
+  "title": "2004_Volkswagen_LT35_TDi_LWB_2.5_Front.jpg",
+  "author": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2004_Volkswagen_LT35_TDi_LWB_2.5_Front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-california-t3": {
+  "src": "assets/cars/vw-california-t3.jpg",
+  "title": "White_Volkswagen_T3_Camper_1985.jpg",
+  "author": "User3204",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:White_Volkswagen_T3_Camper_1985.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-california-t4": {
+  "src": "assets/cars/vw-california-t4.jpg",
+  "title": "Volks_Eurovan_T4_Camper.JPG",
+  "author": "Bull-Doser",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Volks_Eurovan_T4_Camper.JPG",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-california-t5": {
+  "src": "assets/cars/vw-california-t5.jpg",
+  "title": "VW_California_Europe_2.0_TDI_(T5,_Facelift)_–_Frontansicht_(1),_30._Juli_2011,_Mettmann.jpg",
+  "author": "M 93",
+  "license": "CC BY-SA 3.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:VW_California_Europe_2.0_TDI_(T5,_Facelift)_%E2%80%93_Frontansicht_(1),_30._Juli_2011,_Mettmann.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-california-t6": {
+  "src": "assets/cars/vw-california-t6.jpg",
+  "title": "Volkswagen_California_(T6.1)_IMG_2650.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_California_(T6.1)_IMG_2650.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-80-b1": {
+  "src": "assets/cars/audi-80-b1.jpg",
+  "title": "Audi_80_B1_(27280459757).jpg",
+  "author": "Guillaume Vachey from Chalon sur Saone, France",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_80_B1_(27280459757).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-80-b2": {
+  "src": "assets/cars/audi-80-b2.jpg",
+  "title": "1983_Audi_80_CL_1.6_(B2)_front.jpg",
+  "author": "Rutger van der Maar",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:1983_Audi_80_CL_1.6_(B2)_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-80-b3": {
+  "src": "assets/cars/audi-80-b3.jpg",
+  "title": "Audi_80_B3_front_20071227.jpg",
+  "author": "Rudolf Stricker",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_80_B3_front_20071227.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-80-b4": {
+  "src": "assets/cars/audi-80-b4.jpg",
+  "title": "Audi_80_B4_(front).JPG",
+  "author": "Fiver, der Hellseher",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_80_B4_(front).JPG",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-100-c1": {
+  "src": "assets/cars/audi-100-c1.jpg",
+  "title": "Audi_100_C1_LS_Front.jpg",
+  "author": "Robotriot",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_100_C1_LS_Front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-100-c2": {
+  "src": "assets/cars/audi-100-c2.jpg",
+  "title": "Audi_100_C2_Avant_IMG_5639.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_100_C2_Avant_IMG_5639.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-100-c3": {
+  "src": "assets/cars/audi-100-c3.jpg",
+  "title": "Audi_100_C3_front_20070326.jpg",
+  "author": "Rudolf Stricker",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_100_C3_front_20070326.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-100-c4": {
+  "src": "assets/cars/audi-100-c4.jpg",
+  "title": "Audi_100_C4_front_20071007.jpg",
+  "author": "Rudolf Stricker",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_100_C4_front_20071007.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-200-c2": {
+  "src": "assets/cars/audi-200-c2.jpg",
+  "title": "Audi_200_5E_C2_Front.jpg",
+  "author": "Robotriot",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_200_5E_C2_Front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-200-c3": {
+  "src": "assets/cars/audi-200-c3.jpg",
+  "title": "TCM19_22_-_Audi_200_C3_Avant.jpg",
+  "author": "Herranderssvensson",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:TCM19_22_-_Audi_200_C3_Avant.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-quattro": {
+  "src": "assets/cars/audi-quattro.jpg",
+  "title": "Audi_Quattro_1985_at_Legendy_2018_in_Prague.jpg",
+  "author": "Jiří Sedláček",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Quattro_1985_at_Legendy_2018_in_Prague.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-sport-quattro": {
+  "src": "assets/cars/audi-sport-quattro.jpg",
+  "title": "1985_Audi_Sport_Quattro_red.jpg",
+  "author": "MrWalkr",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:1985_Audi_Sport_Quattro_red.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-v8-d1": {
+  "src": "assets/cars/audi-v8-d1.jpg",
+  "title": "Audi_V8_(Typ_4C)_(17019461853).jpg",
+  "author": "Rutger van der Maar",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_V8_(Typ_4C)_(17019461853).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-coupe-b2": {
+  "src": "assets/cars/audi-coupe-b2.jpg",
+  "title": "1989_Audi_Coupé_B2_(6438426139).jpg",
+  "author": "Spanish Coches",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:1989_Audi_Coup%C3%A9_B2_(6438426139).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-coupe-b3": {
+  "src": "assets/cars/audi-coupe-b3.jpg",
+  "title": "Audi_Coupe_front_20071007.jpg",
+  "author": "Rudolf Stricker",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Coupe_front_20071007.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a2-8z": {
+  "src": "assets/cars/audi-a2-8z.jpg",
+  "title": "Audi_A2_front_20071002.jpg",
+  "author": "Rudolf Stricker",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A2_front_20071002.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a1-8x": {
+  "src": "assets/cars/audi-a1-8x.jpg",
+  "title": "AUDI_A1_8X_China.jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:AUDI_A1_8X_China.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a1-gb": {
+  "src": "assets/cars/audi-a1-gb.jpg",
+  "title": "2019_Audi_A1_TFSi_30_Front.jpg",
+  "author": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2019_Audi_A1_TFSi_30_Front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a3-8l": {
+  "src": "assets/cars/audi-a3-8l.jpg",
+  "title": "Audi_A3_1.8_T_(8L,_Facelift)_–_Frontansicht,_29._Mai_2014,_Düsseldorf.jpg",
+  "author": "M 93",
+  "license": "CC BY-SA 3.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A3_1.8_T_(8L,_Facelift)_%E2%80%93_Frontansicht,_29._Mai_2014,_D%C3%BCsseldorf.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a3-8p": {
+  "src": "assets/cars/audi-a3-8p.jpg",
+  "title": "Audi_A3_8P_1.9TDI_2.Facelift_front.jpg",
+  "author": "Luftfahrrad",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A3_8P_1.9TDI_2.Facelift_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a3-8v": {
+  "src": "assets/cars/audi-a3-8v.jpg",
+  "title": "Audi_A3_SportBack_2017_(front).jpg",
+  "author": "Peulle",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A3_SportBack_2017_(front).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a3-8y": {
+  "src": "assets/cars/audi-a3-8y.jpg",
+  "title": "Audi_A3_8Y_DSC_7498.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A3_8Y_DSC_7498.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a4-b5": {
+  "src": "assets/cars/audi-a4-b5.jpg",
+  "title": "Audi-A4-B5-2.jpg",
+  "author": "IFCAR",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi-A4-B5-2.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a4-b6": {
+  "src": "assets/cars/audi-a4-b6.jpg",
+  "title": "AUDI_A4_SEDAN_(B6)_China_(14).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:AUDI_A4_SEDAN_(B6)_China_(14).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a4-b7": {
+  "src": "assets/cars/audi-a4-b7.jpg",
+  "title": "Audi_A4_B7_Avant_front.jpg",
+  "author": "M 93",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A4_B7_Avant_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a4-b8": {
+  "src": "assets/cars/audi-a4-b8.jpg",
+  "title": "Audi_A4_B8_Limousine_Ambiente_2.0_TDI_Eissilber.JPG",
+  "author": "Thomas doerfer",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A4_B8_Limousine_Ambiente_2.0_TDI_Eissilber.JPG",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a4-b9": {
+  "src": "assets/cars/audi-a4-b9.jpg",
+  "title": "Audi_A4_B9_sedans_(FL)_1X7A2439.jpg",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A4_B9_sedans_(FL)_1X7A2439.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a4-b10": {
+  "src": "assets/cars/audi-a4-b10.jpg",
+  "title": "Audi_A5_B10_DSC_7179.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_B10_DSC_7179.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a5-8t": {
+  "src": "assets/cars/audi-a5-8t.jpg",
+  "title": "2008-2011_Audi_A5_(8T)_3.0_TDI_quattro_coupe_(2011-11-18).jpg",
+  "author": "OSX",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:2008-2011_Audi_A5_(8T)_3.0_TDI_quattro_coupe_(2011-11-18).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a5-f5": {
+  "src": "assets/cars/audi-a5-f5.jpg",
+  "title": "Audi_A5_Coupe_F5_Facelift_1X7A1780.jpg",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_Coupe_F5_Facelift_1X7A1780.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a5-b10": {
+  "src": "assets/cars/audi-a5-b10.jpg",
+  "title": "Audi_A5_B10_DSC_7179.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_B10_DSC_7179.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a6-c4": {
+  "src": "assets/cars/audi-a6-c4.jpg",
+  "title": "1997_Audi_A6_1.8_(C4).jpg",
+  "author": "Rutger van der Maar",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:1997_Audi_A6_1.8_(C4).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a6-c5": {
+  "src": "assets/cars/audi-a6-c5.jpg",
+  "title": "Audi_A6_C5_front_20080121.jpg",
+  "author": "Rudolf Stricker",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_C5_front_20080121.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a6-c6": {
+  "src": "assets/cars/audi-a6-c6.jpg",
+  "title": "Audi_A6_C6_front_20070518.jpg",
+  "author": "Rudolf Stricker",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_C6_front_20070518.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a6-c7": {
+  "src": "assets/cars/audi-a6-c7.jpg",
+  "title": "Audi_A6_S-line_(C7)_–_Frontansicht,_1._Mai_2012,_Düsseldorf.jpg",
+  "author": "M 93",
+  "license": "CC BY-SA 3.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_S-line_(C7)_%E2%80%93_Frontansicht,_1._Mai_2012,_D%C3%BCsseldorf.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a6-c8": {
+  "src": "assets/cars/audi-a6-c8.jpg",
+  "title": "2024_Audi_A6_Avant_C8_IMG_0135.jpg",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2024_Audi_A6_Avant_C8_IMG_0135.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a6-c9": {
+  "src": "assets/cars/audi-a6-c9.jpg",
+  "title": "Audi_A6_Avant_C9_DSC_9777.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_Avant_C9_DSC_9777.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a6-etron": {
+  "src": "assets/cars/audi-a6-etron.jpg",
+  "title": "Audi_A6_e-tron_DSC_2835.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_e-tron_DSC_2835.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a7-4g8": {
+  "src": "assets/cars/audi-a7-4g8.jpg",
+  "title": "AUDI_A7_(4G8)_China_(2).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:AUDI_A7_(4G8)_China_(2).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a7-4k8": {
+  "src": "assets/cars/audi-a7-4k8.jpg",
+  "title": "Audi_A7_55_TFSI_Quattro_S_Line_4K8_Mythos_Black_Metallic_(5).jpg",
+  "author": "Damian B Oh",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A7_55_TFSI_Quattro_S_Line_4K8_Mythos_Black_Metallic_(5).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a8-d2": {
+  "src": "assets/cars/audi-a8-d2.jpg",
+  "title": "Silver_Audi_A8_D2_front.jpg",
+  "author": "nakhon100",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Silver_Audi_A8_D2_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a8-d3": {
+  "src": "assets/cars/audi-a8-d3.jpg",
+  "title": "Audi_A8_D3_2._Facelift_20090611_front.JPG",
+  "author": "M 93",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A8_D3_2._Facelift_20090611_front.JPG",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a8-d4": {
+  "src": "assets/cars/audi-a8-d4.jpg",
+  "title": "Audi_A8_(D4)_Washington_DC_Metro_Area,_USA.jpg",
+  "author": "OWS Photography",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A8_(D4)_Washington_DC_Metro_Area,_USA.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a8-d5": {
+  "src": "assets/cars/audi-a8-d5.jpg",
+  "title": "Audi_A8_D5_(2021)_1X7A6342.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A8_D5_(2021)_1X7A6342.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-tt-8n": {
+  "src": "assets/cars/audi-tt-8n.jpg",
+  "title": "Audi_TT_coupé_(8N)_front.JPG",
+  "author": "Tokumeigakarinoaoshima",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_TT_coup%C3%A9_(8N)_front.JPG",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-tt-8j": {
+  "src": "assets/cars/audi-tt-8j.jpg",
+  "title": "Audi_TT_8J_Roadster_(2018-09-26_Sp_r).jpg",
+  "author": "Lothar Spurzem",
+  "license": "CC BY-SA 2.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_TT_8J_Roadster_(2018-09-26_Sp_r).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-tt-8s": {
+  "src": "assets/cars/audi-tt-8s.jpg",
+  "title": "AUDI_TT_8S_China_(3).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:AUDI_TT_8S_China_(3).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-r8-42": {
+  "src": "assets/cars/audi-r8-42.jpg",
+  "title": "Audi_R8_vs_R8_GT_(8653544115).jpg",
+  "author": "Axion23",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_vs_R8_GT_(8653544115).jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "показан Audi R8 GT — модификация Audi R8 Type 42"
+ },
+ "audi-r8-4s": {
+  "src": "assets/cars/audi-r8-4s.jpg",
+  "title": "Audi_R8_(4S)_Washington_DC_Metro_Area,_USA_(1).jpg",
+  "author": "OWS Photography",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_(4S)_Washington_DC_Metro_Area,_USA_(1).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-etron-gt": {
+  "src": "assets/cars/audi-etron-gt.jpg",
+  "title": "Audi_RS_e-tron_GT_quattro_(front_view).jpg",
+  "author": "Nimda01",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_RS_e-tron_GT_quattro_(front_view).jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "показан Audi RS e-tron GT — заряженная версия e-tron GT"
+ },
+ "audi-q2": {
+  "src": "assets/cars/audi-q2.jpg",
+  "title": "2017_Audi_Q2_Sport_TDi_1.6_Front.jpg",
+  "author": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2017_Audi_Q2_Sport_TDi_1.6_Front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-q3-8u": {
+  "src": "assets/cars/audi-q3-8u.jpg",
+  "title": "2015_Audi_Q3_S_Line_TDi_Quattro_S-A_2.0_Front.jpg",
+  "author": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2015_Audi_Q3_S_Line_TDi_Quattro_S-A_2.0_Front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-q3-f3": {
+  "src": "assets/cars/audi-q3-f3.jpg",
+  "title": "AUDI_Q3_F3_China_(3).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:AUDI_Q3_F3_China_(3).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-q4-etron": {
+  "src": "assets/cars/audi-q4-etron.jpg",
+  "title": "Audi_Q4_e-tron_50_quattro_–_f_22012023.jpg",
+  "author": "M 93",
+  "license": "CC BY-SA 3.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q4_e-tron_50_quattro_%E2%80%93_f_22012023.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-q5-8r": {
+  "src": "assets/cars/audi-q5-8r.jpg",
+  "title": "AUDI_Q5_8R_China_(8).jpg",
+  "author": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:AUDI_Q5_8R_China_(8).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-q5-fy": {
+  "src": "assets/cars/audi-q5-fy.jpg",
+  "title": "Audi_Q5_FY_Facelift_IMG_4139.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_FY_Facelift_IMG_4139.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-q6": {
+  "src": "assets/cars/audi-q6.jpg",
+  "title": "2022_SAIC-Audi_Q6.jpg",
+  "author": "User3204",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2022_SAIC-Audi_Q6.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "показан SAIC Audi Q6 для рынка Китая"
+ },
+ "audi-q6-etron": {
+  "src": "assets/cars/audi-q6-etron.jpg",
+  "title": "Audi_Q6_e-tron_IAA_2023_1X7A0303.jpg",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q6_e-tron_IAA_2023_1X7A0303.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-q7-4l": {
+  "src": "assets/cars/audi-q7-4l.jpg",
+  "title": "Audi_Q7_4L_4.2_quattro_S-Line_2007_(1).jpg",
+  "author": "Ethan Llamas",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q7_4L_4.2_quattro_S-Line_2007_(1).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-q7-4m": {
+  "src": "assets/cars/audi-q7-4m.jpg",
+  "title": "2020_Audi_Q7_4M_50_TDI_quattro,_front_right,_04-27-2024.jpg",
+  "author": "Ethan Llamas",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2020_Audi_Q7_4M_50_TDI_quattro,_front_right,_04-27-2024.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-q7-gu": {
+  "src": "assets/cars/audi-q7-gu.jpg",
+  "title": "2025_Audi_Q7_(4M)_DSC_7492.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2025_Audi_Q7_(4M)_DSC_7492.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-q8": {
+  "src": "assets/cars/audi-q8.jpg",
+  "title": "Audi_Q8_1X7A6004.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q8_1X7A6004.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-q8-etron": {
+  "src": "assets/cars/audi-q8-etron.jpg",
+  "title": "Audi_Q8_e-tron_Sportback_1X7A7095.jpg",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q8_e-tron_Sportback_1X7A7095.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "moskvich-8": {
+  "src": "assets/cars/moskvich-8.jpg",
+  "title": "2025_Moskvich_8_Techno_white_front.jpg",
+  "author": "Throwawayacc222",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:2025_Moskvich_8_Techno_white_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "evolute-i-sky": {
+  "src": "assets/cars/evolute-i-sky.jpg",
+  "title": "2024_Evolute_i-Sky_white_front.jpg",
+  "author": "gleb",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2024_Evolute_i-Sky_white_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "evolute-i-space": {
+  "src": "assets/cars/evolute-i-space.jpg",
+  "title": "2025_Evolute_i-Space_silver_front.jpg",
+  "author": "Danjer",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2025_Evolute_i-Space_silver_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "evolute-i-jet": {
+  "src": "assets/cars/evolute-i-jet.jpg",
+  "title": "2025_Evolute_i-Jet_olive_green_front.jpg",
+  "author": "Danjer",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2025_Evolute_i-Jet_olive_green_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "xcite-x-cross-7": {
+  "src": "assets/cars/xcite-x-cross-7.jpg",
+  "title": "Xcite_X-Cross_7_black_front.jpg",
+  "author": "Throwawayacc222",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Xcite_X-Cross_7_black_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "xcite-x-cross-8": {
+  "src": "assets/cars/xcite-x-cross-8.jpg",
+  "title": "Xcite_X-Cross_8_Techno_4WD_black_front.jpg",
+  "author": "Throwawayacc222",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Xcite_X-Cross_8_Techno_4WD_black_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "solaris-hc": {
+  "src": "assets/cars/solaris-hc.jpg",
+  "title": "Moscow,_Solaris_HC_(Hyundai_Creta),_June_2025_02.jpg",
+  "author": "Retired electrician",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Solaris_HC_(Hyundai_Creta),_June_2025_02.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "solaris-hs": {
+  "src": "assets/cars/solaris-hs.jpg",
+  "title": "2024_Solaris_HS_silver_front.jpg",
+  "author": "gleb",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2024_Solaris_HS_silver_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "solaris-krs": {
+  "src": "assets/cars/solaris-krs.jpg",
+  "title": "2025_Solaris_KRS_silver_front.jpg",
+  "author": "Throwawayacc222",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:2025_Solaris_KRS_silver_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "tenet-t7": {
+  "src": "assets/cars/tenet-t7.jpg",
+  "title": "2025_Tenet_T7_silver_front.jpg",
+  "author": "Throwawayacc222",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:2025_Tenet_T7_silver_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "tenet-t8": {
+  "src": "assets/cars/tenet-t8.jpg",
+  "title": "2025_Tenet_T8_grey_front.jpg",
+  "author": "Throwawayacc222",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:2025_Tenet_T8_grey_front.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "sollers-atlant": {
+  "src": "assets/cars/sollers-atlant.jpg",
+  "title": "Moscow,_Sollers_Atlant,_Yandex.Market_livery,_Aug_2025_08.jpg",
+  "author": "Retired electrician",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Sollers_Atlant,_Yandex.Market_livery,_Aug_2025_08.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "sollers-argo": {
+  "src": "assets/cars/sollers-argo.jpg",
+  "title": "Moscow,_Smolensky_Boulevard_3-5,_Sollers_Argo,_Aug_2026_02.jpg",
+  "author": "Retired electrician",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Smolensky_Boulevard_3-5,_Sollers_Argo,_Aug_2026_02.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "kamaz-6595": {
+  "src": "assets/cars/kamaz-6595.jpg",
+  "title": "КАМАЗ_6595.jpg",
+  "author": "Kurono",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%90%D0%9C%D0%90%D0%97_6595.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vaz-2105-vfts": {
+  "src": "assets/cars/vaz-2105-vfts.jpg",
+  "title": "Rally_Bohemia_Legend_2013_-_Lada_2105_VFTS_-_H19.jpg",
+  "author": "Miloslav Rejha",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rally_Bohemia_Legend_2013_-_Lada_2105_VFTS_-_H19.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "lada-niva-rally": {
+  "src": "assets/cars/lada-niva-rally.jpg",
+  "title": "Lada_niva_T3_rally_mims.JPG",
+  "author": "jeka3000",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Lada_niva_T3_rally_mims.JPG",
+  "sourceName": "Wikimedia Commons"
+ },
+ "moskvich-2140-rally": {
+  "src": "assets/cars/moskvich-2140-rally.jpg",
+  "title": "Москвич-2140_Moskvitch_Rally_02.jpg",
+  "author": "Novoklimov",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B8%D1%87-2140_Moskvitch_Rally_02.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "kamaz-4326-dakar": {
+  "src": "assets/cars/kamaz-4326-dakar.jpg",
+  "title": "KAMAZ-Master_on_the_track_of_the_Dakar-2022_rally.png",
+  "author": "Ministry of Industry and Trade of the Russian Federation (Minpromtorg)",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:KAMAZ-Master_on_the_track_of_the_Dakar-2022_rally.png",
+  "sourceName": "Wikimedia Commons"
+ },
+ "maz-sportauto": {
+  "src": "assets/cars/maz-sportauto.jpg",
+  "title": "Truck_316_(2).jpg",
+  "author": "GTRus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Truck_316_(2).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-golf-gti-tcr": {
+  "src": "assets/cars/vw-golf-gti-tcr.jpg",
+  "title": "2019_Volkswagen_Golf_GTi_TCR_1.jpg",
+  "author": "Calreyn88",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2019_Volkswagen_Golf_GTi_TCR_1.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-polo-r-wrc": {
+  "src": "assets/cars/vw-polo-r-wrc.jpg",
+  "title": "Andreas_Mikkelsen_-_WRC_Portugal_2013_(8647047945).jpg",
+  "author": "Tiago J. G. Fernandes from Portimão, Portugal",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Andreas_Mikkelsen_-_WRC_Portugal_2013_(8647047945).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "vw-race-touareg": {
+  "src": "assets/cars/vw-race-touareg.jpg",
+  "title": "Carlos_Sainz_VW_Race_Touareg_3_2010-07-22_001.jpg",
+  "author": "Ferdi Kräling Motorsport-Bild GmbH",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Carlos_Sainz_VW_Race_Touareg_3_2010-07-22_001.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-sport-quattro-s1": {
+  "src": "assets/cars/audi-sport-quattro-s1.jpg",
+  "title": "2020_Rally_Bohemia_Legend_-_Ulip_-_Audi_Sport_Quattro_S1_E2.jpg",
+  "author": "Miloslav Rejha",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2020_Rally_Bohemia_Legend_-_Ulip_-_Audi_Sport_Quattro_S1_E2.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-r8-lms": {
+  "src": "assets/cars/audi-r8-lms.jpg",
+  "title": "Audi_R8_LMS_GT3_Evo_II_(2022)_(52565766187).jpg",
+  "author": "Charles from Port Chester, New York",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_LMS_GT3_Evo_II_(2022)_(52565766187).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-r18": {
+  "src": "assets/cars/audi-r18.jpg",
+  "title": "Audi_R18_e-tron_Quattro_(16693713513).jpg",
+  "author": "Dennis Elzinga",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_R18_e-tron_Quattro_(16693713513).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-rs3-lms": {
+  "src": "assets/cars/audi-rs3-lms.jpg",
+  "title": "Adam_Shepherd_TCR_UK_Donington_Park_2026.jpg",
+  "author": "BWard 1997",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Adam_Shepherd_TCR_UK_Donington_Park_2026.jpg",
+  "sourceName": "Wikimedia Commons"
  }
 };
   const audio = {
@@ -2141,67 +3544,67 @@
   "recording": "Lada 2101 engine and exhaust sound"
  },
  "vaz-2103": {
-  "src": "assets/audio/cm_lada2101.opus",
-  "title": "Lada 2101 - engine and exhaust sound (YouTube yh69aBgYD30)",
-  "author": "Adrian _ (Adrijen) (YouTube)",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File%3ALada%202101%20-%20engine%20and%20exhaust%20sound%20(YouTube%20yh69aBgYD30).opus",
+  "src": "assets/audio/cm_lada1500s_idle.ogg",
+  "title": "Lada 1500 S, starten, stationair en stoppen - SoundCloud - Beeld en Geluid",
+  "author": "Beeld en Geluid",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lada_1500_S,_starten,_stationair_en_stoppen_-_SoundCloud_-_Beeld_en_Geluid.ogg",
   "sourceName": "Wikimedia Commons",
-  "match": "type",
-  "note": "типовая запись ВАЗ-2101 «Жигули»: у модели — классический рядный двигатель того же семейства",
-  "recording": "Lada 2101 engine and exhaust sound"
+  "match": "exact",
+  "note": "запись Lada 1500 S (экспортная ВАЗ-2103) 1981 года: запуск, холостой ход и остановка двигателя из салона (Beeld en Geluid)",
+  "recording": "Lada 1500 S (экспортная ВАЗ-2103): запуск, холостой ход и остановка двигателя (салон) — Beeld en Geluid"
  },
  "vaz-2104": {
-  "src": "assets/audio/cm_lada2101.opus",
-  "title": "Lada 2101 - engine and exhaust sound (YouTube yh69aBgYD30)",
-  "author": "Adrian _ (Adrijen) (YouTube)",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File%3ALada%202101%20-%20engine%20and%20exhaust%20sound%20(YouTube%20yh69aBgYD30).opus",
+  "src": "assets/audio/cm_lada1500s_drive.ogg",
+  "title": "Lada 1500 S, starten, rijden en stoppen - SoundCloud - Beeld en Geluid",
+  "author": "Beeld en Geluid",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lada_1500_S,_starten,_rijden_en_stoppen_-_SoundCloud_-_Beeld_en_Geluid.ogg",
   "sourceName": "Wikimedia Commons",
   "match": "type",
-  "note": "типовая запись ВАЗ-2101 «Жигули»: у модели — классический рядный двигатель того же семейства",
-  "recording": "Lada 2101 engine and exhaust sound"
+  "note": "запись Lada 1500 S (экспортная ВАЗ-2103) 1981 года: запуск, движение и остановка; у модели — классический мотор того же семейства",
+  "recording": "Lada 1500 S (экспортная ВАЗ-2103): запуск, движение по городу и остановка (салон) — Beeld en Geluid"
  },
  "vaz-2105": {
-  "src": "assets/audio/cm_lada2101.opus",
-  "title": "Lada 2101 - engine and exhaust sound (YouTube yh69aBgYD30)",
-  "author": "Adrian _ (Adrijen) (YouTube)",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File%3ALada%202101%20-%20engine%20and%20exhaust%20sound%20(YouTube%20yh69aBgYD30).opus",
+  "src": "assets/audio/cm_lada1500s_drive.ogg",
+  "title": "Lada 1500 S, starten, rijden en stoppen - SoundCloud - Beeld en Geluid",
+  "author": "Beeld en Geluid",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lada_1500_S,_starten,_rijden_en_stoppen_-_SoundCloud_-_Beeld_en_Geluid.ogg",
   "sourceName": "Wikimedia Commons",
   "match": "type",
-  "note": "типовая запись ВАЗ-2101 «Жигули»: у модели — классический рядный двигатель того же семейства",
-  "recording": "Lada 2101 engine and exhaust sound"
+  "note": "запись Lada 1500 S (экспортная ВАЗ-2103) 1981 года: запуск, движение и остановка; у модели — классический мотор того же семейства",
+  "recording": "Lada 1500 S (экспортная ВАЗ-2103): запуск, движение по городу и остановка (салон) — Beeld en Geluid"
  },
  "vaz-2106": {
-  "src": "assets/audio/cm_lada2101.opus",
-  "title": "Lada 2101 - engine and exhaust sound (YouTube yh69aBgYD30)",
-  "author": "Adrian _ (Adrijen) (YouTube)",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File%3ALada%202101%20-%20engine%20and%20exhaust%20sound%20(YouTube%20yh69aBgYD30).opus",
+  "src": "assets/audio/cm_lada1500s_drive.ogg",
+  "title": "Lada 1500 S, starten, rijden en stoppen - SoundCloud - Beeld en Geluid",
+  "author": "Beeld en Geluid",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lada_1500_S,_starten,_rijden_en_stoppen_-_SoundCloud_-_Beeld_en_Geluid.ogg",
   "sourceName": "Wikimedia Commons",
   "match": "type",
-  "note": "типовая запись ВАЗ-2101 «Жигули»: у модели — классический рядный двигатель того же семейства",
-  "recording": "Lada 2101 engine and exhaust sound"
+  "note": "запись Lada 1500 S (экспортная ВАЗ-2103) 1981 года: запуск, движение и остановка; у модели — классический мотор того же семейства",
+  "recording": "Lada 1500 S (экспортная ВАЗ-2103): запуск, движение по городу и остановка (салон) — Beeld en Geluid"
  },
  "vaz-2107": {
-  "src": "assets/audio/cm_lada2101.opus",
-  "title": "Lada 2101 - engine and exhaust sound (YouTube yh69aBgYD30)",
-  "author": "Adrian _ (Adrijen) (YouTube)",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File%3ALada%202101%20-%20engine%20and%20exhaust%20sound%20(YouTube%20yh69aBgYD30).opus",
+  "src": "assets/audio/cm_lada1500s_drive.ogg",
+  "title": "Lada 1500 S, starten, rijden en stoppen - SoundCloud - Beeld en Geluid",
+  "author": "Beeld en Geluid",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lada_1500_S,_starten,_rijden_en_stoppen_-_SoundCloud_-_Beeld_en_Geluid.ogg",
   "sourceName": "Wikimedia Commons",
   "match": "type",
-  "note": "типовая запись ВАЗ-2101 «Жигули»: у модели — классический рядный двигатель того же семейства",
-  "recording": "Lada 2101 engine and exhaust sound"
+  "note": "запись Lada 1500 S (экспортная ВАЗ-2103) 1981 года: запуск, движение и остановка; у модели — классический мотор того же семейства",
+  "recording": "Lada 1500 S (экспортная ВАЗ-2103): запуск, движение по городу и остановка (салон) — Beeld en Geluid"
  },
  "vaz-2108": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2213,7 +3616,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "vaz-2109": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2225,7 +3628,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "vaz-21099": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2333,7 +3736,7 @@
   "recording": "Start engine of the old USSR car \"Moskvich-412\""
  },
  "moskvich-2141": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2381,7 +3784,7 @@
   "recording": "Start engine of the old USSR car \"Moskvich-412\""
  },
  "gaz-a": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2393,7 +3796,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "gaz-m1": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2405,7 +3808,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "gaz-11-73": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2417,7 +3820,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "gaz-m20": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2429,7 +3832,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "gaz-m72": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2441,7 +3844,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "gaz-21": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2453,7 +3856,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "gaz-22": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2465,7 +3868,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "gaz-12-zim": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2489,7 +3892,7 @@
   "recording": "Classic Car Idle — 350 Rocket V8 engine"
  },
  "gaz-24": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2513,7 +3916,7 @@
   "recording": "Classic Car Idle — 350 Rocket V8 engine"
  },
  "gaz-3102": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2537,7 +3940,7 @@
   "recording": "The typical engine sound of the bi cylinder air cooled boxer motor of the Citroen 2CV"
  },
  "zaz-966": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2573,7 +3976,7 @@
   "recording": "The typical engine sound of the bi cylinder air cooled boxer motor of the Citroen 2CV"
  },
  "zaz-1102": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2585,7 +3988,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "luaz-969": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2597,7 +4000,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "luaz-969m": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2609,7 +4012,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "luaz-967": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2621,7 +4024,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "uaz-469": {
-  "src": "assets/audio/fs_uaz469_inside.mp3",
+  "src": "assets/audio/fs_uaz469_inside.opus",
   "title": "УАЗ-469: поездка из салона",
   "author": "savvah",
   "license": "CC BY 4.0",
@@ -2633,7 +4036,7 @@
   "recording": "Recording from inside the car UAZ 469"
  },
  "gaz-69": {
-  "src": "assets/audio/fs_uaz469_inside.mp3",
+  "src": "assets/audio/fs_uaz469_inside.opus",
   "title": "УАЗ-469: поездка из салона",
   "author": "savvah",
   "license": "CC BY 4.0",
@@ -2645,7 +4048,7 @@
   "recording": "Recording from inside the car UAZ 469"
  },
  "uaz-452": {
-  "src": "assets/audio/fs_uaz469_inside.mp3",
+  "src": "assets/audio/fs_uaz469_inside.opus",
   "title": "УАЗ-469: поездка из салона",
   "author": "savvah",
   "license": "CC BY 4.0",
@@ -2657,7 +4060,7 @@
   "recording": "Recording from inside the car UAZ 469"
  },
  "uaz-3303": {
-  "src": "assets/audio/fs_uaz469_inside.mp3",
+  "src": "assets/audio/fs_uaz469_inside.opus",
   "title": "УАЗ-469: поездка из салона",
   "author": "savvah",
   "license": "CC BY 4.0",
@@ -2741,7 +4144,7 @@
   "recording": "Classic Car Idle — 350 Rocket V8 engine"
  },
  "vaz-2110": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2753,7 +4156,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "vaz-2111": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2765,7 +4168,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "vaz-2112": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2777,7 +4180,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "vaz-2113": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2789,7 +4192,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "vaz-2114": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2801,7 +4204,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "vaz-2115": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2813,7 +4216,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "vaz-2120": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2837,7 +4240,7 @@
   "recording": "Sound of russian car Niva"
  },
  "seaz-1111": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2849,7 +4252,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "lada-kalina": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2861,7 +4264,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "lada-priora": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2873,7 +4276,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "lada-granta": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2885,7 +4288,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "lada-largus": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2897,7 +4300,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "lada-xray": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2909,7 +4312,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "lada-vesta": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2921,7 +4324,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "lada-vesta-sw": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2933,7 +4336,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "lada-niva-legend": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2945,7 +4348,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "lada-niva-travel": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2969,7 +4372,7 @@
   "recording": "Sound of russian car Niva"
  },
  "lada-aura": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2981,7 +4384,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "lada-iskra": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -2993,19 +4396,19 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "lada-elargus": {
-  "src": "assets/audio/fs_ev_alert.mp3",
-  "title": "Электромобиль: предупреждающий звук для пешеходов",
-  "author": "Sam-Mortley",
+  "src": "assets/audio/fs_ev_car_passing.mp3",
+  "title": "Электромобиль: проезд мимо",
+  "author": "anteroidi",
   "license": "CC0 1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://freesound.org/people/Sam-Mortley/sounds/807728/",
+  "source": "https://freesound.org/people/anteroidi/sounds/771393/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись предупреждающего звука электромобиля для пешеходов; это не запись конкретной модели",
-  "recording": "Electric car sound that alerts pedestrians of its presence"
+  "note": "типовая запись проезжающего электромобиля; это не запись конкретной модели",
+  "recording": "An electric car passing by in Hervanta, Tampere"
  },
  "gaz-31029": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -3017,7 +4420,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "gaz-3110": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -3029,7 +4432,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "gaz-31105": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -3053,7 +4456,7 @@
   "recording": "Classic Car Idle — 350 Rocket V8 engine"
  },
  "izh-2126": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -3065,7 +4468,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "moskvich-2142": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -3077,7 +4480,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "moskvich-3": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -3089,19 +4492,19 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "moskvich-3e": {
-  "src": "assets/audio/fs_ev_alert.mp3",
-  "title": "Электромобиль: предупреждающий звук для пешеходов",
-  "author": "Sam-Mortley",
+  "src": "assets/audio/fs_ev_car_passing.mp3",
+  "title": "Электромобиль: проезд мимо",
+  "author": "anteroidi",
   "license": "CC0 1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://freesound.org/people/Sam-Mortley/sounds/807728/",
+  "source": "https://freesound.org/people/anteroidi/sounds/771393/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись предупреждающего звука электромобиля для пешеходов; это не запись конкретной модели",
-  "recording": "Electric car sound that alerts pedestrians of its presence"
+  "note": "типовая запись проезжающего электромобиля; это не запись конкретной модели",
+  "recording": "An electric car passing by in Hervanta, Tampere"
  },
  "moskvich-6": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -3149,28 +4552,28 @@
   "recording": "Classic Car Idle — 350 Rocket V8 engine"
  },
  "evolute-ipro": {
-  "src": "assets/audio/fs_ev_alert.mp3",
-  "title": "Электромобиль: предупреждающий звук для пешеходов",
-  "author": "Sam-Mortley",
+  "src": "assets/audio/fs_ev_car_passing.mp3",
+  "title": "Электромобиль: проезд мимо",
+  "author": "anteroidi",
   "license": "CC0 1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://freesound.org/people/Sam-Mortley/sounds/807728/",
+  "source": "https://freesound.org/people/anteroidi/sounds/771393/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись предупреждающего звука электромобиля для пешеходов; это не запись конкретной модели",
-  "recording": "Electric car sound that alerts pedestrians of its presence"
+  "note": "типовая запись проезжающего электромобиля; это не запись конкретной модели",
+  "recording": "An electric car passing by in Hervanta, Tampere"
  },
  "evolute-ijoy": {
-  "src": "assets/audio/fs_ev_alert.mp3",
-  "title": "Электромобиль: предупреждающий звук для пешеходов",
-  "author": "Sam-Mortley",
+  "src": "assets/audio/fs_ev_car_passing.mp3",
+  "title": "Электромобиль: проезд мимо",
+  "author": "anteroidi",
   "license": "CC0 1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://freesound.org/people/Sam-Mortley/sounds/807728/",
+  "source": "https://freesound.org/people/anteroidi/sounds/771393/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись предупреждающего звука электромобиля для пешеходов; это не запись конкретной модели",
-  "recording": "Electric car sound that alerts pedestrians of its presence"
+  "note": "типовая запись проезжающего электромобиля; это не запись конкретной модели",
+  "recording": "An electric car passing by in Hervanta, Tampere"
  },
  "marussia-b1": {
   "src": "assets/audio/fs_v8_classic_idle.mp3",
@@ -3185,7 +4588,7 @@
   "recording": "Classic Car Idle — 350 Rocket V8 engine"
  },
  "gaz-aa": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3193,11 +4596,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "gaz-mm": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3205,11 +4608,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "gaz-51": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3217,11 +4620,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "gaz-63": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3229,11 +4632,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "gaz-52": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3241,35 +4644,35 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "gaz-53": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
-  "title": "Средний грузовик: запуск и холостой ход",
-  "author": "kyles",
+  "src": "assets/audio/fs_v8_classic_idle.mp3",
+  "title": "Классический V8: холостой ход",
+  "author": "jackthemurray",
   "license": "CC0 1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://freesound.org/people/kyles/sounds/455737/",
+  "source": "https://freesound.org/people/themurray/sounds/348430/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
-  "recording": "delivery truck engine start very close and idle"
+  "note": "типовая запись бензинового V8 (350 Rocket): у модели — бензиновый V8 большого рабочего объёма (ЗиЛ, Урал, ГАЗ)",
+  "recording": "Classic Car Idle — 350 Rocket V8 engine"
  },
  "gaz-66": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
-  "title": "Средний грузовик: запуск и холостой ход",
-  "author": "kyles",
+  "src": "assets/audio/fs_v8_classic_idle.mp3",
+  "title": "Классический V8: холостой ход",
+  "author": "jackthemurray",
   "license": "CC0 1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://freesound.org/people/kyles/sounds/455737/",
+  "source": "https://freesound.org/people/themurray/sounds/348430/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
-  "recording": "delivery truck engine start very close and idle"
+  "note": "типовая запись бензинового V8 (350 Rocket): у модели — бензиновый V8 большого рабочего объёма (ЗиЛ, Урал, ГАЗ)",
+  "recording": "Classic Car Idle — 350 Rocket V8 engine"
  },
  "zis-5": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3277,11 +4680,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "zis-6": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3289,11 +4692,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "zis-150": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3301,11 +4704,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "zis-151": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3313,11 +4716,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "zil-164": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3325,11 +4728,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "zil-157": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3337,32 +4740,32 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "zil-130": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
-  "title": "Средний грузовик: запуск и холостой ход",
-  "author": "kyles",
+  "src": "assets/audio/fs_v8_classic_idle.mp3",
+  "title": "Классический V8: холостой ход",
+  "author": "jackthemurray",
   "license": "CC0 1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://freesound.org/people/kyles/sounds/455737/",
+  "source": "https://freesound.org/people/themurray/sounds/348430/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
-  "recording": "delivery truck engine start very close and idle"
+  "note": "типовая запись бензинового V8 (350 Rocket): у модели — бензиновый V8 большого рабочего объёма (ЗиЛ, Урал, ГАЗ)",
+  "recording": "Classic Car Idle — 350 Rocket V8 engine"
  },
  "zil-131": {
-  "src": "assets/audio/fs_big_truck_engine.mp3",
-  "title": "Большой грузовик: работа двигателя",
-  "author": "taman21",
+  "src": "assets/audio/fs_v8_classic_idle.mp3",
+  "title": "Классический V8: холостой ход",
+  "author": "jackthemurray",
   "license": "CC0 1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://freesound.org/people/taman21/sounds/518609/",
+  "source": "https://freesound.org/people/themurray/sounds/348430/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись работающего дизеля большого грузовика; это не запись конкретной модели",
-  "recording": "A big truck engine running"
+  "note": "типовая запись бензинового V8 (350 Rocket): у модели — бензиновый V8 большого рабочего объёма (ЗиЛ, Урал, ГАЗ)",
+  "recording": "Classic Car Idle — 350 Rocket V8 engine"
  },
  "zil-133": {
   "src": "assets/audio/fs_big_truck_engine.mp3",
@@ -3425,7 +4828,7 @@
   "recording": "A big truck engine running"
  },
  "gaz-3307": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3433,20 +4836,20 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "uraz-375": {
-  "src": "assets/audio/fs_big_truck_engine.mp3",
-  "title": "Большой грузовик: работа двигателя",
-  "author": "taman21",
+  "src": "assets/audio/fs_v8_classic_idle.mp3",
+  "title": "Классический V8: холостой ход",
+  "author": "jackthemurray",
   "license": "CC0 1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source": "https://freesound.org/people/taman21/sounds/518609/",
+  "source": "https://freesound.org/people/themurray/sounds/348430/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись работающего дизеля большого грузовика; это не запись конкретной модели",
-  "recording": "A big truck engine running"
+  "note": "типовая запись бензинового V8 (350 Rocket): у модели — бензиновый V8 большого рабочего объёма (ЗиЛ, Урал, ГАЗ)",
+  "recording": "Classic Car Idle — 350 Rocket V8 engine"
  },
  "uraz-4320": {
   "src": "assets/audio/fs_big_truck_engine.mp3",
@@ -3689,7 +5092,7 @@
   "recording": "A big truck engine running"
  },
  "liaz-677": {
-  "src": "assets/audio/fs_liaz5292_bus_engine.mp3",
+  "src": "assets/audio/fs_liaz5292_bus_engine.opus",
   "title": "ЛиАЗ-5292: синтезированная запись двигателя ЯМЗ и АКПП Voith",
   "author": "chungus43A",
   "license": "CC0 1.0",
@@ -3701,7 +5104,7 @@
   "recording": "Synthesized audio of the YaMZ engine and Voith D864.5 transmissions on the Mosgortrans LiAZ-5292 bus"
  },
  "liaz-5256": {
-  "src": "assets/audio/fs_liaz5292_bus_engine.mp3",
+  "src": "assets/audio/fs_liaz5292_bus_engine.opus",
   "title": "ЛиАЗ-5292: синтезированная запись двигателя ЯМЗ и АКПП Voith",
   "author": "chungus43A",
   "license": "CC0 1.0",
@@ -3821,7 +5224,7 @@
   "recording": "A bus engine idling, recorded from below"
  },
  "raf-977": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -3833,7 +5236,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "raf-2203": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -3845,7 +5248,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "raf-22038": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -3857,7 +5260,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "eraz-762": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -3869,7 +5272,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "eraz-3730": {
-  "src": "assets/audio/fs_oldcar_start_idle.mp3",
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
   "title": "Старый автомобиль: запуск, холостой ход, разгон",
   "author": "TRP",
   "license": "CC0 1.0",
@@ -3881,7 +5284,7 @@
   "recording": "Old car start idle revs pulls away rumble"
  },
  "uaz-hunter": {
-  "src": "assets/audio/fs_uaz469_inside.mp3",
+  "src": "assets/audio/fs_uaz469_inside.opus",
   "title": "УАЗ-469: поездка из салона",
   "author": "savvah",
   "license": "CC BY 4.0",
@@ -3893,7 +5296,7 @@
   "recording": "Recording from inside the car UAZ 469"
  },
  "uaz-patriot": {
-  "src": "assets/audio/fs_uaz469_inside.mp3",
+  "src": "assets/audio/fs_uaz469_inside.opus",
   "title": "УАЗ-469: поездка из салона",
   "author": "savvah",
   "license": "CC BY 4.0",
@@ -3905,7 +5308,7 @@
   "recording": "Recording from inside the car UAZ 469"
  },
  "uaz-pickup": {
-  "src": "assets/audio/fs_uaz469_inside.mp3",
+  "src": "assets/audio/fs_uaz469_inside.opus",
   "title": "УАЗ-469: поездка из салона",
   "author": "savvah",
   "license": "CC BY 4.0",
@@ -3917,7 +5320,7 @@
   "recording": "Recording from inside the car UAZ 469"
  },
  "uaz-profi": {
-  "src": "assets/audio/fs_uaz469_inside.mp3",
+  "src": "assets/audio/fs_uaz469_inside.opus",
   "title": "УАЗ-469: поездка из салона",
   "author": "savvah",
   "license": "CC BY 4.0",
@@ -3929,7 +5332,7 @@
   "recording": "Recording from inside the car UAZ 469"
  },
  "gaz-3309": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3937,11 +5340,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "gaz-3310": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3949,11 +5352,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "gaz-3308": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3961,11 +5364,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "gazon-next": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3973,11 +5376,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "gazelle": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3985,11 +5388,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "gazelle-next": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -3997,11 +5400,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "gazelle-nn": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -4009,11 +5412,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "sobol": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -4021,11 +5424,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "sobol-nn": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -4033,7 +5436,7 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "kamaz-43114": {
@@ -4121,7 +5524,7 @@
   "recording": "A big truck engine running"
  },
  "liaz-6212": {
-  "src": "assets/audio/fs_liaz5292_bus_engine.mp3",
+  "src": "assets/audio/fs_liaz5292_bus_engine.opus",
   "title": "ЛиАЗ-5292: синтезированная запись двигателя ЯМЗ и АКПП Voith",
   "author": "chungus43A",
   "license": "CC0 1.0",
@@ -4133,7 +5536,7 @@
   "recording": "Synthesized audio of the YaMZ engine and Voith D864.5 transmissions on the Mosgortrans LiAZ-5292 bus"
  },
  "liaz-5292": {
-  "src": "assets/audio/fs_liaz5292_bus_engine.mp3",
+  "src": "assets/audio/fs_liaz5292_bus_engine.opus",
   "title": "ЛиАЗ-5292: синтезированная запись двигателя ЯМЗ и АКПП Voith",
   "author": "chungus43A",
   "license": "CC0 1.0",
@@ -4237,7 +5640,7 @@
   "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Polo%20-%20engine%20and%20exhaust%20sound%20(YouTube%20r-caBc0XuEA).opus",
   "sourceName": "Wikimedia Commons",
   "match": "exact",
-  "note": "запись Volkswagen Polo",
+  "note": "запись Volkswagen Polo (поколение в описании записи не уточнено)",
   "recording": "Volkswagen Polo engine and exhaust sound"
  },
  "vw-tiguan": {
@@ -4249,7 +5652,7 @@
   "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Tiguan%20-%20engine%20and%20exhaust%20sound%20(YouTube%20Kh6M%20DzsURE).opus",
   "sourceName": "Wikimedia Commons",
   "match": "exact",
-  "note": "запись Volkswagen Tiguan",
+  "note": "запись Volkswagen Tiguan (поколение в описании записи не уточнено)",
   "recording": "Volkswagen Tiguan engine and exhaust sound"
  },
  "vw-jetta": {
@@ -4273,11 +5676,11 @@
   "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Touareg%20-%20engine%20and%20exhaust%20sound%20(YouTube%20bCzt85otcAE).opus",
   "sourceName": "Wikimedia Commons",
   "match": "exact",
-  "note": "запись Volkswagen Touareg",
+  "note": "запись Volkswagen Touareg (поколение в описании записи не уточнено)",
   "recording": "Volkswagen Touareg engine and exhaust sound"
  },
  "vw-arteon": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4289,7 +5692,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-troc": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4301,7 +5704,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-tcross": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4313,7 +5716,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-taos": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4325,7 +5728,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-teramont": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4337,7 +5740,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-touran": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4349,7 +5752,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-transporter": {
-  "src": "assets/audio/fs_vw_van_driving.mp3",
+  "src": "assets/audio/fs_vw_van_driving.opus",
   "title": "Volkswagen van: движение по трассе",
   "author": "AlexanderChe",
   "license": "CC0 1.0",
@@ -4361,7 +5764,7 @@
   "recording": "Driving volkswagen van (Tascam DR-100mkII)"
  },
  "vw-amarok": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -4369,11 +5772,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "vw-scirocco": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4457,7 +5860,7 @@
   "recording": "Volkswagen Lupo 1.0 engine and exhaust sound"
  },
  "vw-fox": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4469,7 +5872,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-bora": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4481,7 +5884,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-vento": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4493,7 +5896,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-santana": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4505,7 +5908,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-lavida": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4517,7 +5920,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-sagitar": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4529,7 +5932,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-lamando": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4541,7 +5944,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-phideon": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4565,7 +5968,7 @@
   "recording": "Classic Car Idle — 350 Rocket V8 engine"
  },
  "vw-cc": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4577,7 +5980,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-corrado": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4637,7 +6040,7 @@
   "recording": "volkswagen beetle 1300 de luxe is idling, 1200cc four cylinder air-cooled"
  },
  "vw-gol": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4649,7 +6052,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-sharan": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4661,7 +6064,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-routan": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4673,7 +6076,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-eos": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4685,7 +6088,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-nivus": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4697,7 +6100,7 @@
   "recording": "Volkswagen Golf V 1.6 FSI engine"
  },
  "vw-virtus": {
-  "src": "assets/audio/fs_vw_golf5_16fsi.mp3",
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
   "title": "Volkswagen Golf V 1.6 FSI: двигатель",
   "author": "Soundholder",
   "license": "CC BY 4.0",
@@ -4745,7 +6148,7 @@
   "recording": "An electric car passing by in Hervanta, Tampere"
  },
  "vw-saveiro": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -4753,11 +6156,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "vw-taro": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -4765,11 +6168,11 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "vw-constellation": {
-  "src": "assets/audio/fs_truck_semi_idle.mp3",
+  "src": "assets/audio/fs_truck_semi_idle.opus",
   "title": "Седельный тягач: глубокий холостой ход двигателя",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -4781,7 +6184,7 @@
   "recording": "truck engine semi trailer idle deep close"
  },
  "vw-delivery": {
-  "src": "assets/audio/fs_truck_delivery_start.mp3",
+  "src": "assets/audio/fs_truck_delivery_start.opus",
   "title": "Средний грузовик: запуск и холостой ход",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -4789,7 +6192,7 @@
   "source": "https://freesound.org/people/kyles/sounds/455737/",
   "sourceName": "Freesound",
   "match": "type",
-  "note": "типовая запись запуска и холостого хода среднетоннажного дизельного грузовика; это не запись конкретной модели",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
   "recording": "delivery truck engine start very close and idle"
  },
  "vw-worker": {
@@ -4805,7 +6208,7 @@
   "recording": "A big truck engine running"
  },
  "vw-meteor": {
-  "src": "assets/audio/fs_truck_semi_idle.mp3",
+  "src": "assets/audio/fs_truck_semi_idle.opus",
   "title": "Седельный тягач: глубокий холостой ход двигателя",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -4817,7 +6220,7 @@
   "recording": "truck engine semi trailer idle deep close"
  },
  "vw-titan": {
-  "src": "assets/audio/fs_truck_semi_idle.mp3",
+  "src": "assets/audio/fs_truck_semi_idle.opus",
   "title": "Седельный тягач: глубокий холостой ход двигателя",
   "author": "kyles",
   "license": "CC0 1.0",
@@ -4841,7 +6244,7 @@
   "recording": "volkswagen beetle 1300 de luxe is idling, 1200cc four cylinder air-cooled"
  },
  "vw-t2": {
-  "src": "assets/audio/fs_vw_type2_revving.mp3",
+  "src": "assets/audio/fs_vw_type2_revving.opus",
   "title": "Volkswagen Type 2: раскрутка двигателя",
   "author": "nhaudio",
   "license": "CC BY 4.0",
@@ -4853,7 +6256,7 @@
   "recording": "Volkswagen Type 2 revving up and turns off"
  },
  "vw-t3": {
-  "src": "assets/audio/fs_vw_t3_accel.mp3",
+  "src": "assets/audio/fs_vw_t3_accel.opus",
   "title": "Volkswagen T3: разгон автобуса",
   "author": "eguaus",
   "license": "CC BY 4.0",
@@ -4901,7 +6304,7 @@
   "recording": "bus coach ext diesel truck engine idle throaty"
  },
  "vw-california": {
-  "src": "assets/audio/fs_vw_van_driving.mp3",
+  "src": "assets/audio/fs_vw_van_driving.opus",
   "title": "Volkswagen van: движение по трассе",
   "author": "AlexanderChe",
   "license": "CC0 1.0",
@@ -4923,6 +6326,1854 @@
   "match": "type",
   "note": "типовая запись дизеля большого фургона/автобуса на холостом ходу; это не запись конкретной модели",
   "recording": "bus coach ext diesel truck engine idle throaty"
+ },
+ "vw-golf-mk1": {
+  "src": "assets/audio/fs_vw_golf_engine.mp3",
+  "title": "Volkswagen Golf: запуск, холостой ход, остановка",
+  "author": "dobroide",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/dobroide/sounds/18592/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf): двигатель модели — того же семейства",
+  "recording": "a gasoline Volkswagen Golf engine starting, idling, stopping"
+ },
+ "vw-golf-mk2": {
+  "src": "assets/audio/fs_vw_golf_engine.mp3",
+  "title": "Volkswagen Golf: запуск, холостой ход, остановка",
+  "author": "dobroide",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/dobroide/sounds/18592/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf): двигатель модели — того же семейства",
+  "recording": "a gasoline Volkswagen Golf engine starting, idling, stopping"
+ },
+ "vw-golf-mk3": {
+  "src": "assets/audio/fs_vw_golf_engine.mp3",
+  "title": "Volkswagen Golf: запуск, холостой ход, остановка",
+  "author": "dobroide",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/dobroide/sounds/18592/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf): двигатель модели — того же семейства",
+  "recording": "a gasoline Volkswagen Golf engine starting, idling, stopping"
+ },
+ "vw-golf-mk4": {
+  "src": "assets/audio/fs_vw_golf_engine.mp3",
+  "title": "Volkswagen Golf: запуск, холостой ход, остановка",
+  "author": "dobroide",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/dobroide/sounds/18592/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf): двигатель модели — того же семейства",
+  "recording": "a gasoline Volkswagen Golf engine starting, idling, stopping"
+ },
+ "vw-golf-mk5": {
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
+  "title": "Volkswagen Golf V 1.6 FSI: двигатель",
+  "author": "Soundholder",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Soundholder/sounds/425869/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "запись Volkswagen Golf V 1.6 FSI",
+  "recording": "Volkswagen Golf V 1.6 FSI engine"
+ },
+ "vw-golf-mk6": {
+  "src": "assets/audio/cm_vw_golf_mk6_fi.opus",
+  "title": "Volkswagen Golf Mk6 with Fi Exhaust - engine and exhaust sound (YouTube n1sqDV2vyZ0)",
+  "author": "FiExhaust (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Golf%20Mk6%20with%20Fi%20Exhaust%20-%20engine%20and%20exhaust%20sound%20(YouTube%20n1sqDV2vyZ0).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Golf Mk6 с выпускной системой Fi Exhaust (канал FiExhaust)",
+  "recording": "Volkswagen Golf Mk6 with Fi Exhaust engine and exhaust sound"
+ },
+ "vw-golf-mk7": {
+  "src": "assets/audio/cm_vw_golf_mk7.opus",
+  "title": "Volkswagen Golf Mk7 with Armytrix exhaust - engine and exhaust sound (YouTube bmz77UUEUqc)",
+  "author": "ARMYTRIX OFFICIAL SECOND CHANNEL (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Golf%20Mk7%20with%20Armytrix%20exhaust%20-%20engine%20and%20exhaust%20sound%20(YouTube%20bmz77UUEUqc).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Golf Mk7 с выпускной системой Armytrix (канал ARMYTRIX)",
+  "recording": "Volkswagen Golf Mk7 with Armytrix exhaust engine and exhaust sound"
+ },
+ "vw-golf-mk8": {
+  "src": "assets/audio/cm_vw_golf_mk8.opus",
+  "title": "Volkswagen Golf Mk8 with Armytrix exhaust - engine and exhaust sound (YouTube RX2MS23ui1A)",
+  "author": "ARMYTRIX OFFICIAL SECOND CHANNEL (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Golf%20Mk8%20with%20Armytrix%20exhaust%20-%20engine%20and%20exhaust%20sound%20(YouTube%20RX2MS23ui1A).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Golf Mk8 с выпускной системой Armytrix (канал ARMYTRIX)",
+  "recording": "Volkswagen Golf Mk8 with Armytrix exhaust engine and exhaust sound"
+ },
+ "vw-passat-b1": {
+  "src": "assets/audio/fs_vw_golf_engine.mp3",
+  "title": "Volkswagen Golf: запуск, холостой ход, остановка",
+  "author": "dobroide",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/dobroide/sounds/18592/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf): двигатель модели — того же семейства",
+  "recording": "a gasoline Volkswagen Golf engine starting, idling, stopping"
+ },
+ "vw-passat-b2": {
+  "src": "assets/audio/fs_vw_golf_engine.mp3",
+  "title": "Volkswagen Golf: запуск, холостой ход, остановка",
+  "author": "dobroide",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/dobroide/sounds/18592/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf): двигатель модели — того же семейства",
+  "recording": "a gasoline Volkswagen Golf engine starting, idling, stopping"
+ },
+ "vw-passat-b3": {
+  "src": "assets/audio/fs_vw_golf_engine.mp3",
+  "title": "Volkswagen Golf: запуск, холостой ход, остановка",
+  "author": "dobroide",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/dobroide/sounds/18592/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf): двигатель модели — того же семейства",
+  "recording": "a gasoline Volkswagen Golf engine starting, idling, stopping"
+ },
+ "vw-passat-b4": {
+  "src": "assets/audio/fs_vw_golf_engine.mp3",
+  "title": "Volkswagen Golf: запуск, холостой ход, остановка",
+  "author": "dobroide",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/dobroide/sounds/18592/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf): двигатель модели — того же семейства",
+  "recording": "a gasoline Volkswagen Golf engine starting, idling, stopping"
+ },
+ "vw-passat-b5": {
+  "src": "assets/audio/cm_vw_passat_b5_tdi.opus",
+  "title": "Volkswagen Passat B5 1.9 TDI (remapped, 185 hp) - engine and exhaust sound (YouTube 12P7SQ 48k4)",
+  "author": "tomeko0o3769 (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Passat%20B5%201.9%20TDI%20(remapped%2C%20185%20hp)%20-%20engine%20and%20exhaust%20sound%20(YouTube%2012P7SQ%2048k4).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Passat B5 1.9 TDI (форсировка 185 л.с.)",
+  "recording": "Volkswagen Passat B5 1.9 TDI (remapped, 185 hp) engine and exhaust sound"
+ },
+ "vw-passat-b6": {
+  "src": "assets/audio/fs_vw_passat_tdi_inside.mp3",
+  "title": "Volkswagen Passat 2.0 TDI: запуск и холостой ход из салона",
+  "author": "Loffy",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Loffy/sounds/89948/",
+  "sourceName": "Freesound",
+  "match": "exact",
+  "note": "запись запуска и холостого хода дизеля 2.0 TDI Volkswagen Passat 2007 года (поколение B6) из салона",
+  "recording": "start and idle of a diesel engine car (2007 VW Passat) recorded inside"
+ },
+ "vw-passat-b7": {
+  "src": "assets/audio/fs_vw_passat_tdi_inside.mp3",
+  "title": "Volkswagen Passat 2.0 TDI: запуск и холостой ход из салона",
+  "author": "Loffy",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Loffy/sounds/89948/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись дизеля Volkswagen (Passat B6 2.0 TDI): у модели есть версии TDI",
+  "recording": "start and idle of a diesel engine car (2007 VW Passat) recorded inside"
+ },
+ "vw-passat-b8": {
+  "src": "assets/audio/fs_vw_passat_tdi_inside.mp3",
+  "title": "Volkswagen Passat 2.0 TDI: запуск и холостой ход из салона",
+  "author": "Loffy",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Loffy/sounds/89948/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись дизеля Volkswagen (Passat B6 2.0 TDI): у модели есть версии TDI",
+  "recording": "start and idle of a diesel engine car (2007 VW Passat) recorded inside"
+ },
+ "vw-passat-b9": {
+  "src": "assets/audio/fs_vw_passat_tdi_inside.mp3",
+  "title": "Volkswagen Passat 2.0 TDI: запуск и холостой ход из салона",
+  "author": "Loffy",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Loffy/sounds/89948/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись дизеля Volkswagen (Passat B6 2.0 TDI): у модели есть версии TDI",
+  "recording": "start and idle of a diesel engine car (2007 VW Passat) recorded inside"
+ },
+ "vw-polo-mk1": {
+  "src": "assets/audio/cm_vw_polo.opus",
+  "title": "Volkswagen Polo - engine and exhaust sound (YouTube r-caBc0XuEA)",
+  "author": "Lettuce550 (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Polo%20-%20engine%20and%20exhaust%20sound%20(YouTube%20r-caBc0XuEA).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Polo (поколение в описании записи не уточнено)",
+  "recording": "Volkswagen Polo engine and exhaust sound"
+ },
+ "vw-polo-mk2": {
+  "src": "assets/audio/cm_vw_polo.opus",
+  "title": "Volkswagen Polo - engine and exhaust sound (YouTube r-caBc0XuEA)",
+  "author": "Lettuce550 (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Polo%20-%20engine%20and%20exhaust%20sound%20(YouTube%20r-caBc0XuEA).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Polo (поколение в описании записи не уточнено)",
+  "recording": "Volkswagen Polo engine and exhaust sound"
+ },
+ "vw-polo-mk3": {
+  "src": "assets/audio/cm_vw_polo.opus",
+  "title": "Volkswagen Polo - engine and exhaust sound (YouTube r-caBc0XuEA)",
+  "author": "Lettuce550 (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Polo%20-%20engine%20and%20exhaust%20sound%20(YouTube%20r-caBc0XuEA).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Polo (поколение в описании записи не уточнено)",
+  "recording": "Volkswagen Polo engine and exhaust sound"
+ },
+ "vw-polo-mk4": {
+  "src": "assets/audio/cm_vw_polo.opus",
+  "title": "Volkswagen Polo - engine and exhaust sound (YouTube r-caBc0XuEA)",
+  "author": "Lettuce550 (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Polo%20-%20engine%20and%20exhaust%20sound%20(YouTube%20r-caBc0XuEA).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Polo (поколение в описании записи не уточнено)",
+  "recording": "Volkswagen Polo engine and exhaust sound"
+ },
+ "vw-polo-mk5": {
+  "src": "assets/audio/cm_vw_polo.opus",
+  "title": "Volkswagen Polo - engine and exhaust sound (YouTube r-caBc0XuEA)",
+  "author": "Lettuce550 (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Polo%20-%20engine%20and%20exhaust%20sound%20(YouTube%20r-caBc0XuEA).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Polo (поколение в описании записи не уточнено)",
+  "recording": "Volkswagen Polo engine and exhaust sound"
+ },
+ "vw-polo-mk6": {
+  "src": "assets/audio/cm_vw_polo.opus",
+  "title": "Volkswagen Polo - engine and exhaust sound (YouTube r-caBc0XuEA)",
+  "author": "Lettuce550 (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Polo%20-%20engine%20and%20exhaust%20sound%20(YouTube%20r-caBc0XuEA).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Polo (поколение в описании записи не уточнено)",
+  "recording": "Volkswagen Polo engine and exhaust sound"
+ },
+ "vw-tiguan-i": {
+  "src": "assets/audio/cm_vw_tiguan.opus",
+  "title": "Volkswagen Tiguan - engine and exhaust sound (YouTube Kh6M DzsURE)",
+  "author": "Ultravihlop (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Tiguan%20-%20engine%20and%20exhaust%20sound%20(YouTube%20Kh6M%20DzsURE).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Tiguan (поколение в описании записи не уточнено)",
+  "recording": "Volkswagen Tiguan engine and exhaust sound"
+ },
+ "vw-tiguan-ii": {
+  "src": "assets/audio/cm_vw_tiguan.opus",
+  "title": "Volkswagen Tiguan - engine and exhaust sound (YouTube Kh6M DzsURE)",
+  "author": "Ultravihlop (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Tiguan%20-%20engine%20and%20exhaust%20sound%20(YouTube%20Kh6M%20DzsURE).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Tiguan (поколение в описании записи не уточнено)",
+  "recording": "Volkswagen Tiguan engine and exhaust sound"
+ },
+ "vw-tiguan-iii": {
+  "src": "assets/audio/cm_vw_tiguan.opus",
+  "title": "Volkswagen Tiguan - engine and exhaust sound (YouTube Kh6M DzsURE)",
+  "author": "Ultravihlop (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Tiguan%20-%20engine%20and%20exhaust%20sound%20(YouTube%20Kh6M%20DzsURE).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Tiguan (поколение в описании записи не уточнено)",
+  "recording": "Volkswagen Tiguan engine and exhaust sound"
+ },
+ "vw-jetta-mk1": {
+  "src": "assets/audio/fs_vw_jetta.mp3",
+  "title": "Volkswagen Jetta 2000-х: проезд мимо",
+  "author": "valimaa",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/valimaa/sounds/657335/",
+  "sourceName": "Freesound",
+  "match": "exact",
+  "note": "запись проезда Volkswagen Jetta 2000-х годов",
+  "recording": "Driveby sound of a 2000s Volkswagen Jetta passenger car"
+ },
+ "vw-jetta-mk2": {
+  "src": "assets/audio/fs_vw_jetta.mp3",
+  "title": "Volkswagen Jetta 2000-х: проезд мимо",
+  "author": "valimaa",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/valimaa/sounds/657335/",
+  "sourceName": "Freesound",
+  "match": "exact",
+  "note": "запись проезда Volkswagen Jetta 2000-х годов",
+  "recording": "Driveby sound of a 2000s Volkswagen Jetta passenger car"
+ },
+ "vw-jetta-mk3": {
+  "src": "assets/audio/fs_vw_jetta.mp3",
+  "title": "Volkswagen Jetta 2000-х: проезд мимо",
+  "author": "valimaa",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/valimaa/sounds/657335/",
+  "sourceName": "Freesound",
+  "match": "exact",
+  "note": "запись проезда Volkswagen Jetta 2000-х годов",
+  "recording": "Driveby sound of a 2000s Volkswagen Jetta passenger car"
+ },
+ "vw-jetta-mk4": {
+  "src": "assets/audio/fs_vw_jetta.mp3",
+  "title": "Volkswagen Jetta 2000-х: проезд мимо",
+  "author": "valimaa",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/valimaa/sounds/657335/",
+  "sourceName": "Freesound",
+  "match": "exact",
+  "note": "запись проезда Volkswagen Jetta 2000-х годов",
+  "recording": "Driveby sound of a 2000s Volkswagen Jetta passenger car"
+ },
+ "vw-jetta-mk5": {
+  "src": "assets/audio/fs_vw_jetta.mp3",
+  "title": "Volkswagen Jetta 2000-х: проезд мимо",
+  "author": "valimaa",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/valimaa/sounds/657335/",
+  "sourceName": "Freesound",
+  "match": "exact",
+  "note": "запись проезда Volkswagen Jetta 2000-х годов",
+  "recording": "Driveby sound of a 2000s Volkswagen Jetta passenger car"
+ },
+ "vw-jetta-mk6": {
+  "src": "assets/audio/fs_vw_jetta.mp3",
+  "title": "Volkswagen Jetta 2000-х: проезд мимо",
+  "author": "valimaa",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/valimaa/sounds/657335/",
+  "sourceName": "Freesound",
+  "match": "exact",
+  "note": "запись проезда Volkswagen Jetta 2000-х годов",
+  "recording": "Driveby sound of a 2000s Volkswagen Jetta passenger car"
+ },
+ "vw-jetta-mk7": {
+  "src": "assets/audio/fs_vw_jetta.mp3",
+  "title": "Volkswagen Jetta 2000-х: проезд мимо",
+  "author": "valimaa",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/valimaa/sounds/657335/",
+  "sourceName": "Freesound",
+  "match": "exact",
+  "note": "запись проезда Volkswagen Jetta 2000-х годов",
+  "recording": "Driveby sound of a 2000s Volkswagen Jetta passenger car"
+ },
+ "vw-touareg-i": {
+  "src": "assets/audio/cm_vw_touareg.opus",
+  "title": "Volkswagen Touareg - engine and exhaust sound (YouTube bCzt85otcAE)",
+  "author": "Ultravihlop (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Touareg%20-%20engine%20and%20exhaust%20sound%20(YouTube%20bCzt85otcAE).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Touareg (поколение в описании записи не уточнено)",
+  "recording": "Volkswagen Touareg engine and exhaust sound"
+ },
+ "vw-touareg-ii": {
+  "src": "assets/audio/cm_vw_touareg.opus",
+  "title": "Volkswagen Touareg - engine and exhaust sound (YouTube bCzt85otcAE)",
+  "author": "Ultravihlop (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Touareg%20-%20engine%20and%20exhaust%20sound%20(YouTube%20bCzt85otcAE).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Touareg (поколение в описании записи не уточнено)",
+  "recording": "Volkswagen Touareg engine and exhaust sound"
+ },
+ "vw-touareg-iii": {
+  "src": "assets/audio/cm_vw_touareg.opus",
+  "title": "Volkswagen Touareg - engine and exhaust sound (YouTube bCzt85otcAE)",
+  "author": "Ultravihlop (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Touareg%20-%20engine%20and%20exhaust%20sound%20(YouTube%20bCzt85otcAE).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Volkswagen Touareg (поколение в описании записи не уточнено)",
+  "recording": "Volkswagen Touareg engine and exhaust sound"
+ },
+ "vw-teramont-i": {
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
+  "title": "Volkswagen Golf V 1.6 FSI: двигатель",
+  "author": "Soundholder",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Soundholder/sounds/425869/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf V 1.6 FSI): у модели — родственные моторы TSI/MPI",
+  "recording": "Volkswagen Golf V 1.6 FSI engine"
+ },
+ "vw-teramont-ii": {
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
+  "title": "Volkswagen Golf V 1.6 FSI: двигатель",
+  "author": "Soundholder",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Soundholder/sounds/425869/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf V 1.6 FSI): у модели — родственные моторы TSI/MPI",
+  "recording": "Volkswagen Golf V 1.6 FSI engine"
+ },
+ "vw-touran-i": {
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
+  "title": "Volkswagen Golf V 1.6 FSI: двигатель",
+  "author": "Soundholder",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Soundholder/sounds/425869/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf V 1.6 FSI): у модели — родственные моторы TSI/MPI",
+  "recording": "Volkswagen Golf V 1.6 FSI engine"
+ },
+ "vw-touran-ii": {
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
+  "title": "Volkswagen Golf V 1.6 FSI: двигатель",
+  "author": "Soundholder",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Soundholder/sounds/425869/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf V 1.6 FSI): у модели — родственные моторы TSI/MPI",
+  "recording": "Volkswagen Golf V 1.6 FSI engine"
+ },
+ "vw-transporter-t4": {
+  "src": "assets/audio/fs_vw_van_driving.opus",
+  "title": "Volkswagen van: движение по трассе",
+  "author": "AlexanderChe",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/AlexanderChe/sounds/646276/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "запись движения фургона Volkswagen (модель в описании записи не уточнена)",
+  "recording": "Driving volkswagen van (Tascam DR-100mkII)"
+ },
+ "vw-transporter-t5": {
+  "src": "assets/audio/fs_vw_van_driving.opus",
+  "title": "Volkswagen van: движение по трассе",
+  "author": "AlexanderChe",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/AlexanderChe/sounds/646276/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "запись движения фургона Volkswagen (модель в описании записи не уточнена)",
+  "recording": "Driving volkswagen van (Tascam DR-100mkII)"
+ },
+ "vw-transporter-t6": {
+  "src": "assets/audio/fs_vw_van_driving.opus",
+  "title": "Volkswagen van: движение по трассе",
+  "author": "AlexanderChe",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/AlexanderChe/sounds/646276/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "запись движения фургона Volkswagen (модель в описании записи не уточнена)",
+  "recording": "Driving volkswagen van (Tascam DR-100mkII)"
+ },
+ "vw-transporter-t7": {
+  "src": "assets/audio/fs_vw_van_driving.opus",
+  "title": "Volkswagen van: движение по трассе",
+  "author": "AlexanderChe",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/AlexanderChe/sounds/646276/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "запись движения фургона Volkswagen (модель в описании записи не уточнена)",
+  "recording": "Driving volkswagen van (Tascam DR-100mkII)"
+ },
+ "vw-amarok-i": {
+  "src": "assets/audio/fs_truck_delivery_start.opus",
+  "title": "Средний грузовик: запуск и холостой ход",
+  "author": "kyles",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/kyles/sounds/455737/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
+  "recording": "delivery truck engine start very close and idle"
+ },
+ "vw-amarok-ii": {
+  "src": "assets/audio/fs_truck_delivery_start.opus",
+  "title": "Средний грузовик: запуск и холостой ход",
+  "author": "kyles",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/kyles/sounds/455737/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись запуска и холостого хода грузовика (Freesound: delivery truck engine); это не запись конкретной модели",
+  "recording": "delivery truck engine start very close and idle"
+ },
+ "vw-scirocco-i": {
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
+  "title": "Volkswagen Golf V 1.6 FSI: двигатель",
+  "author": "Soundholder",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Soundholder/sounds/425869/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf V 1.6 FSI): у модели — родственные моторы TSI/MPI",
+  "recording": "Volkswagen Golf V 1.6 FSI engine"
+ },
+ "vw-scirocco-ii": {
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
+  "title": "Volkswagen Golf V 1.6 FSI: двигатель",
+  "author": "Soundholder",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Soundholder/sounds/425869/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf V 1.6 FSI): у модели — родственные моторы TSI/MPI",
+  "recording": "Volkswagen Golf V 1.6 FSI engine"
+ },
+ "vw-scirocco-iii": {
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
+  "title": "Volkswagen Golf V 1.6 FSI: двигатель",
+  "author": "Soundholder",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Soundholder/sounds/425869/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf V 1.6 FSI): у модели — родственные моторы TSI/MPI",
+  "recording": "Volkswagen Golf V 1.6 FSI engine"
+ },
+ "vw-beetle-classic": {
+  "src": "assets/audio/cm_wws_beetle_engine.ogg",
+  "title": "WWS VolkswagenBeetle8211engine",
+  "author": "Work With Sounds / Technical Museum of Slovenia",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AWWS%20VolkswagenBeetle8211engine.ogg",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись двигателя классического Volkswagen Beetle (Work With Sounds / Technical Museum of Slovenia)",
+  "recording": "Work With Sounds — Volkswagen Beetle 8211 engine"
+ },
+ "vw-beetle-new": {
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
+  "title": "Volkswagen Golf V 1.6 FSI: двигатель",
+  "author": "Soundholder",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Soundholder/sounds/425869/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "запись Volkswagen Golf V 1.6 FSI",
+  "recording": "Volkswagen Golf V 1.6 FSI engine"
+ },
+ "vw-beetle-a5": {
+  "src": "assets/audio/fs_vw_golf5_16fsi.opus",
+  "title": "Volkswagen Golf V 1.6 FSI: двигатель",
+  "author": "Soundholder",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Soundholder/sounds/425869/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "запись Volkswagen Golf V 1.6 FSI",
+  "recording": "Volkswagen Golf V 1.6 FSI engine"
+ },
+ "vw-caddy-mk1": {
+  "src": "assets/audio/fs_vw_golf_engine.mp3",
+  "title": "Volkswagen Golf: запуск, холостой ход, остановка",
+  "author": "dobroide",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/dobroide/sounds/18592/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf): двигатель модели — того же семейства",
+  "recording": "a gasoline Volkswagen Golf engine starting, idling, stopping"
+ },
+ "vw-caddy-mk2": {
+  "src": "assets/audio/fs_vw_golf_engine.mp3",
+  "title": "Volkswagen Golf: запуск, холостой ход, остановка",
+  "author": "dobroide",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/dobroide/sounds/18592/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя Volkswagen (Golf): двигатель модели — того же семейства",
+  "recording": "a gasoline Volkswagen Golf engine starting, idling, stopping"
+ },
+ "vw-caddy-mk3": {
+  "src": "assets/audio/fs_vw_passat_tdi_inside.mp3",
+  "title": "Volkswagen Passat 2.0 TDI: запуск и холостой ход из салона",
+  "author": "Loffy",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Loffy/sounds/89948/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись дизеля Volkswagen (Passat B6 2.0 TDI): у модели есть версии TDI",
+  "recording": "start and idle of a diesel engine car (2007 VW Passat) recorded inside"
+ },
+ "vw-caddy-mk4": {
+  "src": "assets/audio/fs_vw_passat_tdi_inside.mp3",
+  "title": "Volkswagen Passat 2.0 TDI: запуск и холостой ход из салона",
+  "author": "Loffy",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Loffy/sounds/89948/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись дизеля Volkswagen (Passat B6 2.0 TDI): у модели есть версии TDI",
+  "recording": "start and idle of a diesel engine car (2007 VW Passat) recorded inside"
+ },
+ "vw-caddy-mk5": {
+  "src": "assets/audio/fs_vw_passat_tdi_inside.mp3",
+  "title": "Volkswagen Passat 2.0 TDI: запуск и холостой ход из салона",
+  "author": "Loffy",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Loffy/sounds/89948/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись дизеля Volkswagen (Passat B6 2.0 TDI): у модели есть версии TDI",
+  "recording": "start and idle of a diesel engine car (2007 VW Passat) recorded inside"
+ },
+ "vw-crafter-i": {
+  "src": "assets/audio/fs_bus_coach_diesel.mp3",
+  "title": "Туристический автобус / большой фургон: дизель на холостом ходу",
+  "author": "kyles",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/kyles/sounds/453415/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись дизеля большого фургона/автобуса на холостом ходу; это не запись конкретной модели",
+  "recording": "bus coach ext diesel truck engine idle throaty"
+ },
+ "vw-crafter-ii": {
+  "src": "assets/audio/fs_bus_coach_diesel.mp3",
+  "title": "Туристический автобус / большой фургон: дизель на холостом ходу",
+  "author": "kyles",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/kyles/sounds/453415/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись дизеля большого фургона/автобуса на холостом ходу; это не запись конкретной модели",
+  "recording": "bus coach ext diesel truck engine idle throaty"
+ },
+ "vw-lt-i": {
+  "src": "assets/audio/fs_bus_coach_diesel.mp3",
+  "title": "Туристический автобус / большой фургон: дизель на холостом ходу",
+  "author": "kyles",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/kyles/sounds/453415/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись дизеля большого фургона/автобуса на холостом ходу; это не запись конкретной модели",
+  "recording": "bus coach ext diesel truck engine idle throaty"
+ },
+ "vw-lt-ii": {
+  "src": "assets/audio/fs_bus_coach_diesel.mp3",
+  "title": "Туристический автобус / большой фургон: дизель на холостом ходу",
+  "author": "kyles",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/kyles/sounds/453415/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись дизеля большого фургона/автобуса на холостом ходу; это не запись конкретной модели",
+  "recording": "bus coach ext diesel truck engine idle throaty"
+ },
+ "vw-california-t3": {
+  "src": "assets/audio/fs_vw_t3_accel.opus",
+  "title": "Volkswagen T3: разгон автобуса",
+  "author": "eguaus",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/eguaus/sounds/231938/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "запись Volkswagen T3: разгон автобуса с 0 до 80 км/ч",
+  "recording": "Binaural field-recording while driving my Volkswagen T3 bus, accelerating from 0 to 80 km/h"
+ },
+ "vw-california-t4": {
+  "src": "assets/audio/fs_vw_van_driving.opus",
+  "title": "Volkswagen van: движение по трассе",
+  "author": "AlexanderChe",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/AlexanderChe/sounds/646276/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "запись движения фургона Volkswagen (модель в описании записи не уточнена)",
+  "recording": "Driving volkswagen van (Tascam DR-100mkII)"
+ },
+ "vw-california-t5": {
+  "src": "assets/audio/fs_vw_van_driving.opus",
+  "title": "Volkswagen van: движение по трассе",
+  "author": "AlexanderChe",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/AlexanderChe/sounds/646276/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "запись движения фургона Volkswagen (модель в описании записи не уточнена)",
+  "recording": "Driving volkswagen van (Tascam DR-100mkII)"
+ },
+ "vw-california-t6": {
+  "src": "assets/audio/fs_vw_van_driving.opus",
+  "title": "Volkswagen van: движение по трассе",
+  "author": "AlexanderChe",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/AlexanderChe/sounds/646276/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "запись движения фургона Volkswagen (модель в описании записи не уточнена)",
+  "recording": "Driving volkswagen van (Tascam DR-100mkII)"
+ },
+ "audi-80-b1": {
+  "src": "assets/audio/cm_audi_80.opus",
+  "title": "Audi 80 - engine and exhaust sound (YouTube 719yD1zdhg0)",
+  "author": "Cichy (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_80_-_engine_and_exhaust_sound_(YouTube_719yD1zdhg0).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi 80 (поколение в описании записи не уточнено): модель того же семейства",
+  "recording": "Audi 80 engine and exhaust sound"
+ },
+ "audi-80-b2": {
+  "src": "assets/audio/cm_audi_80.opus",
+  "title": "Audi 80 - engine and exhaust sound (YouTube 719yD1zdhg0)",
+  "author": "Cichy (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_80_-_engine_and_exhaust_sound_(YouTube_719yD1zdhg0).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi 80 (поколение в описании записи не уточнено): модель того же семейства",
+  "recording": "Audi 80 engine and exhaust sound"
+ },
+ "audi-80-b3": {
+  "src": "assets/audio/cm_audi_80.opus",
+  "title": "Audi 80 - engine and exhaust sound (YouTube 719yD1zdhg0)",
+  "author": "Cichy (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_80_-_engine_and_exhaust_sound_(YouTube_719yD1zdhg0).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi 80 (поколение в описании записи не уточнено): модель того же семейства",
+  "recording": "Audi 80 engine and exhaust sound"
+ },
+ "audi-80-b4": {
+  "src": "assets/audio/cm_audi_80.opus",
+  "title": "Audi 80 - engine and exhaust sound (YouTube 719yD1zdhg0)",
+  "author": "Cichy (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_80_-_engine_and_exhaust_sound_(YouTube_719yD1zdhg0).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi 80 (поколение в описании записи не уточнено): модель того же семейства",
+  "recording": "Audi 80 engine and exhaust sound"
+ },
+ "audi-100-c1": {
+  "src": "assets/audio/cm_audi_100.opus",
+  "title": "Audi 100 - engine and exhaust sound (YouTube XTDJIycl6R0)",
+  "author": "marqsNL (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_100_-_engine_and_exhaust_sound_(YouTube_XTDJIycl6R0).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi 100 (поколение в описании записи не уточнено): модель того же семейства",
+  "recording": "Audi 100 engine and exhaust sound"
+ },
+ "audi-100-c2": {
+  "src": "assets/audio/cm_audi_100.opus",
+  "title": "Audi 100 - engine and exhaust sound (YouTube XTDJIycl6R0)",
+  "author": "marqsNL (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_100_-_engine_and_exhaust_sound_(YouTube_XTDJIycl6R0).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi 100 (поколение в описании записи не уточнено): модель того же семейства",
+  "recording": "Audi 100 engine and exhaust sound"
+ },
+ "audi-100-c3": {
+  "src": "assets/audio/cm_audi_100.opus",
+  "title": "Audi 100 - engine and exhaust sound (YouTube XTDJIycl6R0)",
+  "author": "marqsNL (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_100_-_engine_and_exhaust_sound_(YouTube_XTDJIycl6R0).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi 100 (поколение в описании записи не уточнено): модель того же семейства",
+  "recording": "Audi 100 engine and exhaust sound"
+ },
+ "audi-100-c4": {
+  "src": "assets/audio/cm_audi_100.opus",
+  "title": "Audi 100 - engine and exhaust sound (YouTube XTDJIycl6R0)",
+  "author": "marqsNL (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_100_-_engine_and_exhaust_sound_(YouTube_XTDJIycl6R0).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi 100 (поколение в описании записи не уточнено): модель того же семейства",
+  "recording": "Audi 100 engine and exhaust sound"
+ },
+ "audi-200-c2": {
+  "src": "assets/audio/cm_audi_100.opus",
+  "title": "Audi 100 - engine and exhaust sound (YouTube XTDJIycl6R0)",
+  "author": "marqsNL (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_100_-_engine_and_exhaust_sound_(YouTube_XTDJIycl6R0).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi 100: Audi 200 — турбированная версия того же семейства",
+  "recording": "Audi 100 engine and exhaust sound"
+ },
+ "audi-200-c3": {
+  "src": "assets/audio/cm_audi_100.opus",
+  "title": "Audi 100 - engine and exhaust sound (YouTube XTDJIycl6R0)",
+  "author": "marqsNL (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_100_-_engine_and_exhaust_sound_(YouTube_XTDJIycl6R0).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi 100: Audi 200 — турбированная версия того же семейства",
+  "recording": "Audi 100 engine and exhaust sound"
+ },
+ "audi-quattro": {
+  "src": "assets/audio/cm_audi_80.opus",
+  "title": "Audi 80 - engine and exhaust sound (YouTube 719yD1zdhg0)",
+  "author": "Cichy (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_80_-_engine_and_exhaust_sound_(YouTube_719yD1zdhg0).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi 80: ur-quattro построен на платформе Audi 80 с 5-цилиндровым турбомотором",
+  "recording": "Audi 80 engine and exhaust sound"
+ },
+ "audi-sport-quattro": {
+  "src": "assets/audio/cm_audi_s1.opus",
+  "title": "Audi S1 - engine and exhaust sound (YouTube 2axudw2mPHk)",
+  "author": "Calvin MotorSport (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S1_-_engine_and_exhaust_sound_(YouTube_2axudw2mPHk).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi S1 (современное поколение 8X, 2.0 TFSI)",
+  "recording": "Audi S1 engine and exhaust sound"
+ },
+ "audi-v8-d1": {
+  "src": "assets/audio/cm_audi_a8.opus",
+  "title": "Audi A8 - engine and exhaust sound (YouTube dM rrLXqRC8)",
+  "author": "Automotive Sports (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A8_-_engine_and_exhaust_sound_(YouTube_dM_rrLXqRC8).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi A8: Audi V8 — предшественник A8 с мотором V8",
+  "recording": "Audi A8 engine and exhaust sound"
+ },
+ "audi-coupe-b2": {
+  "src": "assets/audio/cm_audi_80.opus",
+  "title": "Audi 80 - engine and exhaust sound (YouTube 719yD1zdhg0)",
+  "author": "Cichy (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_80_-_engine_and_exhaust_sound_(YouTube_719yD1zdhg0).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi 80 (поколение в описании записи не уточнено): модель того же семейства",
+  "recording": "Audi 80 engine and exhaust sound"
+ },
+ "audi-coupe-b3": {
+  "src": "assets/audio/cm_audi_80.opus",
+  "title": "Audi 80 - engine and exhaust sound (YouTube 719yD1zdhg0)",
+  "author": "Cichy (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_80_-_engine_and_exhaust_sound_(YouTube_719yD1zdhg0).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi 80 (поколение в описании записи не уточнено): модель того же семейства",
+  "recording": "Audi 80 engine and exhaust sound"
+ },
+ "audi-a2-8z": {
+  "src": "assets/audio/cm_audi_a3.opus",
+  "title": "Audi A3 - engine and exhaust sound (YouTube W2wEDlZSw3Q)",
+  "author": "Importex Cartuning & Sound (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A3_-_engine_and_exhaust_sound_(YouTube_W2wEDlZSw3Q).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi A3 (поколение в описании записи не уточнено): у модели — бензиновые TSI/TFSI того же семейства",
+  "recording": "Audi A3 engine and exhaust sound"
+ },
+ "audi-a1-8x": {
+  "src": "assets/audio/cm_audi_a3.opus",
+  "title": "Audi A3 - engine and exhaust sound (YouTube W2wEDlZSw3Q)",
+  "author": "Importex Cartuning & Sound (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A3_-_engine_and_exhaust_sound_(YouTube_W2wEDlZSw3Q).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi A3 (поколение в описании записи не уточнено): у модели — бензиновые TSI/TFSI того же семейства",
+  "recording": "Audi A3 engine and exhaust sound"
+ },
+ "audi-a1-gb": {
+  "src": "assets/audio/cm_audi_a3.opus",
+  "title": "Audi A3 - engine and exhaust sound (YouTube W2wEDlZSw3Q)",
+  "author": "Importex Cartuning & Sound (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A3_-_engine_and_exhaust_sound_(YouTube_W2wEDlZSw3Q).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi A3 (поколение в описании записи не уточнено): у модели — бензиновые TSI/TFSI того же семейства",
+  "recording": "Audi A3 engine and exhaust sound"
+ },
+ "audi-a3-8l": {
+  "src": "assets/audio/cm_audi_a3.opus",
+  "title": "Audi A3 - engine and exhaust sound (YouTube W2wEDlZSw3Q)",
+  "author": "Importex Cartuning & Sound (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A3_-_engine_and_exhaust_sound_(YouTube_W2wEDlZSw3Q).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi A3 (поколение в описании записи не уточнено): у модели — бензиновые TSI/TFSI того же семейства",
+  "recording": "Audi A3 engine and exhaust sound"
+ },
+ "audi-a3-8p": {
+  "src": "assets/audio/cm_audi_s3.opus",
+  "title": "Audi S3 - engine and exhaust sound (YouTube qzLRTYLBThU)",
+  "author": "asTUBE (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S3_-_engine_and_exhaust_sound_(YouTube_qzLRTYLBThU).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi S3 (поколение в описании записи не уточнено): S3 — заряженная версия A3 с 2.0 TFSI",
+  "recording": "Audi S3 engine and exhaust sound"
+ },
+ "audi-a3-8v": {
+  "src": "assets/audio/cm_audi_a3.opus",
+  "title": "Audi A3 - engine and exhaust sound (YouTube W2wEDlZSw3Q)",
+  "author": "Importex Cartuning & Sound (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A3_-_engine_and_exhaust_sound_(YouTube_W2wEDlZSw3Q).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi A3 (поколение в описании записи не уточнено): у модели — бензиновые TSI/TFSI того же семейства",
+  "recording": "Audi A3 engine and exhaust sound"
+ },
+ "audi-a3-8y": {
+  "src": "assets/audio/cm_audi_rs3.opus",
+  "title": "Audi RS3 - engine and exhaust sound (YouTube uuEytKIzqeY)",
+  "author": "Jay Chesterman (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_RS3_-_engine_and_exhaust_sound_(YouTube_uuEytKIzqeY).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi RS3 (поколение в описании записи не уточнено): RS3 — топ-версия A3 с 2.5 TFSI",
+  "recording": "Audi RS3 engine and exhaust sound"
+ },
+ "audi-a4-b5": {
+  "src": "assets/audio/cm_audi_rs4.opus",
+  "title": "Audi RS4 with Milltek exhaust - engine and exhaust sound (YouTube ujv2iRp8MYw)",
+  "author": "RAUDI TT Racing (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_RS4_with_Milltek_exhaust_-_engine_and_exhaust_sound_(YouTube_ujv2iRp8MYw).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi RS4 с выпускной системой Milltek (поколение в описании записи не уточнено): RS4 — заряженная версия A4 с битурбо/атмосферным V6–V8",
+  "recording": "Audi RS4 with Milltek exhaust engine and exhaust sound"
+ },
+ "audi-a4-b6": {
+  "src": "assets/audio/cm_audi_a4_b9.opus",
+  "title": "Audi A4 B9 with Armytrix exhaust - engine and exhaust sound (YouTube 0QLAuwfyuXQ)",
+  "author": "ARMYTRIX OFFICIAL SECOND CHANNEL (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A4_B9_with_Armytrix_exhaust_-_engine_and_exhaust_sound_(YouTube_0QLAuwfyuXQ).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi A4 B9 (Typ 8W) с выпускной системой Armytrix",
+  "recording": "Audi A4 B9 with Armytrix exhaust engine and exhaust sound"
+ },
+ "audi-a4-b7": {
+  "src": "assets/audio/cm_audi_s4.opus",
+  "title": "Audi S4 with Milltek exhaust - engine and exhaust sound (YouTube 34PupTBj6yg)",
+  "author": "YoungTimerHunter (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S4_with_Milltek_exhaust_-_engine_and_exhaust_sound_(YouTube_34PupTBj6yg).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi S4 с выпускной системой Milltek (поколение в описании записи не уточнено): S4 — заряженная версия A4 с V8 / 3.0 TFSI",
+  "recording": "Audi S4 with Milltek exhaust engine and exhaust sound"
+ },
+ "audi-a4-b8": {
+  "src": "assets/audio/cm_audi_a4_b9.opus",
+  "title": "Audi A4 B9 with Armytrix exhaust - engine and exhaust sound (YouTube 0QLAuwfyuXQ)",
+  "author": "ARMYTRIX OFFICIAL SECOND CHANNEL (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A4_B9_with_Armytrix_exhaust_-_engine_and_exhaust_sound_(YouTube_0QLAuwfyuXQ).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi A4 B9 (Typ 8W) с выпускной системой Armytrix",
+  "recording": "Audi A4 B9 with Armytrix exhaust engine and exhaust sound"
+ },
+ "audi-a4-b9": {
+  "src": "assets/audio/cm_audi_a4_b9.opus",
+  "title": "Audi A4 B9 with Armytrix exhaust - engine and exhaust sound (YouTube 0QLAuwfyuXQ)",
+  "author": "ARMYTRIX OFFICIAL SECOND CHANNEL (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A4_B9_with_Armytrix_exhaust_-_engine_and_exhaust_sound_(YouTube_0QLAuwfyuXQ).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi A4 B9 (Typ 8W) с выпускной системой Armytrix",
+  "recording": "Audi A4 B9 with Armytrix exhaust engine and exhaust sound"
+ },
+ "audi-a4-b10": {
+  "src": "assets/audio/cm_audi_a4_b9.opus",
+  "title": "Audi A4 B9 with Armytrix exhaust - engine and exhaust sound (YouTube 0QLAuwfyuXQ)",
+  "author": "ARMYTRIX OFFICIAL SECOND CHANNEL (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A4_B9_with_Armytrix_exhaust_-_engine_and_exhaust_sound_(YouTube_0QLAuwfyuXQ).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi A4 B9 (Typ 8W) с выпускной системой Armytrix",
+  "recording": "Audi A4 B9 with Armytrix exhaust engine and exhaust sound"
+ },
+ "audi-a5-8t": {
+  "src": "assets/audio/cm_audi_s5.opus",
+  "title": "Audi S5 with Fi Exhaust - engine and exhaust sound (YouTube JZkM1eOLEFA)",
+  "author": "FiExhaust (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S5_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_JZkM1eOLEFA).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi S5 с выпускной системой Fi Exhaust (поколение в описании записи не уточнено): S5 — версия A5 с V8 / 3.0 TFSI",
+  "recording": "Audi S5 with Fi Exhaust engine and exhaust sound"
+ },
+ "audi-a5-f5": {
+  "src": "assets/audio/cm_audi_rs5.opus",
+  "title": "Audi RS5 - engine and exhaust sound (YouTube zutCYP9wAqs)",
+  "author": "AUTOMA (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_RS5_-_engine_and_exhaust_sound_(YouTube_zutCYP9wAqs).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi RS5 (поколение в описании записи не уточнено): RS5 — топ-версия A5 с 2.9 TFSI",
+  "recording": "Audi RS5 engine and exhaust sound"
+ },
+ "audi-a5-b10": {
+  "src": "assets/audio/cm_audi_a5.opus",
+  "title": "Audi A5 with Armytrix exhaust - engine and exhaust sound (YouTube GZ1Nviue2jU)",
+  "author": "ARMYTRIX OFFICIAL SECOND CHANNEL (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_with_Armytrix_exhaust_-_engine_and_exhaust_sound_(YouTube_GZ1Nviue2jU).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi A5 с выпускной системой Armytrix (поколение в описании не уточнено)",
+  "recording": "Audi A5 with Armytrix exhaust engine and exhaust sound"
+ },
+ "audi-a6-c4": {
+  "src": "assets/audio/cm_audi_s6.opus",
+  "title": "Audi S6 - engine and exhaust sound (YouTube G106vgrWvfc)",
+  "author": "The Drivers Hub (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_-_engine_and_exhaust_sound_(YouTube_G106vgrWvfc).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi S6 (поколение в описании не уточнено): A6 — то же семейство с моторами TFSI/TDI",
+  "recording": "Audi S6 engine and exhaust sound"
+ },
+ "audi-a6-c5": {
+  "src": "assets/audio/cm_audi_s6.opus",
+  "title": "Audi S6 - engine and exhaust sound (YouTube G106vgrWvfc)",
+  "author": "The Drivers Hub (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_-_engine_and_exhaust_sound_(YouTube_G106vgrWvfc).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi S6 (поколение в описании не уточнено): A6 — то же семейство с моторами TFSI/TDI",
+  "recording": "Audi S6 engine and exhaust sound"
+ },
+ "audi-a6-c6": {
+  "src": "assets/audio/cm_audi_s6.opus",
+  "title": "Audi S6 - engine and exhaust sound (YouTube G106vgrWvfc)",
+  "author": "The Drivers Hub (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_-_engine_and_exhaust_sound_(YouTube_G106vgrWvfc).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi S6 (поколение в описании не уточнено): A6 — то же семейство с моторами TFSI/TDI",
+  "recording": "Audi S6 engine and exhaust sound"
+ },
+ "audi-a6-c7": {
+  "src": "assets/audio/cm_audi_s6.opus",
+  "title": "Audi S6 - engine and exhaust sound (YouTube G106vgrWvfc)",
+  "author": "The Drivers Hub (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_-_engine_and_exhaust_sound_(YouTube_G106vgrWvfc).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi S6 (поколение в описании не уточнено): A6 — то же семейство с моторами TFSI/TDI",
+  "recording": "Audi S6 engine and exhaust sound"
+ },
+ "audi-a6-c8": {
+  "src": "assets/audio/cm_audi_s6.opus",
+  "title": "Audi S6 - engine and exhaust sound (YouTube G106vgrWvfc)",
+  "author": "The Drivers Hub (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_-_engine_and_exhaust_sound_(YouTube_G106vgrWvfc).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi S6 (поколение в описании не уточнено): A6 — то же семейство с моторами TFSI/TDI",
+  "recording": "Audi S6 engine and exhaust sound"
+ },
+ "audi-a6-c9": {
+  "src": "assets/audio/cm_audi_s6.opus",
+  "title": "Audi S6 - engine and exhaust sound (YouTube G106vgrWvfc)",
+  "author": "The Drivers Hub (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_-_engine_and_exhaust_sound_(YouTube_G106vgrWvfc).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi S6 (поколение в описании не уточнено): A6 — то же семейство с моторами TFSI/TDI",
+  "recording": "Audi S6 engine and exhaust sound"
+ },
+ "audi-a6-etron": {
+  "src": "assets/audio/fs_ev_car_passing.mp3",
+  "title": "Электромобиль: проезд мимо",
+  "author": "anteroidi",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/anteroidi/sounds/771393/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись проезжающего электромобиля; это не запись конкретной модели",
+  "recording": "An electric car passing by in Hervanta, Tampere"
+ },
+ "audi-a7-4g8": {
+  "src": "assets/audio/cm_audi_rs7.opus",
+  "title": "Audi RS7 - engine and exhaust sound (YouTube yhPxJkpXjcc)",
+  "author": "Mehmet AÇIKBAŞ (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_RS7_-_engine_and_exhaust_sound_(YouTube_yhPxJkpXjcc).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi RS7 (поколение в описании не уточнено): A7 — то же семейство с моторами TFSI/TDI",
+  "recording": "Audi RS7 engine and exhaust sound"
+ },
+ "audi-a7-4k8": {
+  "src": "assets/audio/cm_audi_rs7.opus",
+  "title": "Audi RS7 - engine and exhaust sound (YouTube yhPxJkpXjcc)",
+  "author": "Mehmet AÇIKBAŞ (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_RS7_-_engine_and_exhaust_sound_(YouTube_yhPxJkpXjcc).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi RS7 (поколение в описании не уточнено): A7 — то же семейство с моторами TFSI/TDI",
+  "recording": "Audi RS7 engine and exhaust sound"
+ },
+ "audi-a8-d2": {
+  "src": "assets/audio/cm_audi_a8.opus",
+  "title": "Audi A8 - engine and exhaust sound (YouTube dM rrLXqRC8)",
+  "author": "Automotive Sports (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A8_-_engine_and_exhaust_sound_(YouTube_dM_rrLXqRC8).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi A8 (поколение в описании не уточнено): модель того же семейства",
+  "recording": "Audi A8 engine and exhaust sound"
+ },
+ "audi-a8-d3": {
+  "src": "assets/audio/cm_audi_a8.opus",
+  "title": "Audi A8 - engine and exhaust sound (YouTube dM rrLXqRC8)",
+  "author": "Automotive Sports (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A8_-_engine_and_exhaust_sound_(YouTube_dM_rrLXqRC8).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi A8 (поколение в описании не уточнено): модель того же семейства",
+  "recording": "Audi A8 engine and exhaust sound"
+ },
+ "audi-a8-d4": {
+  "src": "assets/audio/cm_audi_s8plus.opus",
+  "title": "Audi S8 Plus - engine and exhaust sound (YouTube savydrqvszE)",
+  "author": "JOE (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S8_Plus_-_engine_and_exhaust_sound_(YouTube_savydrqvszE).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi S8 Plus (поколение в описании записи не уточнено): S8 Plus — топ-версия A8 D4 с 4.0 TFSI",
+  "recording": "Audi S8 Plus engine and exhaust sound"
+ },
+ "audi-a8-d5": {
+  "src": "assets/audio/cm_audi_a8.opus",
+  "title": "Audi A8 - engine and exhaust sound (YouTube dM rrLXqRC8)",
+  "author": "Automotive Sports (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A8_-_engine_and_exhaust_sound_(YouTube_dM_rrLXqRC8).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi A8 (поколение в описании не уточнено): модель того же семейства",
+  "recording": "Audi A8 engine and exhaust sound"
+ },
+ "audi-tt-8n": {
+  "src": "assets/audio/cm_audi_tt.opus",
+  "title": "Audi TT with Fi Exhaust - engine and exhaust sound (YouTube -OGSXoT8spk)",
+  "author": "FiExhaust (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_TT_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_-OGSXoT8spk).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi TT с выпускной системой Fi Exhaust (поколение в описании не уточнено)",
+  "recording": "Audi TT with Fi Exhaust engine and exhaust sound"
+ },
+ "audi-tt-8j": {
+  "src": "assets/audio/cm_audi_tt.opus",
+  "title": "Audi TT with Fi Exhaust - engine and exhaust sound (YouTube -OGSXoT8spk)",
+  "author": "FiExhaust (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_TT_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_-OGSXoT8spk).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi TT с выпускной системой Fi Exhaust (поколение в описании не уточнено)",
+  "recording": "Audi TT with Fi Exhaust engine and exhaust sound"
+ },
+ "audi-tt-8s": {
+  "src": "assets/audio/cm_audi_ttrs.opus",
+  "title": "Audi TT RS - engine and exhaust sound (YouTube MH4ek7tBg6I)",
+  "author": "Speedster Turbo Berlin (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_TT_RS_-_engine_and_exhaust_sound_(YouTube_MH4ek7tBg6I).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi TT RS (поколение в описании записи не уточнено): TT RS — топ-версия TT с 2.5 TFSI",
+  "recording": "Audi TT RS engine and exhaust sound"
+ },
+ "audi-r8-42": {
+  "src": "assets/audio/cm_audi_r8_42.opus",
+  "title": "Audi R8 42 with Ragazzon exhaust - engine and exhaust sound (YouTube W8Ii1a8dSNw)",
+  "author": "Ragazzon Official (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_42_with_Ragazzon_exhaust_-_engine_and_exhaust_sound_(YouTube_W8Ii1a8dSNw).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись Audi R8 4.2 V8 первого поколения (Type 42) с выпуском Ragazzon",
+  "recording": "Audi R8 4.2 with Ragazzon exhaust engine and exhaust sound"
+ },
+ "audi-r8-4s": {
+  "src": "assets/audio/cm_audi_r8_42.opus",
+  "title": "Audi R8 42 with Ragazzon exhaust - engine and exhaust sound (YouTube W8Ii1a8dSNw)",
+  "author": "Ragazzon Official (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_42_with_Ragazzon_exhaust_-_engine_and_exhaust_sound_(YouTube_W8Ii1a8dSNw).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi R8 4.2 V8 первого поколения (Type 42): R8 4S (Type 4S) — второе поколение с V10",
+  "recording": "Audi R8 4.2 with Ragazzon exhaust engine and exhaust sound"
+ },
+ "audi-etron-gt": {
+  "src": "assets/audio/fs_ev_car_passing.mp3",
+  "title": "Электромобиль: проезд мимо",
+  "author": "anteroidi",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/anteroidi/sounds/771393/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись проезжающего электромобиля; это не запись конкретной модели",
+  "recording": "An electric car passing by in Hervanta, Tampere"
+ },
+ "audi-q2": {
+  "src": "assets/audio/cm_audi_q5.opus",
+  "title": "Audi Q5 with modified exhaust - engine and exhaust sound (YouTube MrwtPs 0CVQ)",
+  "author": "Ultravihlop (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_MrwtPs_0CVQ).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi Q5: Q2 — компактный кроссовер Audi на платформе MQB с моторами TFSI",
+  "recording": "Audi Q5 with modified exhaust engine and exhaust sound"
+ },
+ "audi-q3-8u": {
+  "src": "assets/audio/cm_audi_q5.opus",
+  "title": "Audi Q5 with modified exhaust - engine and exhaust sound (YouTube MrwtPs 0CVQ)",
+  "author": "Ultravihlop (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_MrwtPs_0CVQ).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi Q5: Q2 — компактный кроссовер Audi на платформе MQB с моторами TFSI",
+  "recording": "Audi Q5 with modified exhaust engine and exhaust sound"
+ },
+ "audi-q3-f3": {
+  "src": "assets/audio/cm_audi_q5.opus",
+  "title": "Audi Q5 with modified exhaust - engine and exhaust sound (YouTube MrwtPs 0CVQ)",
+  "author": "Ultravihlop (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_MrwtPs_0CVQ).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi Q5: Q2 — компактный кроссовер Audi на платформе MQB с моторами TFSI",
+  "recording": "Audi Q5 with modified exhaust engine and exhaust sound"
+ },
+ "audi-q4-etron": {
+  "src": "assets/audio/fs_ev_car_passing.mp3",
+  "title": "Электромобиль: проезд мимо",
+  "author": "anteroidi",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/anteroidi/sounds/771393/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись проезжающего электромобиля; это не запись конкретной модели",
+  "recording": "An electric car passing by in Hervanta, Tampere"
+ },
+ "audi-q5-8r": {
+  "src": "assets/audio/cm_audi_q5.opus",
+  "title": "Audi Q5 with modified exhaust - engine and exhaust sound (YouTube MrwtPs 0CVQ)",
+  "author": "Ultravihlop (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_MrwtPs_0CVQ).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi Q5 с доработанным выпуском (поколение в описании не уточнено)",
+  "recording": "Audi Q5 with modified exhaust engine and exhaust sound"
+ },
+ "audi-q5-fy": {
+  "src": "assets/audio/cm_audi_q5.opus",
+  "title": "Audi Q5 with modified exhaust - engine and exhaust sound (YouTube MrwtPs 0CVQ)",
+  "author": "Ultravihlop (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_MrwtPs_0CVQ).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi Q5 с доработанным выпуском (поколение в описании не уточнено)",
+  "recording": "Audi Q5 with modified exhaust engine and exhaust sound"
+ },
+ "audi-q6": {
+  "src": "assets/audio/cm_audi_q7.opus",
+  "title": "Audi Q7 - engine and exhaust sound (YouTube SCxZANXfC s)",
+  "author": "Electric Auto Sport (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q7_-_engine_and_exhaust_sound_(YouTube_SCxZANXfC_s).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi Q7 (поколение в описании не уточнено): Q6 — большой кроссовер Audi с моторами V6 TFSI/TDI",
+  "recording": "Audi Q7 engine and exhaust sound"
+ },
+ "audi-q6-etron": {
+  "src": "assets/audio/fs_ev_car_passing.mp3",
+  "title": "Электромобиль: проезд мимо",
+  "author": "anteroidi",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/anteroidi/sounds/771393/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись проезжающего электромобиля; это не запись конкретной модели",
+  "recording": "An electric car passing by in Hervanta, Tampere"
+ },
+ "audi-q7-4l": {
+  "src": "assets/audio/cm_audi_q7.opus",
+  "title": "Audi Q7 - engine and exhaust sound (YouTube SCxZANXfC s)",
+  "author": "Electric Auto Sport (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q7_-_engine_and_exhaust_sound_(YouTube_SCxZANXfC_s).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi Q7 (поколение в описании не уточнено): модель того же семейства",
+  "recording": "Audi Q7 engine and exhaust sound"
+ },
+ "audi-q7-4m": {
+  "src": "assets/audio/cm_audi_q7.opus",
+  "title": "Audi Q7 - engine and exhaust sound (YouTube SCxZANXfC s)",
+  "author": "Electric Auto Sport (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q7_-_engine_and_exhaust_sound_(YouTube_SCxZANXfC_s).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi Q7 (поколение в описании не уточнено): модель того же семейства",
+  "recording": "Audi Q7 engine and exhaust sound"
+ },
+ "audi-q7-gu": {
+  "src": "assets/audio/cm_audi_q7.opus",
+  "title": "Audi Q7 - engine and exhaust sound (YouTube SCxZANXfC s)",
+  "author": "Electric Auto Sport (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q7_-_engine_and_exhaust_sound_(YouTube_SCxZANXfC_s).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi Q7 (поколение в описании не уточнено): модель того же семейства",
+  "recording": "Audi Q7 engine and exhaust sound"
+ },
+ "audi-q8": {
+  "src": "assets/audio/cm_audi_rsq8.opus",
+  "title": "Audi RS Q8 with MTM exhaust - engine and exhaust sound (YouTube CnmIANqiN-Y)",
+  "author": "Hi_5 (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_RS_Q8_with_MTM_exhaust_-_engine_and_exhaust_sound_(YouTube_CnmIANqiN-Y).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi RS Q8 с выпускной системой MTM: Q8 — то же семейство с 3.0/4.0 TFSI",
+  "recording": "Audi RS Q8 with MTM exhaust engine and exhaust sound"
+ },
+ "audi-q8-etron": {
+  "src": "assets/audio/fs_ev_car_passing.mp3",
+  "title": "Электромобиль: проезд мимо",
+  "author": "anteroidi",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/anteroidi/sounds/771393/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись проезжающего электромобиля; это не запись конкретной модели",
+  "recording": "An electric car passing by in Hervanta, Tampere"
+ },
+ "moskvich-8": {
+  "src": "assets/audio/fs_inline4_idle.mp3",
+  "title": "Холостой ход рядного четырёхцилиндрового двигателя",
+  "author": "seth-m",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/seth-m/sounds/269771/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись холостого хода рядного четырёхцилиндрового двигателя (2002 Mini Cooper 1.6L): у Москвич 8 — наддувный 1.5/1.6 того же типа",
+  "recording": "2002 Mini Cooper 1.6L inline-4 at warm idle"
+ },
+ "evolute-i-sky": {
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
+  "title": "Старый автомобиль: запуск, холостой ход, разгон",
+  "author": "TRP",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/TRP/sounds/573177/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя легкового автомобиля (запуск, холостой ход, разгон); это не запись конкретной модели",
+  "recording": "Old car start idle revs pulls away rumble"
+ },
+ "evolute-i-space": {
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
+  "title": "Старый автомобиль: запуск, холостой ход, разгон",
+  "author": "TRP",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/TRP/sounds/573177/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя легкового автомобиля (запуск, холостой ход, разгон); это не запись конкретной модели",
+  "recording": "Old car start idle revs pulls away rumble"
+ },
+ "evolute-i-jet": {
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
+  "title": "Старый автомобиль: запуск, холостой ход, разгон",
+  "author": "TRP",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/TRP/sounds/573177/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя легкового автомобиля (запуск, холостой ход, разгон); это не запись конкретной модели",
+  "recording": "Old car start idle revs pulls away rumble"
+ },
+ "xcite-x-cross-7": {
+  "src": "assets/audio/fs_inline4_idle.mp3",
+  "title": "Холостой ход рядного четырёхцилиндрового двигателя",
+  "author": "seth-m",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/seth-m/sounds/269771/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись холостого хода рядного четырёхцилиндрового двигателя (2002 Mini Cooper 1.6L): у XCITE X-Cross 7 — наддувный 1.6 того же типа",
+  "recording": "2002 Mini Cooper 1.6L inline-4 at warm idle"
+ },
+ "xcite-x-cross-8": {
+  "src": "assets/audio/fs_inline4_idle.mp3",
+  "title": "Холостой ход рядного четырёхцилиндрового двигателя",
+  "author": "seth-m",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/seth-m/sounds/269771/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись холостого хода рядного четырёхцилиндрового двигателя (2002 Mini Cooper 1.6L): у XCITE X-Cross 8 — наддувный 1.6/2.0 того же типа",
+  "recording": "2002 Mini Cooper 1.6L inline-4 at warm idle"
+ },
+ "solaris-hc": {
+  "src": "assets/audio/fs_inline4_idle.mp3",
+  "title": "Холостой ход рядного четырёхцилиндрового двигателя",
+  "author": "seth-m",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/seth-m/sounds/269771/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись холостого хода рядного четырёхцилиндрового двигателя (2002 Mini Cooper 1.6L): у Solaris HC — атмосферный 1.6/2.0 того же типа",
+  "recording": "2002 Mini Cooper 1.6L inline-4 at warm idle"
+ },
+ "solaris-hs": {
+  "src": "assets/audio/fs_inline4_idle.mp3",
+  "title": "Холостой ход рядного четырёхцилиндрового двигателя",
+  "author": "seth-m",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/seth-m/sounds/269771/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись холостого хода рядного четырёхцилиндрового двигателя (2002 Mini Cooper 1.6L): у Solaris HS — атмосферный 1.6/2.0 того же типа",
+  "recording": "2002 Mini Cooper 1.6L inline-4 at warm idle"
+ },
+ "solaris-krs": {
+  "src": "assets/audio/fs_inline4_idle.mp3",
+  "title": "Холостой ход рядного четырёхцилиндрового двигателя",
+  "author": "seth-m",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/seth-m/sounds/269771/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись холостого хода рядного четырёхцилиндрового двигателя (2002 Mini Cooper 1.6L): у Solaris KRS — атмосферный 1.4/1.6 того же типа",
+  "recording": "2002 Mini Cooper 1.6L inline-4 at warm idle"
+ },
+ "tenet-t7": {
+  "src": "assets/audio/fs_inline4_idle.mp3",
+  "title": "Холостой ход рядного четырёхцилиндрового двигателя",
+  "author": "seth-m",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/seth-m/sounds/269771/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись холостого хода рядного четырёхцилиндрового двигателя (2002 Mini Cooper 1.6L): у Tenet T7 — наддувный 1.6 того же типа",
+  "recording": "2002 Mini Cooper 1.6L inline-4 at warm idle"
+ },
+ "tenet-t8": {
+  "src": "assets/audio/fs_inline4_idle.mp3",
+  "title": "Холостой ход рядного четырёхцилиндрового двигателя",
+  "author": "seth-m",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/seth-m/sounds/269771/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись холостого хода рядного четырёхцилиндрового двигателя (2002 Mini Cooper 1.6L): у Tenet T8 — наддувный 1.6/2.0 того же типа",
+  "recording": "2002 Mini Cooper 1.6L inline-4 at warm idle"
+ },
+ "sollers-atlant": {
+  "src": "assets/audio/fs_vw_passat_tdi_inside.mp3",
+  "title": "Volkswagen Passat 2.0 TDI: запуск и холостой ход из салона",
+  "author": "Loffy",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Loffy/sounds/89948/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись дизеля Volkswagen (Passat B6 2.0 TDI): у модели есть версии TDI",
+  "recording": "start and idle of a diesel engine car (2007 VW Passat) recorded inside"
+ },
+ "sollers-argo": {
+  "src": "assets/audio/fs_vw_passat_tdi_inside.mp3",
+  "title": "Volkswagen Passat 2.0 TDI: запуск и холостой ход из салона",
+  "author": "Loffy",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Loffy/sounds/89948/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись дизеля Volkswagen (Passat B6 2.0 TDI): у модели есть версии TDI",
+  "recording": "start and idle of a diesel engine car (2007 VW Passat) recorded inside"
+ },
+ "kamaz-6595": {
+  "src": "assets/audio/fs_big_truck_engine.mp3",
+  "title": "Большой грузовик: работа двигателя",
+  "author": "taman21",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/taman21/sounds/518609/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись работающего дизеля большого грузовика; это не запись конкретной модели",
+  "recording": "A big truck engine running"
+ },
+ "vaz-2105-vfts": {
+  "src": "assets/audio/cm_lada1500s_drive.ogg",
+  "title": "Lada 1500 S, starten, rijden en stoppen - SoundCloud - Beeld en Geluid",
+  "author": "Beeld en Geluid",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lada_1500_S,_starten,_rijden_en_stoppen_-_SoundCloud_-_Beeld_en_Geluid.ogg",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись гражданской Lada 1500 S (ВАЗ-2103): у ВАЗ-2105 VFTS — форсированный 1.6 того же классического семейства",
+  "recording": "Lada 1500 S (экспортная ВАЗ-2103): запуск, движение по городу и остановка (салон) — Beeld en Geluid"
+ },
+ "lada-niva-rally": {
+  "src": "assets/audio/fs_oldcar_start_idle.opus",
+  "title": "Старый автомобиль: запуск, холостой ход, разгон",
+  "author": "TRP",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/TRP/sounds/573177/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись бензинового двигателя легкового автомобиля (запуск, холостой ход, разгон); это не запись конкретной модели",
+  "recording": "Old car start idle revs pulls away rumble"
+ },
+ "moskvich-2140-rally": {
+  "src": "assets/audio/fs_moskvich412_start.mp3",
+  "title": "Запуск двигателя Москвич-412",
+  "author": "Zabuhailo",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://freesound.org/people/Zabuhailo/sounds/173062/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "запись запуска двигателя Москвич-412: у модели — родственный мотор семейства Москвич",
+  "recording": "Start engine of the old USSR car \"Moskvich-412\""
+ },
+ "kamaz-4326-dakar": {
+  "src": "assets/audio/fs_big_truck_engine.mp3",
+  "title": "Большой грузовик: работа двигателя",
+  "author": "taman21",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/taman21/sounds/518609/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись работающего дизеля большого грузовика: у Dakar-грузовика КАМАЗ — большой дизель V8",
+  "recording": "A big truck engine running"
+ },
+ "maz-sportauto": {
+  "src": "assets/audio/fs_big_truck_engine.mp3",
+  "title": "Большой грузовик: работа двигателя",
+  "author": "taman21",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/taman21/sounds/518609/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись работающего дизеля большого грузовика: у МАЗ-СПОРТавто — спортивный дизель",
+  "recording": "A big truck engine running"
+ },
+ "vw-golf-gti-tcr": {
+  "src": "assets/audio/cm_vw_golf_gti.opus",
+  "title": "Volkswagen Golf GTI - engine and exhaust sound (YouTube NrA1GgbjFRg)",
+  "author": "9000 Giri • Elaborazioni Auto Sportive (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Golf%20GTI%20-%20engine%20and%20exhaust%20sound%20(YouTube%20NrA1GgbjFRg).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Volkswagen Golf GTI (поколение в описании записи не уточнено): TCR — гоночная версия Golf GTI с 2.0 TSI",
+  "recording": "Volkswagen Golf GTI engine and exhaust sound"
+ },
+ "vw-polo-r-wrc": {
+  "src": "assets/audio/cm_vw_polo.opus",
+  "title": "Volkswagen Polo - engine and exhaust sound (YouTube r-caBc0XuEA)",
+  "author": "Lettuce550 (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Polo%20-%20engine%20and%20exhaust%20sound%20(YouTube%20r-caBc0XuEA).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись гражданского Volkswagen Polo: Polo R WRC — раллийная машина с 1.6 TSI",
+  "recording": "Volkswagen Polo engine and exhaust sound"
+ },
+ "vw-race-touareg": {
+  "src": "assets/audio/cm_vw_touareg.opus",
+  "title": "Volkswagen Touareg - engine and exhaust sound (YouTube bCzt85otcAE)",
+  "author": "Ultravihlop (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20Touareg%20-%20engine%20and%20exhaust%20sound%20(YouTube%20bCzt85otcAE).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись гражданского Volkswagen Touareg: Race Touareg — ралли-марафонский прототип с 2.5 TDI (позже 3.0 TDI)",
+  "recording": "Volkswagen Touareg engine and exhaust sound"
+ },
+ "audi-sport-quattro-s1": {
+  "src": "assets/audio/cm_audi_s1.opus",
+  "title": "Audi S1 - engine and exhaust sound (YouTube 2axudw2mPHk)",
+  "author": "Calvin MotorSport (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S1_-_engine_and_exhaust_sound_(YouTube_2axudw2mPHk).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись современного Audi S1 (2.0 TFSI): исторический Sport Quattro S1 — 5-цилиндровый турбомотор группы B",
+  "recording": "Audi S1 engine and exhaust sound"
+ },
+ "audi-r8-lms": {
+  "src": "assets/audio/cm_audi_r8_lms.ogg",
+  "title": "Audi R8 LMS (2010)",
+  "author": "Edvvc",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_LMS_(2010).ogg",
+  "sourceName": "Wikimedia Commons",
+  "match": "exact",
+  "note": "запись гоночного Audi R8 LMS (2010): старт на фестивале скорости в Гудвуде",
+  "recording": "Audi R8 LMS (2010) pulling away from the start, Goodwood Festival of Speed"
+ },
+ "audi-r18": {
+  "src": "assets/audio/cm_audi_r8_lms.ogg",
+  "title": "Audi R8 LMS (2010)",
+  "author": "Edvvc",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_LMS_(2010).ogg",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись гоночного Audi R8 LMS (2010): R18 — прототип Ле-Мана с дизель-гибридной силовой установкой",
+  "recording": "Audi R8 LMS (2010) pulling away from the start, Goodwood Festival of Speed"
+ },
+ "audi-rs3-lms": {
+  "src": "assets/audio/cm_audi_rs3.opus",
+  "title": "Audi RS3 - engine and exhaust sound (YouTube uuEytKIzqeY)",
+  "author": "Jay Chesterman (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_RS3_-_engine_and_exhaust_sound_(YouTube_uuEytKIzqeY).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись гражданского Audi RS3: RS3 LMS — гоночная версия TCR с 2.0 TFSI",
+  "recording": "Audi RS3 engine and exhaust sound"
  }
 };
   window.VWCatalogMedia = { photos, audio };

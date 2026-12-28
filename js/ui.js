@@ -10,10 +10,11 @@
   const ccText = (e) => (e.disp ? `${e.cc} см³ (${String(e.disp).replace('.', ',')} л)` : 'нет — электромотор');
   const TYPE_LABEL = { 'робот': 'робот (DSG)', 'механика': 'механика', 'автомат': 'автомат', 'редуктор': 'редуктор' };
 
-  const TABS = ['catalog', 'geo'];
+  const TABS = ['catalog', 'geo', 'prices'];
   const TAB_HINT = {
-    catalog: 'Клик по карточке — подробная информация: годы выпуска, завод, город сборки и разработка',
-    geo: 'Где собирали, когда выпускали и где придумали — поиск, фильтры и сортировка по всей таблице'
+    catalog: 'Клик по карточке — подробная информация: годы выпуска, завод, город сборки, разработка, цены, фото и звук',
+    geo: 'Где собирали, когда выпускали и где придумали — поиск, фильтры и сортировка по всей таблице',
+    prices: 'Цены б/у и новые у дилера, средний ценовой сегмент — фильтры по сегментам и разделам'
   };
   let activeTab = 'catalog';
 
@@ -43,6 +44,7 @@
     });
     const hint = $('stageHint');
     if (hint) hint.textContent = TAB_HINT[name] || '';
+    if (name === 'prices' && window.VWPricesUI) window.VWPricesUI.render();
   }
 
   /* ───────────── карточка двигателя / коробки / модели VW ───────────── */
@@ -270,6 +272,12 @@
 
   function applyAnswer(res, question) {
     // ответ по каталогу: показываем строку в «Где и когда» или карточку в «Каталоге»
+    if (res.priceSeg || res.view === 'prices') {
+      if (window.VWPricesUI) window.VWPricesUI.focus({ seg: res.priceSeg || undefined, kind: res.priceKind || undefined, section: res.priceSection || undefined, q: res.priceQ != null ? res.priceQ : '' });
+      if (res.car && CatalogUI) CatalogUI.openCar(res.car, { flash: true });
+      else if (CatalogUI) CatalogUI.closeCar();
+      return;
+    }
     if (res.view === 'geo' && res.car && CatalogUI) {
       CatalogUI.showGeoRow(res.car);
     } else if (res.car && CatalogUI) {
@@ -287,6 +295,10 @@
     const params = new URLSearchParams(h);
     const tab = params.get('tab');
     if (tab && TABS.indexOf(tab) >= 0) showTab(tab);
+    if (tab === 'prices' && window.VWPricesUI) {
+      const seg = params.get('seg'), kind = params.get('kind'), section = params.get('section');
+      if (seg || kind || section) window.VWPricesUI.focus({ seg: seg || undefined, kind: kind || undefined, section: section || undefined, q: '' });
+    }
     const node = params.get('node');
     if (node && resolveNode(node)) openNode(node);
     else closeNode();
@@ -319,20 +331,23 @@
   function welcome() {
     const hello = Chat.answer('');
     addBot(
-      `<h4>Здравствуйте! Я — автоассистент справочника</h4><p>Помогу с <b>Volkswagen</b> (модели, поколения, двигатели, коробки, привод), а также с автомобилями <b>СССР и России</b>: когда выпускались, где их собирали и где придумали.</p><p class="muted">Нажмите на подсказку ниже или напишите свой вопрос. Чипы двигателей и коробок в ответах и карточках моделей открывают подробную карточку с характеристиками. Например: «Когда выпускался ВАЗ-2107?», «Где собирали Москвич-412?» или «Какой объём у Golf 2.0 TSI?».</p>`,
+      `<h4>Здравствуйте! Я — автоассистент справочника</h4><p>Помогу с <b>Volkswagen</b> и <b>Audi</b> (модели, поколения, двигатели, коробки, привод), автомобилями <b>СССР, России</b> и <b>спортивными/гоночными машинами</b>: когда выпускались, где их собирали, где придумали, для чего создавались, что чаще ломается, насколько они ликвидны и <b>сколько стоят</b> — б/у и новые у дилера.</p><p class="muted">Нажмите на подсказку ниже или напишите свой вопрос. Например: «Что ломается у Audi A4?», «Сколько стоит б/у Passat B5?», «Ликвидный ли Москвич 8?», «Какие спортивные машины есть?» или «Что такое средний ценовой сегмент?».</p>`,
       hello.chips
     );
   }
 
   function buildQuickChips() {
     const quick = [
-      'Когда выпускался ВАЗ-2107?',
-      'Где собирали Москвич-412?',
-      'Где придумали Ниву?',
-      'Какой объём у Golf 2.0 TSI?',
-      'Какая коробка у Passat B8?',
-      'Двигатели Tiguan',
-      'Сравни Golf и Passat'
+      'Сколько стоит б/у Passat B5?',
+      'Что ломается у Audi A4?',
+      'Ликвидный ли Москвич 8?',
+      'Какие спортивные машины есть?',
+      'Поколения Golf',
+      'Чем отличается Passat B5 от B6?',
+      'Средний ценовой сегмент',
+      'Что ломается у ВАЗ-2107?',
+      'Для чего создавалась Нива?',
+      'Какие модели Audi есть?'
     ];
     $('chips').innerHTML = quick.map((q) => `<button class="chip" data-ask="${esc(q)}">${esc(q)}</button>`).join('');
     $('chips').addEventListener('click', (e) => {
