@@ -1,7 +1,11 @@
-/* Медиа каталога: фото и аудиозаписи для всех 388 машин.
+/* Медиа каталога: фото и аудиозаписи для всех 395 машин.
    Фото — Wikimedia Commons (свободные лицензии CC0 / CC BY / CC BY-SA / PD), аудио — Freesound (CC0 / CC BY) и Wikimedia Commons.
    Автор, лицензия и ссылка на источник указаны у каждого файла; для звуков match: 'exact' — запись модели/поколения,
    'type' — типовая запись двигателя того же типа или родственной модели (в note поясняется, что именно записано).
+   Записи cm_*.opus взяты с YouTube через Wikimedia Commons; фрагменты с голосом и музыкой из них вырезаны —
+   оставлены только участки со звуком двигателя (в основном 35–60 с, с плавными fade in/out; где в исходном ролике
+   чистого мотора меньше — самые длинные чистые фрагменты от ~9 с). fs_audi_v8_accel.opus и fs_small_car_go.opus —
+   чистые записи с Freesound (CC0), добавлены взамен роликов, где речь/музыка шли почти всё время.
    Подключается после js/catalog-data.js и js/catalog-new.js и до js/catalog.js. */
 (function () {
   'use strict';
@@ -3516,6 +3520,72 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Adam_Shepherd_TCR_UK_Donington_Park_2026.jpg",
   "sourceName": "Wikimedia Commons"
+ },
+ "lada-azimut": {
+  "src": "assets/cars/lada-azimut.jpg",
+  "title": "Moscow_car_show_2026-07-31_Lada_Azimut_prototype_01.jpg",
+  "author": "Retired electrician",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File%3AMoscow_car_show_2026-07-31_Lada_Azimut_prototype_01.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "предсерийный прототип Lada Azimut на московской выставке, июль 2026"
+ },
+ "audi-q5-gu": {
+  "src": "assets/cars/audi-q5-gu.jpg",
+  "title": "Audi_Q5_GU_DSC_8556.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AAudi_Q5_GU_DSC_8556.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-q3-fj": {
+  "src": "assets/cars/audi-q3-fj.jpg",
+  "title": "Audi_Q3_FJ_IMG_6709.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AAudi_Q3_FJ_IMG_6709.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-q9": {
+  "src": "assets/cars/audi-q9.jpg",
+  "title": "2026_Audi_Q9_right_front_-_Autowizja_(cropped)_(cropped).jpg",
+  "author": "Autowizja",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3A2026_Audi_Q9_right_front_-_Autowizja_(cropped)_(cropped).jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a2-etron": {
+  "src": "assets/cars/audi-a2-etron.jpg",
+  "title": "Audi_A2_e-tron_IMG_9441.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AAudi_A2_e-tron_IMG_9441.jpg",
+  "sourceName": "Wikimedia Commons"
+ },
+ "audi-a7l": {
+  "src": "assets/cars/audi-a7l.jpg",
+  "title": "2022_SAIC-Audi_A7L_(front).jpg",
+  "author": "User3204",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3A2022_SAIC-Audi_A7L_(front).jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "показан SAIC Audi A7L для рынка Китая"
+ },
+ "audi-q5-etron": {
+  "src": "assets/cars/audi-q5-etron.jpg",
+  "title": "Audi_Q5_e-tron_008.jpg",
+  "author": "JustAnotherCarDesigner",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AAudi_Q5_e-tron_008.jpg",
+  "sourceName": "Wikimedia Commons",
+  "note": "показан SAIC Audi Q5 e-tron для рынка Китая"
  }
 };
   const audio = {
@@ -5836,16 +5906,16 @@
   "recording": "An electric car passing by in Hervanta, Tampere"
  },
  "vw-up": {
-  "src": "assets/audio/cm_vw_up_gti.opus",
-  "title": "Volkswagen up! GTI - engine and exhaust sound (YouTube X5nj5rDeoJI)",
-  "author": "Supercars67 (YouTube)",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen%20up!%20GTI%20-%20engine%20and%20exhaust%20sound%20(YouTube%20X5nj5rDeoJI).opus",
-  "sourceName": "Wikimedia Commons",
-  "match": "exact",
-  "note": "запись заряженной версии Volkswagen up! GTI с 1.0 TSI",
-  "recording": "Volkswagen up! GTI engine and exhaust sound"
+  "src": "assets/audio/fs_small_car_go.opus",
+  "title": "Малолитражка: запуск и начало движения из салона",
+  "author": "Garuda1982",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/Garuda1982/sounds/633139/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись малолитражного автомобиля (Citroen C3): запуск двигателя и начало движения, снято из салона; это не запись Volkswagen up! GTI",
+  "recording": "small car start and go from inside"
  },
  "vw-lupo": {
   "src": "assets/audio/cm_vw_lupo10.opus",
@@ -7252,16 +7322,16 @@
   "recording": "Audi S1 engine and exhaust sound"
  },
  "audi-v8-d1": {
-  "src": "assets/audio/cm_audi_a8.opus",
-  "title": "Audi A8 - engine and exhaust sound (YouTube dM rrLXqRC8)",
-  "author": "Automotive Sports (YouTube)",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Audi_A8_-_engine_and_exhaust_sound_(YouTube_dM_rrLXqRC8).opus",
-  "sourceName": "Wikimedia Commons",
+  "src": "assets/audio/fs_audi_v8_accel.opus",
+  "title": "Audi V8 Acceleration Sound",
+  "author": "FFKoenigsegg20012017",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/FFKoenigsegg20012017/sounds/339703/",
+  "sourceName": "Freesound",
   "match": "type",
-  "note": "запись Audi A8: Audi V8 — предшественник A8 с мотором V8",
-  "recording": "Audi A8 engine and exhaust sound"
+  "note": "типовая запись двигателя V8 Audi (описание автора: Audi V8 на трассе); Audi V8 — модель с мотором V8",
+  "recording": "Audi V8 Acceleration Sound"
  },
  "audi-coupe-b2": {
   "src": "assets/audio/cm_audi_80.opus",
@@ -7481,75 +7551,75 @@
  },
  "audi-a6-c4": {
   "src": "assets/audio/cm_audi_s6.opus",
-  "title": "Audi S6 - engine and exhaust sound (YouTube G106vgrWvfc)",
-  "author": "The Drivers Hub (YouTube)",
+  "title": "Audi S6 with Fi Exhaust - engine and exhaust sound (YouTube mDD12kLtujQ)",
+  "author": "FiExhaust (YouTube)",
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_-_engine_and_exhaust_sound_(YouTube_G106vgrWvfc).opus",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_mDD12kLtujQ).opus",
   "sourceName": "Wikimedia Commons",
   "match": "type",
-  "note": "запись Audi S6 (поколение в описании не уточнено): A6 — то же семейство с моторами TFSI/TDI",
-  "recording": "Audi S6 engine and exhaust sound"
+  "note": "запись Audi S6 C7 (4.0 TFSI) с выпуском Fi Exhaust: A6 — то же семейство с моторами TFSI/TDI",
+  "recording": "Audi S6 with Fi Exhaust engine and exhaust sound"
  },
  "audi-a6-c5": {
   "src": "assets/audio/cm_audi_s6.opus",
-  "title": "Audi S6 - engine and exhaust sound (YouTube G106vgrWvfc)",
-  "author": "The Drivers Hub (YouTube)",
+  "title": "Audi S6 with Fi Exhaust - engine and exhaust sound (YouTube mDD12kLtujQ)",
+  "author": "FiExhaust (YouTube)",
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_-_engine_and_exhaust_sound_(YouTube_G106vgrWvfc).opus",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_mDD12kLtujQ).opus",
   "sourceName": "Wikimedia Commons",
   "match": "type",
-  "note": "запись Audi S6 (поколение в описании не уточнено): A6 — то же семейство с моторами TFSI/TDI",
-  "recording": "Audi S6 engine and exhaust sound"
+  "note": "запись Audi S6 C7 (4.0 TFSI) с выпуском Fi Exhaust: A6 — то же семейство с моторами TFSI/TDI",
+  "recording": "Audi S6 with Fi Exhaust engine and exhaust sound"
  },
  "audi-a6-c6": {
   "src": "assets/audio/cm_audi_s6.opus",
-  "title": "Audi S6 - engine and exhaust sound (YouTube G106vgrWvfc)",
-  "author": "The Drivers Hub (YouTube)",
+  "title": "Audi S6 with Fi Exhaust - engine and exhaust sound (YouTube mDD12kLtujQ)",
+  "author": "FiExhaust (YouTube)",
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_-_engine_and_exhaust_sound_(YouTube_G106vgrWvfc).opus",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_mDD12kLtujQ).opus",
   "sourceName": "Wikimedia Commons",
   "match": "type",
-  "note": "запись Audi S6 (поколение в описании не уточнено): A6 — то же семейство с моторами TFSI/TDI",
-  "recording": "Audi S6 engine and exhaust sound"
+  "note": "запись Audi S6 C7 (4.0 TFSI) с выпуском Fi Exhaust: A6 — то же семейство с моторами TFSI/TDI",
+  "recording": "Audi S6 with Fi Exhaust engine and exhaust sound"
  },
  "audi-a6-c7": {
   "src": "assets/audio/cm_audi_s6.opus",
-  "title": "Audi S6 - engine and exhaust sound (YouTube G106vgrWvfc)",
-  "author": "The Drivers Hub (YouTube)",
+  "title": "Audi S6 with Fi Exhaust - engine and exhaust sound (YouTube mDD12kLtujQ)",
+  "author": "FiExhaust (YouTube)",
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_-_engine_and_exhaust_sound_(YouTube_G106vgrWvfc).opus",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_mDD12kLtujQ).opus",
   "sourceName": "Wikimedia Commons",
   "match": "type",
-  "note": "запись Audi S6 (поколение в описании не уточнено): A6 — то же семейство с моторами TFSI/TDI",
-  "recording": "Audi S6 engine and exhaust sound"
+  "note": "запись Audi S6 C7 (4.0 TFSI) с выпуском Fi Exhaust: A6 — то же семейство с моторами TFSI/TDI",
+  "recording": "Audi S6 with Fi Exhaust engine and exhaust sound"
  },
  "audi-a6-c8": {
   "src": "assets/audio/cm_audi_s6.opus",
-  "title": "Audi S6 - engine and exhaust sound (YouTube G106vgrWvfc)",
-  "author": "The Drivers Hub (YouTube)",
+  "title": "Audi S6 with Fi Exhaust - engine and exhaust sound (YouTube mDD12kLtujQ)",
+  "author": "FiExhaust (YouTube)",
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_-_engine_and_exhaust_sound_(YouTube_G106vgrWvfc).opus",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_mDD12kLtujQ).opus",
   "sourceName": "Wikimedia Commons",
   "match": "type",
-  "note": "запись Audi S6 (поколение в описании не уточнено): A6 — то же семейство с моторами TFSI/TDI",
-  "recording": "Audi S6 engine and exhaust sound"
+  "note": "запись Audi S6 C7 (4.0 TFSI) с выпуском Fi Exhaust: A6 — то же семейство с моторами TFSI/TDI",
+  "recording": "Audi S6 with Fi Exhaust engine and exhaust sound"
  },
  "audi-a6-c9": {
   "src": "assets/audio/cm_audi_s6.opus",
-  "title": "Audi S6 - engine and exhaust sound (YouTube G106vgrWvfc)",
-  "author": "The Drivers Hub (YouTube)",
+  "title": "Audi S6 with Fi Exhaust - engine and exhaust sound (YouTube mDD12kLtujQ)",
+  "author": "FiExhaust (YouTube)",
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_-_engine_and_exhaust_sound_(YouTube_G106vgrWvfc).opus",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_S6_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_mDD12kLtujQ).opus",
   "sourceName": "Wikimedia Commons",
   "match": "type",
-  "note": "запись Audi S6 (поколение в описании не уточнено): A6 — то же семейство с моторами TFSI/TDI",
-  "recording": "Audi S6 engine and exhaust sound"
+  "note": "запись Audi S6 C7 (4.0 TFSI) с выпуском Fi Exhaust: A6 — то же семейство с моторами TFSI/TDI",
+  "recording": "Audi S6 with Fi Exhaust engine and exhaust sound"
  },
  "audi-a6-etron": {
   "src": "assets/audio/fs_ev_car_passing.mp3",
@@ -7588,28 +7658,28 @@
   "recording": "Audi RS7 engine and exhaust sound"
  },
  "audi-a8-d2": {
-  "src": "assets/audio/cm_audi_a8.opus",
-  "title": "Audi A8 - engine and exhaust sound (YouTube dM rrLXqRC8)",
-  "author": "Automotive Sports (YouTube)",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Audi_A8_-_engine_and_exhaust_sound_(YouTube_dM_rrLXqRC8).opus",
-  "sourceName": "Wikimedia Commons",
+  "src": "assets/audio/fs_audi_v8_accel.opus",
+  "title": "Audi V8 Acceleration Sound",
+  "author": "FFKoenigsegg20012017",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/FFKoenigsegg20012017/sounds/339703/",
+  "sourceName": "Freesound",
   "match": "type",
-  "note": "запись Audi A8 (поколение в описании не уточнено): модель того же семейства",
-  "recording": "Audi A8 engine and exhaust sound"
+  "note": "типовая запись двигателя V8 Audi (описание автора: Audi V8 на трассе): Audi A8 с мотором V8",
+  "recording": "Audi V8 Acceleration Sound"
  },
  "audi-a8-d3": {
-  "src": "assets/audio/cm_audi_a8.opus",
-  "title": "Audi A8 - engine and exhaust sound (YouTube dM rrLXqRC8)",
-  "author": "Automotive Sports (YouTube)",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Audi_A8_-_engine_and_exhaust_sound_(YouTube_dM_rrLXqRC8).opus",
-  "sourceName": "Wikimedia Commons",
+  "src": "assets/audio/fs_audi_v8_accel.opus",
+  "title": "Audi V8 Acceleration Sound",
+  "author": "FFKoenigsegg20012017",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/FFKoenigsegg20012017/sounds/339703/",
+  "sourceName": "Freesound",
   "match": "type",
-  "note": "запись Audi A8 (поколение в описании не уточнено): модель того же семейства",
-  "recording": "Audi A8 engine and exhaust sound"
+  "note": "типовая запись двигателя V8 Audi (описание автора: Audi V8 на трассе): Audi A8 с мотором V8",
+  "recording": "Audi V8 Acceleration Sound"
  },
  "audi-a8-d4": {
   "src": "assets/audio/cm_audi_s8plus.opus",
@@ -7624,16 +7694,16 @@
   "recording": "Audi S8 Plus engine and exhaust sound"
  },
  "audi-a8-d5": {
-  "src": "assets/audio/cm_audi_a8.opus",
-  "title": "Audi A8 - engine and exhaust sound (YouTube dM rrLXqRC8)",
-  "author": "Automotive Sports (YouTube)",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Audi_A8_-_engine_and_exhaust_sound_(YouTube_dM_rrLXqRC8).opus",
-  "sourceName": "Wikimedia Commons",
+  "src": "assets/audio/fs_audi_v8_accel.opus",
+  "title": "Audi V8 Acceleration Sound",
+  "author": "FFKoenigsegg20012017",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/FFKoenigsegg20012017/sounds/339703/",
+  "sourceName": "Freesound",
   "match": "type",
-  "note": "запись Audi A8 (поколение в описании не уточнено): модель того же семейства",
-  "recording": "Audi A8 engine and exhaust sound"
+  "note": "типовая запись двигателя V8 Audi (описание автора: Audi V8 на трассе): Audi A8 с мотором V8",
+  "recording": "Audi V8 Acceleration Sound"
  },
  "audi-tt-8n": {
   "src": "assets/audio/cm_audi_tt.opus",
@@ -7841,15 +7911,15 @@
  },
  "audi-q8": {
   "src": "assets/audio/cm_audi_rsq8.opus",
-  "title": "Audi RS Q8 with MTM exhaust - engine and exhaust sound (YouTube CnmIANqiN-Y)",
-  "author": "Hi_5 (YouTube)",
+  "title": "Audi RS Q8 with modified exhaust - engine and exhaust sound (YouTube 1GOAIi3rO6g)",
+  "author": "Auto-chippen.nl (chiptuning) (YouTube)",
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Audi_RS_Q8_with_MTM_exhaust_-_engine_and_exhaust_sound_(YouTube_CnmIANqiN-Y).opus",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_RS_Q8_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_1GOAIi3rO6g).opus",
   "sourceName": "Wikimedia Commons",
   "match": "type",
-  "note": "запись Audi RS Q8 с выпускной системой MTM: Q8 — то же семейство с 3.0/4.0 TFSI",
-  "recording": "Audi RS Q8 with MTM exhaust engine and exhaust sound"
+  "note": "запись Audi RS Q8 с доработанным выпуском: Q8 — то же семейство с 3.0/4.0 TFSI",
+  "recording": "Audi RS Q8 with modified exhaust engine and exhaust sound"
  },
  "audi-q8-etron": {
   "src": "assets/audio/fs_ev_car_passing.mp3",
@@ -8174,6 +8244,90 @@
   "match": "type",
   "note": "запись гражданского Audi RS3: RS3 LMS — гоночная версия TCR с 2.0 TFSI",
   "recording": "Audi RS3 engine and exhaust sound"
+ },
+ "lada-azimut": {
+  "src": "assets/audio/fs_inline4_idle.mp3",
+  "title": "Холостой ход рядного четырёхцилиндрового двигателя",
+  "author": "seth-m",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/seth-m/sounds/269771/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись холостого хода рядного четырёхцилиндрового двигателя (2002 Mini Cooper 1.6L); это не запись конкретной модели: у Lada Azimut — атмосферный 1.6/1.8 того же типа",
+  "recording": "2002 Mini Cooper 1.6L inline-4 at warm idle"
+ },
+ "audi-q5-gu": {
+  "src": "assets/audio/cm_audi_q5.opus",
+  "title": "Audi Q5 with modified exhaust - engine and exhaust sound (YouTube MrwtPs 0CVQ)",
+  "author": "Ultravihlop (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_MrwtPs_0CVQ).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi Q5 с доработанным выпуском (поколение в описании записи не уточнено): Q5 GU — третье поколение того же семейства с моторами 2.0 TFSI/TDI и 3.0 TFSI",
+  "recording": "Audi Q5 with modified exhaust engine and exhaust sound"
+ },
+ "audi-q3-fj": {
+  "src": "assets/audio/cm_audi_q5.opus",
+  "title": "Audi Q5 with modified exhaust - engine and exhaust sound (YouTube MrwtPs 0CVQ)",
+  "author": "Ultravihlop (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_MrwtPs_0CVQ).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi Q5 (поколение в описании записи не уточнено): Q3 FJ — компактный кроссовер Audi на платформе MQB evo с моторами 1.5/2.0 TFSI и 2.0 TDI",
+  "recording": "Audi Q5 with modified exhaust engine and exhaust sound"
+ },
+ "audi-q9": {
+  "src": "assets/audio/cm_audi_q7.opus",
+  "title": "Audi Q7 - engine and exhaust sound (YouTube SCxZANXfC s)",
+  "author": "Electric Auto Sport (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q7_-_engine_and_exhaust_sound_(YouTube_SCxZANXfC_s).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi Q7 (поколение в описании записи не уточнено): Q9 — новый полноразмерный флагманский кроссовер Audi с моторами V6/V8",
+  "recording": "Audi Q7 engine and exhaust sound"
+ },
+ "audi-a2-etron": {
+  "src": "assets/audio/fs_ev_car_passing.mp3",
+  "title": "Электромобиль: проезд мимо",
+  "author": "anteroidi",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/anteroidi/sounds/771393/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись проезжающего электромобиля; это не запись конкретной модели: Audi A2 e-tron — электромобиль на платформе MEB с задним приводом",
+  "recording": "An electric car passing by in Hervanta, Tampere"
+ },
+ "audi-a7l": {
+  "src": "assets/audio/cm_audi_rs7.opus",
+  "title": "Audi RS7 - engine and exhaust sound (YouTube yhPxJkpXjcc)",
+  "author": "Mehmet AÇIKBAŞ (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_RS7_-_engine_and_exhaust_sound_(YouTube_yhPxJkpXjcc).opus",
+  "sourceName": "Wikimedia Commons",
+  "match": "type",
+  "note": "запись Audi RS7 (поколение в описании записи не уточнено): A7L — удлинённый седан семейства A7 для рынка Китая с моторами 2.0/3.0 TFSI",
+  "recording": "Audi RS7 engine and exhaust sound"
+ },
+ "audi-q5-etron": {
+  "src": "assets/audio/fs_ev_car_passing.mp3",
+  "title": "Электромобиль: проезд мимо",
+  "author": "anteroidi",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/anteroidi/sounds/771393/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись проезжающего электромобиля; это не запись конкретной модели: Audi Q5 e-tron — трёхрядный электромобиль для рынка Китая на платформе MEB",
+  "recording": "An electric car passing by in Hervanta, Tampere"
  }
 };
   window.VWCatalogMedia = { photos, audio };

@@ -492,6 +492,7 @@
   const CAT = window.VWCatalog || { cars: [] };
   const CARS = CAT.cars || [];
   const EXTRA = window.VWExtra || {};
+  const SPECS = window.VWSpecs || {};
   const LIQ_CLASS = { 'Высокая': 'high', 'Средняя': 'mid', 'Низкая': 'low' };
   const liqClass = (level) => LIQ_CLASS[level] || 'mid';
   // полное название — тоже алиас: клик по чипу с названием всегда находит свою модель
@@ -614,8 +615,9 @@
     const issues = /что\s+(?:там\s+|у\s+него\s+|у\s+неё\s+|у\s+нее\s+)?(?:чаще\s+|обычно\s+|постоянно\s+|больше\s+)?(?:ломает|сыплет|ломит|глючит|выходит из строя|отказывает)|что ломается|что ломаеться|част[а-я]*\s+поломк|типичн[а-я]*\s+(?:поломк|проблем|болезн)|слаб[а-я]*\s+мест|болячк|надежн|ненадежн|что сломалось|что ремонтировать|частый ремонт|проблемы с (?:мотором|двигателем|кузовом|коробкой)/.test(n);
     const liquid = /ликвидн|ликвид|(?:легко|быстро|просто)\s+(?:ли\s+)?(?:продать|перепродать|продается|продаются|уходит|уходят)|продаваем|пользуется (?:ли )?спросом|спрос на|перепродать/.test(n);
     const price = /сколько\s+(?:сейчас\s+)?сто(?:ит|ят|ит\s+на|ят\s+на)|цена|цены|цену|стоимост|почем|за\s+сколько|б\/у|бу\b|вторичк|нов(?:ый|ая|ой|ые)\s+(?:у\s+)?дилер|у\s+дилера|автосалон|прайс|подорож|подешевел/.test(n);
-    const any = when || built || dev || purpose || issues || liquid || price;
-    return { when, built, dev, purpose, issues, liquid, price, any };
+    const mass = /(?<![а-яa-z])вес(?:ит|ят|ом|а)?(?![а-яa-z])|(?<![а-яa-z])масс(?:а|у|ы|ой)(?![а-яa-z])|снаряж[её]нн/.test(n);
+    const any = when || built || dev || purpose || issues || liquid || price || mass;
+    return { when, built, dev, purpose, issues, liquid, price, mass, any };
   }
 
   const LIST_ASK = /какие\s+(?:модели|машины|автомобили|грузовики|автобусы|легковые|бывают|есть|выпускал|выпускались|выпускала|выпускали|производил|собирал)|список|модельный ряд|что выпускал|все модели|перечисли|какие были|какие есть|какие вообще/;
@@ -731,7 +733,9 @@
     const vwModel = opts.vw || null;
     const baseName = c.short || c.name;
     const p = PRICES[c.id];
-    if (intent.price && !intent.issues && !intent.liquid && !intent.when && !intent.built && !intent.dev && p) {
+    const spec = SPECS[c.id];
+    const massTxt = spec && spec.mass ? spec.mass : '';
+    if (intent.price && !intent.issues && !intent.liquid && !intent.when && !intent.built && !intent.dev && !intent.mass && p) {
       let html = `<h4>Цены: ${esc(c.name)} <span class="muted">· ${esc(carSecLabel(c))} · ${c.ended === null ? 'выпускается' : 'снят с производства'}</span></h4>`;
       html += priceBullets(c);
       html += `<p class="muted">Годы выпуска: ${esc(carYearsShort(c))}.</p>`;
@@ -751,6 +755,12 @@
     if (intent.when) {
       html += `<p><b>Годы выпуска:</b> ${esc(carYearsPhrase(c))}; статус — ${esc(carStatus(c))}.</p>`;
     }
+    if (intent.mass) {
+      const hasRange = massTxt.indexOf('–') >= 0;
+      html += massTxt
+        ? `<p><b>Снаряжённая масса:</b> ${esc(massTxt.replace(/ /g, '\u00a0'))}&nbsp;кг. <span class="muted">Ориентировочно, по основной модификации${hasRange ? '; диапазон — для разных поколений и версий' : ''}.</span></p>`
+        : `<p><b>Снаряжённая масса:</b> данные уточняются.</p>`;
+    }
     if (!intent.any) {
       html += `<p>${esc(c.desc)}</p>`;
       html += kv([
@@ -759,7 +769,8 @@
         ['Где разработали', esc(c.devCity) + ' — ' + esc(c.devBy)],
         ['Двигатели', esc(c.engines || '—')],
         ['Мощность', esc(c.power || '—')],
-        ['Коробка передач', esc(c.gearbox || '—')]
+        ['Коробка передач', esc(c.gearbox || '—')],
+        ['Масса (снаряжённая)', massTxt ? esc(massTxt.replace(/ /g, '\u00a0')) + '&nbsp;кг' : '—']
       ]);
       const notes = [c.devNote, c.builtNote].filter(Boolean);
       if (notes.length) html += `<p class="muted">${esc(notes.join('. '))}.</p>`;
@@ -787,6 +798,7 @@
         if (!intent.purpose) chips.push(`Для чего создавалась ${vwModel.short}?`);
       }
       if (p && !intent.price) chips.push(`Сколько стоит ${vwModel.short}?`);
+      if (massTxt && !intent.mass) chips.push(`Сколько весит ${vwModel.short}?`);
     } else {
       const base = c.short || c.name;
       if (!intent.when) chips.push(`Когда выпускался ${base}?`);
@@ -798,6 +810,7 @@
         if (!intent.purpose) chips.push(`Для чего создавалась ${base}?`);
       }
       if (p && !intent.price) chips.push(`Сколько стоит ${base}?`);
+      if (massTxt && !intent.mass) chips.push(`Сколько весит ${base}?`);
       const skip = {};
       skip[c.id] = true;
       (opts.others || []).forEach((x) => { skip[x.id] = true; });
@@ -825,17 +838,19 @@
     ['Audi 200', ['audi-200-c2', 'audi-200-c3']],
     ['Audi Coupe', ['audi-coupe-b2', 'audi-coupe-b3']],
     ['Audi A1', ['audi-a1-8x', 'audi-a1-gb']],
+    ['Audi A2', ['audi-a2-8z', 'audi-a2-etron']],
     ['Audi A3', ['audi-a3-8l', 'audi-a3-8p', 'audi-a3-8v', 'audi-a3-8y']],
     ['Audi A4', ['audi-a4-b5', 'audi-a4-b6', 'audi-a4-b7', 'audi-a4-b8', 'audi-a4-b9', 'audi-a4-b10']],
     ['Audi A5', ['audi-a5-8t', 'audi-a5-f5', 'audi-a5-b10']],
     ['Audi A6', ['audi-a6-c4', 'audi-a6-c5', 'audi-a6-c6', 'audi-a6-c7', 'audi-a6-c8', 'audi-a6-c9']],
-    ['Audi A7', ['audi-a7-4g8', 'audi-a7-4k8']],
+    ['Audi A7', ['audi-a7-4g8', 'audi-a7-4k8', 'audi-a7l']],
     ['Audi A8', ['audi-a8-d2', 'audi-a8-d3', 'audi-a8-d4', 'audi-a8-d5']],
     ['Audi TT', ['audi-tt-8n', 'audi-tt-8j', 'audi-tt-8s']],
     ['Audi R8', ['audi-r8-42', 'audi-r8-4s']],
-    ['Audi Q3', ['audi-q3-8u', 'audi-q3-f3']],
-    ['Audi Q5', ['audi-q5-8r', 'audi-q5-fy']],
-    ['Audi Q7', ['audi-q7-4l', 'audi-q7-4m', 'audi-q7-gu']]
+    ['Audi Q3', ['audi-q3-8u', 'audi-q3-f3', 'audi-q3-fj']],
+    ['Audi Q5', ['audi-q5-8r', 'audi-q5-fy', 'audi-q5-gu']],
+    ['Audi Q7', ['audi-q7-4l', 'audi-q7-4m', 'audi-q7-gu']],
+    ['Audi Q9', ['audi-q9']]
   ];
   function audiGenFamily(id) {
     for (const [name, ids] of AUDI_GEN_FAMILIES) if (ids.indexOf(id) >= 0) return { name, ids };
@@ -1136,8 +1151,9 @@
       const genCard = sel[0].gen ? cat.map((x) => x.car).find((c) => c.section === 'vw' && c.parent === (vcar ? vcar.id : 'vw-' + m.id) && norm(c.genCode) === norm(sel[0].gen.code)) : null;
       const ccar = genCard || (topCar && (topCar.id === m.id || topCar.parent === m.id || topCar.vw === m.id) ? topCar : vcar);
       const vwSpec = engMatches.length > 0 || hasG || !!sel[0].gen || /tsi|tfsi|tdi|mpi|vr6|атмосфер|дизел|бензин|электр|поколен|двигател|мотор|коробк|кпп|dsg|дсг|привод|4motion|мощност|объем|обьем|расход|разгон|лошад|момент|быстрее|самы[йм]/.test(n);
+      if (ccar && gi.mass && !engMatches.length && !hasG) return catalogCarAnswer(ccar, gi, { vw: m, n });
       if (ccar && gi.any && !vwSpec) return catalogCarAnswer(ccar, gi, { vw: m, n });
-      const vwOwner = (gi.purpose || gi.issues || gi.liquid || gi.price) && !(gi.when || gi.built || gi.dev);
+      const vwOwner = (gi.purpose || gi.issues || gi.liquid || gi.price) && !(gi.when || gi.built || gi.dev || gi.mass);
       if (ccar && vwOwner && !engMatches.length && !hasG) return catalogCarAnswer(ccar, gi, { vw: m, n });
       return answerModel(m, sel[0].gen, ctx);
     }

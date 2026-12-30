@@ -7,6 +7,7 @@
   const CARS = CAT.cars || [];
   const MEDIA = window.VWCatalogMedia || { photos: {}, audio: {} };
   const EXTRA = window.VWExtra || {};
+  const SPECS = window.VWSpecs || {};
   const LIQ_CLASS = { 'Высокая': 'high', 'Средняя': 'mid', 'Низкая': 'low' };
   const liqClass = (level) => LIQ_CLASS[level] || 'mid';
   const photoOf = (c) => c.photo || MEDIA.photos[c.id] || null;
@@ -72,7 +73,8 @@
     HAY[c.id] = norm([
       c.name, c.short, c.brand, c.type, c.category, c.country, c.plant, c.builtCity, c.builtCountry,
       c.builtNote, c.devCity, c.devBy, c.devNote, c.engines, c.gearbox, secWords, (c.aliases || []).join(' '),
-      x ? [x.p, x.w, x.l, x.ln].join(' ') : ''
+      x ? [x.p, x.w, x.l, x.ln].join(' ') : '',
+      SPECS[c.id] ? 'масса вес ' + SPECS[c.id].mass : ''
     ].join(' '));
   });
   function matchHay(c, q) {
@@ -290,8 +292,9 @@
       <div class="d-section"><h3>Техника</h3>${kv([
         ['Двигатели', esc(c.engines)],
         ['Мощность', esc(c.power || '—')],
-        ['Коробка передач', esc(c.gearbox)]
-      ])}</div>`;
+        ['Коробка передач', esc(c.gearbox)],
+        ['Масса (снаряжённая)', SPECS[c.id] && SPECS[c.id].mass ? esc(SPECS[c.id].mass).replace(/ /g, '\u00a0') + '&nbsp;кг' : '—']
+      ])}<p class="d-note">Масса снаряжённая — ориентировочно, по основной модификации; диапазон указан для разных поколений и версий.</p></div>`;
     const x = EXTRA[c.id];
     if (x) {
       html += `<div class="d-section"><h3>Для чего создавалась</h3><p class="car-lead">${esc(x.p)}</p></div>`;
