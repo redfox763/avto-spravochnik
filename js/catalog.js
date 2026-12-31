@@ -74,7 +74,7 @@
       c.name, c.short, c.brand, c.type, c.category, c.country, c.plant, c.builtCity, c.builtCountry,
       c.builtNote, c.devCity, c.devBy, c.devNote, c.engines, c.gearbox, secWords, (c.aliases || []).join(' '),
       x ? [x.p, x.w, x.l, x.ln].join(' ') : '',
-      SPECS[c.id] ? 'масса вес ' + SPECS[c.id].mass : ''
+      SPECS[c.id] ? 'масса вес ' + (SPECS[c.id].mass || '') + ' скорость максимальная максималка ' + (SPECS[c.id].vmax || '') + ' обороты двигателя отсечка ' + (SPECS[c.id].rpm || '') : ''
     ].join(' '));
   });
   function matchHay(c, q) {
@@ -263,6 +263,7 @@
   function panelHtml(c) {
     const st = statusOf(c);
     const sec = SECTIONS[c.section] || { label: c.section, title: c.section };
+    const sp = SPECS[c.id] || {};
     let html = `<div class="details__head">
       <div>
         <span class="badge badge--${esc(c.section)}">${esc(sec.label)} · ${esc(catLabel(c))}</span>
@@ -293,8 +294,10 @@
         ['Двигатели', esc(c.engines)],
         ['Мощность', esc(c.power || '—')],
         ['Коробка передач', esc(c.gearbox)],
-        ['Масса (снаряжённая)', SPECS[c.id] && SPECS[c.id].mass ? esc(SPECS[c.id].mass).replace(/ /g, '\u00a0') + '&nbsp;кг' : '—']
-      ])}<p class="d-note">Масса снаряжённая — ориентировочно, по основной модификации; диапазон указан для разных поколений и версий.</p></div>`;
+        ['Масса (снаряжённая)', sp.mass ? esc(sp.mass).replace(/ /g, '\u00a0') + '&nbsp;кг' : '—'],
+        ['Максимальная скорость', sp.vmax ? esc(sp.vmax).replace(/ /g, '\u00a0') + '&nbsp;км/ч' : '—'],
+        ['Максимальные обороты', sp.rpm ? esc(sp.rpm).replace(/ /g, '\u00a0') + '&nbsp;об/мин' : '—']
+      ])}<p class="d-note">Масса снаряжённая, максимальная скорость и максимальные обороты — ориентировочно, по основной или топовой модификации; диапазон указан для разных поколений и версий.${sp.ev ? ' Для электромобиля указаны максимальные обороты тягового электромотора.' : ''}</p></div>`;
     const x = EXTRA[c.id];
     if (x) {
       html += `<div class="d-section"><h3>Для чего создавалась</h3><p class="car-lead">${esc(x.p)}</p></div>`;

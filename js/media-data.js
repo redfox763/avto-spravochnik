@@ -1,11 +1,13 @@
-/* Медиа каталога: фото и аудиозаписи для всех 395 машин.
+/* Медиа каталога: фото и аудиозаписи для всех 396 машин.
    Фото — Wikimedia Commons (свободные лицензии CC0 / CC BY / CC BY-SA / PD), аудио — Freesound (CC0 / CC BY) и Wikimedia Commons.
    Автор, лицензия и ссылка на источник указаны у каждого файла; для звуков match: 'exact' — запись модели/поколения,
    'type' — типовая запись двигателя того же типа или родственной модели (в note поясняется, что именно записано).
    Записи cm_*.opus взяты с YouTube через Wikimedia Commons; фрагменты с голосом и музыкой из них вырезаны —
    оставлены только участки со звуком двигателя (в основном 35–60 с, с плавными fade in/out; где в исходном ролике
    чистого мотора меньше — самые длинные чистые фрагменты от ~9 с). fs_audi_v8_accel.opus и fs_small_car_go.opus —
-   чистые записи с Freesound (CC0), добавлены взамен роликов, где речь/музыка шли почти всё время.
+   чистые записи с Freesound (CC0), добавлены взамен роликов, где речь/музыка шли почти всё время;
+   fs_hyundai_ix35_engine.opus — чистая запись запуска, работы с перегазовками и остановки Hyundai ix35 с Freesound (CC0, 33 с)
+   для Hyundai Solaris (типовая запись для атмосферных 1.4/1.6 MPI).
    Подключается после js/catalog-data.js и js/catalog-new.js и до js/catalog.js. */
 (function () {
   'use strict';
@@ -3586,6 +3588,15 @@
   "source": "https://commons.wikimedia.org/wiki/File%3AAudi_Q5_e-tron_008.jpg",
   "sourceName": "Wikimedia Commons",
   "note": "показан SAIC Audi Q5 e-tron для рынка Китая"
+ },
+ "hyundai-solaris": {
+  "src": "assets/cars/hyundai-solaris.jpg",
+  "title": "Moscow - 2026 - Hyundai Solaris, Altufyevskoe Highway.jpg",
+  "author": "Юрий Д.К.",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Moscow_-_2026_-_Hyundai_Solaris,_Altufyevskoe_Highway.jpg",
+  "sourceName": "Wikimedia Commons"
  }
 };
   const audio = {
@@ -8328,6 +8339,18 @@
   "match": "type",
   "note": "типовая запись проезжающего электромобиля; это не запись конкретной модели: Audi Q5 e-tron — трёхрядный электромобиль для рынка Китая на платформе MEB",
   "recording": "An electric car passing by in Hervanta, Tampere"
+ },
+ "hyundai-solaris": {
+  "src": "assets/audio/fs_hyundai_ix35_engine.opus",
+  "title": "Hyundai ix35: запуск, холостой ход с перегазовками и остановка",
+  "author": "ladako",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/people/ladako/sounds/555319/",
+  "sourceName": "Freesound",
+  "match": "type",
+  "note": "типовая запись: запуск, работа с перегазовками и остановка Hyundai ix35 (бензиновый четырёхцилиндровый двигатель Hyundai); у Hyundai Solaris — атмосферные 1.4/1.6 MPI того же типа",
+  "recording": "Hyundai ix35: start, idle with revs and stop (Freesound 555319)"
  }
 };
   window.VWCatalogMedia = { photos, audio };

@@ -447,14 +447,14 @@
 
   function greetingAnswer() {
     return {
-      html: '<p>Привет! Я — автоассистент справочника. Отвечаю про Volkswagen и Audi (модели, поколения, двигатели, коробки), автомобили СССР, России и спортивные/гоночные машины: когда выпускались, где их собирали и придумали, для чего создавались, что чаще ломается, насколько они ликвидны и <b>сколько стоят</b> — б/у и новые у дилера.</p><p>Например: «Сколько стоит б/у Passat B5?», «Что ломается у Audi A4?», «Ликвидный ли Москвич 8?», «Какие спортивные машины есть?», «Средний ценовой сегмент».</p>',
+      html: '<p>Привет! Я — автоассистент справочника. Отвечаю про Volkswagen и Audi (модели, поколения, двигатели, коробки), автомобили СССР, России и спортивные/гоночные машины: когда выпускались, где их собирали и придумали, для чего создавались, что чаще ломается, насколько они ликвидны, сколько весят, какова их максимальная скорость и обороты, а также <b>сколько они стоят</b> — б/у и новые у дилера.</p><p>Например: «Сколько стоит б/у Passat B5?», «Что ломается у Audi A4?», «Какая максимальная скорость у Hyundai Solaris?», «Какие обороты у Golf GTI?», «Какие спортивные машины есть?».</p>',
       focus: [], chips: ['Сколько стоит б/у Passat B5?', 'Что ломается у Audi A4?', 'Какие спортивные машины есть?', 'Средний ценовой сегмент']
     };
   }
 
   function helpAnswer() {
     return {
-      html: `<h4>Что я умею</h4><ul><li>Рассказывать о <b>моделях VW</b>: поколения, годы, двигатели, коробки, привод, надёжность и ликвидность; у каждой модели — все поколения отдельными карточками (Passat B1–B9, Golf Mk1–Mk8 и др.).</li><li>Отвечать про <b>двигатели</b> и <b>коробки</b> Volkswagen, сравнивать модели.</li><li>По каталогу <b>СССР, России, Audi и спорта</b>: «Audi A4», «Москвич 8», «Нива», «КАМАЗ-6595», «Sport Quattro S1» — годы выпуска, где собирали, где разработали, для чего создавалась машина, что чаще ломается и ликвидный ли она автомобиль.</li><li>По <b>ценам</b>: «Сколько стоит б/у Passat B5?», «Цена новой Vesta», «Средний ценовой сегмент», «Что дешевле — Golf или Passat?» — оценка б/у и новый у дилера, если модель ещё выпускается.</li><li>Находить <b>подборки</b>: «Какие модели ВАЗ?», «Какие модели Audi есть?», «Какие спортивные машины есть?», «Какие грузовики СССР?», «Автобусы России».</li><li>Открывать <b>карточку</b> в каталоге, строку во вкладках «Где и когда» и «Цены»; двигатели и коробки Volkswagen открываются в подробной карточке по клику на чип.</li></ul><p class="muted">Понимаю вопросы без строгих команд: «где собирали москвич 412», «что ломается у ауди а4», «сколько стоит б/у пассат б5», «ликвидный ли Golf», «зачем создавали Оку».</p>`,
+      html: `<h4>Что я умею</h4><ul><li>Рассказывать о <b>моделях VW</b>: поколения, годы, двигатели, коробки, привод, надёжность и ликвидность; у каждой модели — все поколения отдельными карточками (Passat B1–B9, Golf Mk1–Mk8 и др.).</li><li>Отвечать про <b>двигатели</b> и <b>коробки</b> Volkswagen, сравнивать модели.</li><li>По каталогу <b>СССР, России, Audi и спорта</b>: «Audi A4», «Москвич 8», «Нива», «Hyundai Solaris», «КАМАЗ-6595», «Sport Quattro S1» — годы выпуска, где собирали, где разработали, для чего создавалась машина, что чаще ломается, снаряжённая масса, максимальная скорость, максимальные обороты двигателя и ликвидность.</li><li>По <b>ценам</b>: «Сколько стоит б/у Passat B5?», «Цена новой Vesta», «Средний ценовой сегмент», «Что дешевле — Golf или Passat?» — оценка б/у и новый у дилера, если модель ещё выпускается.</li><li>Находить <b>подборки</b>: «Какие модели ВАЗ?», «Какие модели Audi есть?», «Какие спортивные машины есть?», «Какие грузовики СССР?», «Автобусы России».</li><li>Открывать <b>карточку</b> в каталоге, строку во вкладках «Где и когда» и «Цены»; двигатели и коробки Volkswagen открываются в подробной карточке по клику на чип.</li></ul><p class="muted">Понимаю вопросы без строгих команд: «где собирали москвич 412», «что ломается у ауди а4», «сколько стоит б/у пассат б5», «ликвидный ли Golf», «какая максимальная скорость у Hyundai Solaris», «какие обороты у Golf GTI», «зачем создавали Оку».</p>`,
       focus: [], chips: SAMPLE_QUESTIONS.slice(0, 4)
     };
   }
@@ -485,7 +485,10 @@
     'Когда выпускался ВАЗ-2107?',
     'Где собирали Москвич-412?',
     'Какой объём у Golf 2.0 TSI?',
-    'Сравни Golf и Passat'
+    'Сравни Golf и Passat',
+    'Какая максимальная скорость у Hyundai Solaris?',
+    'Какие обороты у Golf GTI?',
+    'Сколько весит Hyundai Solaris?'
   ];
 
   /* ═════════════ каталог: СССР, Россия и Volkswagen ═════════════ */
@@ -616,8 +619,10 @@
     const liquid = /ликвидн|ликвид|(?:легко|быстро|просто)\s+(?:ли\s+)?(?:продать|перепродать|продается|продаются|уходит|уходят)|продаваем|пользуется (?:ли )?спросом|спрос на|перепродать/.test(n);
     const price = /сколько\s+(?:сейчас\s+)?сто(?:ит|ят|ит\s+на|ят\s+на)|цена|цены|цену|стоимост|почем|за\s+сколько|б\/у|бу\b|вторичк|нов(?:ый|ая|ой|ые)\s+(?:у\s+)?дилер|у\s+дилера|автосалон|прайс|подорож|подешевел/.test(n);
     const mass = /(?<![а-яa-z])вес(?:ит|ят|ом|а)?(?![а-яa-z])|(?<![а-яa-z])масс(?:а|у|ы|ой)(?![а-яa-z])|снаряж[её]нн/.test(n);
-    const any = when || built || dev || purpose || issues || liquid || price || mass;
-    return { when, built, dev, purpose, issues, liquid, price, mass, any };
+    const speed = /(?:^|[^а-яa-z])скор(?:ость|ости|остью)(?![а-яa-z])|максимальн[а-я]*\s+скор|максим[а-я]*\s+скор|предел[а-я]*\s+скор|скоростн[а-я]*\s+предел|крейсерск|сколько\s+(?:едет|разгоня|выжима|может\s+разогна|даёт|дает)|до\s+скольки\s+(?:км|разгон)|vmax|максималк/.test(n);
+    const rpm = /оборот|об\/мин|отсечк|тахометр|сколько\s+крутит/.test(n);
+    const any = when || built || dev || purpose || issues || liquid || price || mass || speed || rpm;
+    return { when, built, dev, purpose, issues, liquid, price, mass, speed, rpm, any };
   }
 
   const LIST_ASK = /какие\s+(?:модели|машины|автомобили|грузовики|автобусы|легковые|бывают|есть|выпускал|выпускались|выпускала|выпускали|производил|собирал)|список|модельный ряд|что выпускал|все модели|перечисли|какие были|какие есть|какие вообще/;
@@ -636,6 +641,7 @@
     { re: /(?<![а-яa-z])(?:audi|ауди)(?![а-яa-z])/, brands: ['Audi'], label: 'Audi' },
     { re: /(?<![а-яa-z])(?:xcite|иксайт|эксайт)(?![а-яa-z])/, brands: ['XCITE'], label: 'XCITE' },
     { re: /(?<![а-яa-z])(?:solaris|солярис)(?![а-яa-z])/, brands: ['Solaris'], label: 'Solaris' },
+    { re: /(?<![а-яa-z])(?:hyundai|хендай|хендэ|хундай|хундаи)(?![а-яa-z])/, brands: ['Hyundai'], label: 'Hyundai' },
     { re: /(?<![а-яa-z])(?:tenet|тенет)(?![а-яa-z])/, brands: ['Tenet'], label: 'Tenet' },
     { re: /(?<![а-яa-z])(?:sollers|соллерс)(?![а-яa-z])/, brands: ['Sollers'], label: 'Sollers' },
     { re: brandRe('урал'), brands: ['Урал'], label: 'Урал' },
@@ -735,7 +741,10 @@
     const p = PRICES[c.id];
     const spec = SPECS[c.id];
     const massTxt = spec && spec.mass ? spec.mass : '';
-    if (intent.price && !intent.issues && !intent.liquid && !intent.when && !intent.built && !intent.dev && !intent.mass && p) {
+    const vmaxTxt = spec && spec.vmax ? spec.vmax : '';
+    const rpmTxt = spec && spec.rpm ? spec.rpm : '';
+    const rpmLabel = spec && spec.ev ? 'Максимальные обороты электромотора' : 'Максимальные обороты';
+    if (intent.price && !intent.issues && !intent.liquid && !intent.when && !intent.built && !intent.dev && !intent.mass && !intent.speed && !intent.rpm && p) {
       let html = `<h4>Цены: ${esc(c.name)} <span class="muted">· ${esc(carSecLabel(c))} · ${c.ended === null ? 'выпускается' : 'снят с производства'}</span></h4>`;
       html += priceBullets(c);
       html += `<p class="muted">Годы выпуска: ${esc(carYearsShort(c))}.</p>`;
@@ -761,6 +770,19 @@
         ? `<p><b>Снаряжённая масса:</b> ${esc(massTxt.replace(/ /g, '\u00a0'))}&nbsp;кг. <span class="muted">Ориентировочно, по основной модификации${hasRange ? '; диапазон — для разных поколений и версий' : ''}.</span></p>`
         : `<p><b>Снаряжённая масса:</b> данные уточняются.</p>`;
     }
+    if (intent.speed) {
+      const hasRange = vmaxTxt.indexOf('–') >= 0;
+      html += vmaxTxt
+        ? `<p><b>Максимальная скорость:</b> ${esc(vmaxTxt.replace(/ /g, '\u00a0'))}&nbsp;км/ч. <span class="muted">Ориентировочно, по основной или топовой модификации${hasRange ? '; диапазон — для разных поколений и версий' : ''}.</span></p>`
+        : `<p><b>Максимальная скорость:</b> данные уточняются.</p>`;
+    }
+    if (intent.rpm) {
+      const hasRange = rpmTxt.indexOf('–') >= 0;
+      const evNote = spec && spec.ev ? ' У электромобиля указаны максимальные обороты тягового электромотора.' : '';
+      html += rpmTxt
+        ? `<p><b>${rpmLabel}:</b> ${esc(rpmTxt.replace(/ /g, '\u00a0'))}&nbsp;об/мин. <span class="muted">Ориентировочно, по основной или топовой модификации${hasRange ? '; диапазон — для разных поколений и версий' : ''}.${evNote}</span></p>`
+        : `<p><b>${rpmLabel}:</b> данные уточняются.</p>`;
+    }
     if (!intent.any) {
       html += `<p>${esc(c.desc)}</p>`;
       html += kv([
@@ -770,7 +792,9 @@
         ['Двигатели', esc(c.engines || '—')],
         ['Мощность', esc(c.power || '—')],
         ['Коробка передач', esc(c.gearbox || '—')],
-        ['Масса (снаряжённая)', massTxt ? esc(massTxt.replace(/ /g, '\u00a0')) + '&nbsp;кг' : '—']
+        ['Масса (снаряжённая)', massTxt ? esc(massTxt.replace(/ /g, '\u00a0')) + '&nbsp;кг' : '—'],
+        ['Максимальная скорость', vmaxTxt ? esc(vmaxTxt.replace(/ /g, '\u00a0')) + '&nbsp;км/ч' : '—'],
+        [rpmLabel, rpmTxt ? esc(rpmTxt.replace(/ /g, '\u00a0')) + '&nbsp;об/мин' : '—']
       ]);
       const notes = [c.devNote, c.builtNote].filter(Boolean);
       if (notes.length) html += `<p class="muted">${esc(notes.join('. '))}.</p>`;
@@ -799,6 +823,8 @@
       }
       if (p && !intent.price) chips.push(`Сколько стоит ${vwModel.short}?`);
       if (massTxt && !intent.mass) chips.push(`Сколько весит ${vwModel.short}?`);
+      if (vmaxTxt && !intent.speed) chips.push(`Какая максимальная скорость у ${vwModel.short}?`);
+      if (rpmTxt && !intent.rpm) chips.push(`Какие обороты у ${vwModel.short}?`);
     } else {
       const base = c.short || c.name;
       if (!intent.when) chips.push(`Когда выпускался ${base}?`);
@@ -811,6 +837,8 @@
       }
       if (p && !intent.price) chips.push(`Сколько стоит ${base}?`);
       if (massTxt && !intent.mass) chips.push(`Сколько весит ${base}?`);
+      if (vmaxTxt && !intent.speed) chips.push(`Какая максимальная скорость у ${base}?`);
+      if (rpmTxt && !intent.rpm) chips.push(`Какие обороты у ${base}?`);
       const skip = {};
       skip[c.id] = true;
       (opts.others || []).forEach((x) => { skip[x.id] = true; });
@@ -1151,9 +1179,10 @@
       const genCard = sel[0].gen ? cat.map((x) => x.car).find((c) => c.section === 'vw' && c.parent === (vcar ? vcar.id : 'vw-' + m.id) && norm(c.genCode) === norm(sel[0].gen.code)) : null;
       const ccar = genCard || (topCar && (topCar.id === m.id || topCar.parent === m.id || topCar.vw === m.id) ? topCar : vcar);
       const vwSpec = engMatches.length > 0 || hasG || !!sel[0].gen || /tsi|tfsi|tdi|mpi|vr6|атмосфер|дизел|бензин|электр|поколен|двигател|мотор|коробк|кпп|dsg|дсг|привод|4motion|мощност|объем|обьем|расход|разгон|лошад|момент|быстрее|самы[йм]/.test(n);
+      if (ccar && (gi.speed || gi.rpm) && !hasG) return catalogCarAnswer(ccar, gi, { vw: m, n });
       if (ccar && gi.mass && !engMatches.length && !hasG) return catalogCarAnswer(ccar, gi, { vw: m, n });
       if (ccar && gi.any && !vwSpec) return catalogCarAnswer(ccar, gi, { vw: m, n });
-      const vwOwner = (gi.purpose || gi.issues || gi.liquid || gi.price) && !(gi.when || gi.built || gi.dev || gi.mass);
+      const vwOwner = (gi.purpose || gi.issues || gi.liquid || gi.price) && !(gi.when || gi.built || gi.dev || gi.mass || gi.speed || gi.rpm);
       if (ccar && vwOwner && !engMatches.length && !hasG) return catalogCarAnswer(ccar, gi, { vw: m, n });
       return answerModel(m, sel[0].gen, ctx);
     }

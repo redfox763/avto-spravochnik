@@ -5709,6 +5709,40 @@
    "audi q5 e-tron"
   ],
   "vw": null
+ },
+ {
+  "section": "russia",
+  "category": "Легковые",
+  "limited": false,
+  "id": "hyundai-solaris",
+  "brand": "Hyundai",
+  "name": "Hyundai Solaris",
+  "short": "Hyundai Solaris",
+  "type": "седан (b-класс)",
+  "country": "Россия",
+  "started": 2011,
+  "ended": 2022,
+  "plant": "Завод «Хёндэ Мотор Мануфактуринг Рус»",
+  "builtCity": "Санкт-Петербург",
+  "builtCountry": "Россия",
+  "builtNote": "Производство на заводе Hyundai в Санкт-Петербурге (2011–2022)",
+  "devCity": "Хвасон (Южная Корея)",
+  "devBy": "Hyundai Motor Company",
+  "devNote": "Разработан Hyundai Motor Company специально для российского рынка; производство — в Санкт-Петербурге",
+  "engines": "1.4 MPI (100 л.с.), 1.6 MPI (123 л.с.)",
+  "power": "100–123 л.с.",
+  "gearbox": "5/6-ст. МКПП, 4/6-ст. АКПП",
+  "desc": "Hyundai Solaris — компактный седан B-класса, выпускавшийся в Санкт-Петербурге в 2011–2022 годах и ставший одним из самых популярных автомобилей России. После ухода Hyundai модель продолжила жизнь под брендом Solaris (Solaris HS).",
+  "aliases": [
+   "хендай солярис",
+   "хёндай солярис",
+   "хундай солярис",
+   "хундай солярис",
+   "солярис",
+   "солярис седан"
+  ],
+  "vw": null,
+  "audioKey": "petrol"
  }
 ];
   const cat = window.VWCatalog || (window.VWCatalog = { cars: [], vwGeo: {} });
